@@ -2841,12 +2841,17 @@ let sx=null,sy=0,dx=0,moved=false,horiz=null,dragging=false,rafD=0;h.addEventLis
   const pan=()=>ps[cur];
 addEventListener("pointermove",e=>{if(sx===null)return;dx=e.clientX-sx;const dy=e.clientY-sy;if(horiz===null&&(Math.abs(dx)>8||Math.abs(dy)>8))horiz=Math.abs(dx)>Math.abs(dy);if(!horiz)return;moved=true;if(!dragging){dragging=true;ks.forEach(k=>k.style.transition="none");}if(!rafD)rafD=requestAnimationFrame(()=>{rafD=0;lay(dx*.6);});const p=pan();p.style.transition="none";p.style.transform=`translateX(${dx*.5}px)`;p.style.opacity=Math.max(.15,1-Math.abs(dx)/320);});
 const up=()=>{if(sx===null)return;sx=null;if(rafD){cancelAnimationFrame(rafD);rafD=0;}dragging=false;ks.forEach(k=>k.style.transition="");const p=pan();p.style.transition="transform .3s cubic-bezier(.22,1,.36,1),opacity .3s";const n=cur+(dx<0?1:-1);if(horiz&&Math.abs(dx)>40){p.style.transform="";p.style.opacity="";dir=dx<0?1:-1;sel(n);}else{lay();p.style.transform="";p.style.opacity="";}setTimeout(()=>moved=false,0);};addEventListener("pointerup",up);addEventListener("pointercancel",up);
-let vis=false,touched=false,nT=0;const row=h.querySelector(".gk-row");
-  const nudge=()=>{if(touched||!vis)return;row.classList.remove("nudge");void row.offsetWidth;row.classList.add("nudge");setTimeout(()=>row.classList.remove("nudge"),1000);};
-  h.addEventListener("pointerdown",()=>{touched=true;clearInterval(nT);},{passive:true});ks.forEach(k=>k.addEventListener("click",()=>{touched=true;clearInterval(nT);}));
-  if("IntersectionObserver" in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearInterval(nT);if(vis&&!touched&&!reduce){setTimeout(nudge,700);nT=setInterval(nudge,4200);}},{threshold:.35}).observe(h);
+let vis=false,touched=false,nT=0,hold=0,hover=false;const row=h.querySelector(".gk-row");
+  /* auto scroll: advance one key every few seconds while the section is on screen; any interaction pauses it for a while */
+  const AUTO=4200, PAUSE=9000;
+  const tick=()=>{ if(!vis||hover||document.hidden||performance.now()<hold) return; const c=document.getElementById("cases"); if(c&&!c.hidden) return; dir=1; sel(cur+1,false,false); };
+  const pause=()=>{ hold=performance.now()+PAUSE; touched=true; };
+  h.addEventListener("pointerdown",pause,{passive:true}); h.addEventListener("keydown",pause); h.addEventListener("focusin",pause);
+  if(matchMedia("(hover:hover)").matches){ h.addEventListener("mouseenter",()=>{hover=true;}); h.addEventListener("mouseleave",()=>{hover=false; hold=Math.max(hold,performance.now()+1500);}); }
+  ks.forEach(k=>k.addEventListener("click",pause));
+  if("IntersectionObserver" in window&&!reduce)new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearInterval(nT);if(vis){hold=Math.max(hold,performance.now()+1800);nT=setInterval(tick,AUTO);}},{threshold:.35}).observe(h);
 const map={"1":0,"2":1,"3":3,"4":4};
-addEventListener("keydown",e=>{if(!vis||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;const c=document.getElementById("cases");if(c&&!c.hidden)return;if(e.key in map)sel(map[e.key]);});
+addEventListener("keydown",e=>{if(!vis||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;const c=document.getElementById("cases");if(c&&!c.hidden)return;if(e.key in map){pause();sel(map[e.key]);}});
 addEventListener("resize",()=>lay());lay();
 });</script>
 <script>
