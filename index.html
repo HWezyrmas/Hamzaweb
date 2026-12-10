@@ -1908,6 +1908,54 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* second card in a pair: purple instead of mint, so the two read as separate choices */
+html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc{background:linear-gradient(180deg,rgba(44,20,110,.92),rgba(16,8,44,.92));box-shadow:inset 0 0 0 1px rgba(150,120,255,.6),0 4px 0 rgba(0,0,0,.45),0 0 22px rgba(110,70,255,.18)}
+html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc:hover{background:linear-gradient(180deg,rgba(56,28,130,.95),rgba(20,10,52,.95));box-shadow:inset 0 0 0 1px rgba(170,145,255,.95),0 6px 0 rgba(0,0,0,.45),0 0 26px rgba(110,70,255,.3)}
+.gk-cc+.gk-cc .gk-cc-r,.gk-cc+.gk-cc>i{color:#b9a6ff}
+.gk-cc-a.lab{background:radial-gradient(closest-side,rgba(82,0,255,.45),rgba(12,7,32,1));display:grid;place-items:center}
+.gk-cc-a.lab img{width:118%;margin:0}
+
+/* ---- What I do: cases as cards right under the headline; the selected key opens them ---- */
+html #what .gk-p .st-q.cc{display:flex;flex-wrap:wrap;width:100%;justify-content:center;gap:10px;margin:16px 0 4px}
+html #what .gk-p .st-q.cc a.gk-cc{flex:0 1 270px;border:0;border-radius:0;font-size:inherit;grid-template-columns:none;position:relative;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;text-align:left;text-decoration:none;color:#fff;
+  background:linear-gradient(180deg,rgba(28,18,72,.92),rgba(12,7,32,.92));box-shadow:inset 0 0 0 1px rgba(60,255,208,.45),0 4px 0 rgba(0,0,0,.45),0 0 22px rgba(60,255,208,.12);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .14s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.gk-cc-a{flex:none;width:58px;height:58px;overflow:hidden;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.gk-cc-a img{display:block;width:100%;height:auto;margin-top:-4%}
+.gk-cc-t{flex:1;display:grid;gap:4px;min-width:0}
+.gk-cc-t b{font:700 15px/1.15 var(--f-display);color:#fff}
+.gk-cc-r{display:block;font:600 12.5px/1.2 var(--f-display);font-style:normal;color:var(--mint)}
+.gk-cc>i{flex:none;font-style:normal;color:var(--mint);animation:tcNudge 1.6s steps(2) infinite}
+.gk-cc+.gk-cc>i{animation-delay:.8s}
+html #what .gk-p .st-q.cc a.gk-cc:hover{background:linear-gradient(180deg,rgba(36,24,90,.95),rgba(14,8,38,.95));text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(60,255,208,.9),0 6px 0 rgba(0,0,0,.45),0 0 26px rgba(60,255,208,.25)}
+html #what .gk-p .st-q.cc a.gk-cc:active{transform:translateY(2px)}
+.gk-cc:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html #what .gk-p .st-q:not(.cc){margin:16px 0 4px}
+html #what .gk-p .st-n h3+.st-q{order:0}
+.gk[data-cta]::after{content:attr(data-cta);position:absolute;left:50%;bottom:4%;transform:translate(-50%,40%);padding:5px 10px 5px;white-space:nowrap;pointer-events:none;
+  font:700 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#00140f;background:var(--mint);box-shadow:0 3px 0 rgba(0,0,0,.45);
+  clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);opacity:0;transition:opacity .25s}
+.gk.on[data-cta]::after{opacity:1;animation:gkCta 2.4s steps(1) infinite}
+@keyframes gkCta{50%{transform:translate(-50%,calc(40% - 2px))}}
+@media (max-width:560px){html #what .gk-p .st-q.cc{flex-direction:column;align-items:stretch;max-width:420px;margin-left:auto;margin-right:auto}html #what .gk-p .st-q.cc a.gk-cc{flex:none}.gk-cc-t b{font-size:14.5px}}
+html #what .gk-p .st-q.cc a.gk-cc::before,html #what .gk-p .st-q.cc a.gk-cc::after{content:none}
+@media (prefers-reduced-motion:reduce){.gk-cc>i,.gk.on[data-cta]::after{animation:none}}
+
+/* ---- header skill plate: hairline box, three mono lines, line icons that redraw one slot at a time ---- */
+.skb{display:inline-flex;align-items:center;gap:14px;padding:5px 10px 5px 9px;border:1px solid rgba(255,255,255,.82);color:#fff;font-family:var(--f-mono);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.skb-t{display:flex;flex-direction:column;font-weight:400;font-size:11px;line-height:1.18;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.skb-t i{font-style:normal}
+.skb-r{display:flex;align-items:center;gap:13px}
+.skb-i{display:block;width:34px;height:34px;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:butt;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
+.skb-i *{vector-effect:non-scaling-stroke;stroke-dasharray:1 1.02;stroke-dashoffset:0;transition:stroke-dashoffset .62s cubic-bezier(.65,0,.25,1)}
+.skb-i.off *{stroke-dashoffset:1;transition-duration:.34s;transition-timing-function:cubic-bezier(.5,0,.75,0)}
+.skb-i.pre *{stroke-dashoffset:-1;transition:none}
+@media (max-width:760px){.skb{gap:9px;padding:4px 7px}.skb-t{font-size:8.6px;letter-spacing:.02em}.skb-r{gap:9px}.skb-i{width:26px;height:26px}.skb-i:nth-child(n+3){display:none}}
+@media (max-width:360px){.skb-i:nth-child(n+2){display:none}}
+
+/* ---- header skill ticker: a dot-matrix display that morphs through every skill ---- */
+
 /* ---- case sheet grows out of the glass key it was opened from ---- */
 .cases.fadein .cx-scrim{animation:cxFade .35s ease both}
 @keyframes cxFade{from{opacity:0}}
@@ -1966,6 +2014,10 @@ html #what .gk-arw{top:calc(clamp(190px,19vw,270px)/2)}
 @media (max-width:560px){.ct-opts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ct-o kbd,.ct-o i{animation:none}}
 .msgp .cf{margin:0;max-width:none}
+/* popups scroll as a whole when the card is taller than the screen (phones, keyboard open) */
+.cvp{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cvp>.cvp-bg{position:fixed}
+html .cvp>.cvp-card{max-height:none;margin:auto 0}
 .msgp .cvp-card{width:min(600px,100%)}
 
 @media (max-width:520px){.cvp-th{aspect-ratio:300/220}.cvp-o h3{font-size:20px}.cvp-o p{font-size:13px}}
@@ -2354,7 +2406,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     <div class="h-near h-near-r" aria-hidden="true"><img src="img/hero-fg-r.webp" alt=""></div>
     <div class="h-top">
       <a class="h-id" href="#hero" aria-label="Hamza Sein, product leader"><span class="h-logo" id="hLogo" aria-hidden="true"><i class="h-halo"></i></span><span class="h-name"><b id="hNm">Hamza Sein</b><small id="hRl">Product leader</small></span></a>
-      <span class="h-links"><span class="wx-sk" id="wxSk" aria-hidden="true"><i class="sk-ic"></i><span><i class="sk-l" style="width:70px"></i><i class="sk-l sk-big"></i><i class="sk-l" style="width:90px"></i></span></span><span class="wx" id="wx" hidden aria-live="polite"><span class="wx-ic" aria-hidden="true"><img class="wx-a" alt=""><img class="wx-b" alt=""><i class="wx-fx"></i></span><span class="wx-t"><span class="wx-loc"><span class="wx-place"></span><time class="wx-time"></time></span><b class="wx-deg"></b><span class="wx-hl"><span class="wx-lo"></span><span class="wx-hi"></span></span><span class="wx-cond"></span></span></span></span>
+      <span class="h-links"><span class="skb" id="skb" role="img" aria-label="Skill set: 5G products, Zero to one, Go to market, Cloud gaming, Carrier billing, Payments, Analytics, Latency, Team lead, AI prototyping"><span class="skb-t" aria-hidden="true"><span>Product <i>|</i> Telecom</span><span>5G <i>&bull;</i> 0 to 1 <i>&bull;</i> GTM</span><span>Payments <i>&bull;</i> Data <i>&bull;</i> AI</span></span><span class="skb-r" aria-hidden="true"><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><circle pathLength="1" cx="16" cy="12" r="2.2"/><path pathLength="1" d="M16 14.2V28M11 28H21"/><path pathLength="1" d="M10.6 6.6a7.6 7.6 0 0 0 0 10.8M21.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path pathLength="1" d="M6.4 2.6a13.2 13.2 0 0 0 0 18.8M25.6 2.6a13.2 13.2 0 0 1 0 18.8"/></svg><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M3 12.5H19V7L28 16L19 25V19.5H3Z"/></svg><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 4H28V28H4Z"/><circle pathLength="1" cx="16" cy="16" r="7"/><path pathLength="1" d="M16 12V20M12 16H20"/></svg><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M9 10H23C26.6 10 28.6 13.6 29.4 18.6C30 23.4 27.4 25.8 25 23.6L21.2 20H10.8L7 23.6C4.6 25.8 2 23.4 2.6 18.6C3.4 13.6 5.4 10 9 10Z"/><path pathLength="1" d="M9 13.4V18.6M6.4 16H11.6"/><circle pathLength="1" cx="22" cy="14.6" r="1.1"/><circle pathLength="1" cx="24.8" cy="17.6" r="1.1"/></svg></span></span></span>
     </div>
     <div class="h-copy" id="hCopy">
 <div class="h-lead"><div class="h-lead-t">
@@ -2394,8 +2446,8 @@ html #what .st{--ln:rgba(60,255,208,.35)}
       <div class="shead"><h2 class="dec">What I do</h2><span>Four things, from the network up</span></div>
       <div class="gks" id="gkeys">
         <div class="gk-glow" aria-hidden="true"></div>
-        <div class="gk-stage" id="gkStage"><div class="gk-row" role="tablist" aria-label="What I do" id="gkRow"><button type="button" class="gk on" role="tab" id="gk-net" aria-controls="gp-net" aria-selected="true" tabindex="0" aria-label="Network"><img src="img/key-net.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-pro" aria-controls="gp-pro" aria-selected="false" tabindex="-1" aria-label="Product"><img src="img/key-pro.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-chn" aria-controls="gp-chn" aria-selected="false" tabindex="-1" aria-label="Channel"><img src="img/key-chn.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-ai" aria-controls="gp-ai" aria-selected="false" tabindex="-1" aria-label="AI"><img src="img/key-ai.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-hs" aria-controls="gp-hs" aria-selected="false" tabindex="-1" aria-label="Hamza Sein"><img src="img/key-hs.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button></div></div>
-        <div class="gk-p in" role="tabpanel" id="gp-net" aria-labelledby="gk-net"><div class="st-n"><span class="st-k"><span class="st-kt">Network</span><i>Unlocked</i></span><h3>I turn network tech into business products</h3><b class="st-v">4</b><span class="st-l">enterprise 5G products I own at e&amp;</span><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap the button below to read the full case</span><span class="t-ptr">Click the button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-eand"><kbd aria-hidden="true">A</kbd><span>The unglamorous middle of 5G</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-pro" aria-labelledby="gk-pro" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Product</span><i>Unlocked</i></span><h3>I take products from 0&nbsp;to&nbsp;1</h3><b class="st-v">500+</b><span class="st-l">GeForce NOW subscribers at launch</span><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap a button below to read the full case</span><span class="t-ptr">Click a button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-gfn"><kbd aria-hidden="true">A</kbd><span>Cloud gaming with NVIDIA</span><i aria-hidden="true">▸</i></a><a class="gk-go b" href="#case-ug"><kbd aria-hidden="true">B</kbd><span>A fiber plan built for gamers</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-chn" aria-labelledby="gk-chn" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Channel</span><i>Unlocked</i></span><h3>I make digital channels sell</h3><b class="st-v">0.7→1.3%</b><span class="st-l">eShop conversion</span><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap a button below to read the full case</span><span class="t-ptr">Click a button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-eshop"><kbd aria-hidden="true">A</kbd><span>Where the eShop leaked</span><i aria-hidden="true">▸</i></a><a class="gk-go b" href="#case-pay"><kbd aria-hidden="true">B</kbd><span>A flagship phone, by the month</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-ai" aria-labelledby="gk-ai" hidden><div class="st-n lock"><span class="st-k"><span class="st-kt">AI</span><i>Unlocking</i></span><h3>I build with AI to sharpen my craft</h3><b class="st-v">4</b><span class="st-l">AI experiments so far</span><div class="st-bar"><s></s></div><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap the button below to open the AI lab</span><span class="t-ptr">Click the button below to open the AI lab</span></p><span class="st-q"><em>Lab</em><a class="gk-go" href="#builds"><kbd aria-hidden="true">A</kbd><span>Open the experiments</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-hs" aria-labelledby="gk-hs" hidden><div class="st-n gk-intro"><span class="st-k"><span class="st-kt">What I do</span></span><h3>Nine years in telecom across three operators, working between engineering and commercial teams. I understand what the technology can do, and I turn it into products the market will pay for.</h3><p class="gk-tip"><i class="gk-px lr" aria-hidden="true"><svg viewBox="0 0 11 5" shape-rendering="crispEdges"><path d="M2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM1 3h1v1H1zM2 4h1v1H2zM8 0h1v1H8zM9 1h1v1H9zM10 2h1v1h-1zM9 3h1v1H9zM8 4h1v1H8zM4 2h3v1H4z"/></svg></i><span class="t-touch">Swipe or tap a key to see each skill and its cases</span><span class="t-ptr">Click a key, drag, or use the arrow keys to see each skill and its cases</span></p></div></div>
+        <div class="gk-stage" id="gkStage"><div class="gk-row" role="tablist" aria-label="What I do" id="gkRow"><button type="button" class="gk on" role="tab" id="gk-net" data-cta="1 case" aria-controls="gp-net" aria-selected="true" tabindex="0" aria-label="Network"><img src="img/key-net.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-pro" data-cta="2 cases" aria-controls="gp-pro" aria-selected="false" tabindex="-1" aria-label="Product"><img src="img/key-pro.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-chn" data-cta="2 cases" aria-controls="gp-chn" aria-selected="false" tabindex="-1" aria-label="Channel"><img src="img/key-chn.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-ai" data-cta="Open the lab" aria-controls="gp-ai" aria-selected="false" tabindex="-1" aria-label="AI"><img src="img/key-ai.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-hs" aria-controls="gp-hs" aria-selected="false" tabindex="-1" aria-label="Hamza Sein"><img src="img/key-hs.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button></div></div>
+        <div class="gk-p in" role="tabpanel" id="gp-net" aria-labelledby="gk-net"><div class="st-n"><span class="st-k"><span class="st-kt">Network</span><i>Unlocked</i></span><h3>I turn network tech into business products</h3><span class="st-q cc"><em>Cases</em><a class="gk-cc" href="#case-eand"><span class="gk-cc-a"><img src="img/card3-spectrum.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span><span class="gk-cc-t"><b>The unglamorous middle of 5G</b><span class="gk-cc-r">Results classified</span></span><i aria-hidden="true">▸</i></a></span><b class="st-v">4</b><span class="st-l">enterprise 5G products I own at e&amp;</span></div></div><div class="gk-p" role="tabpanel" id="gp-pro" aria-labelledby="gk-pro" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Product</span><i>Unlocked</i></span><h3>I take products from 0&nbsp;to&nbsp;1</h3><span class="st-q cc"><em>Cases</em><a class="gk-cc" href="#case-gfn"><span class="gk-cc-a"><img src="img/card3-cloud.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span><span class="gk-cc-t"><b>Cloud gaming with NVIDIA</b><span class="gk-cc-r">500+ subscribers at launch</span></span><i aria-hidden="true">▸</i></a><a class="gk-cc" href="#case-ug"><span class="gk-cc-a"><img src="img/card3-latency.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span><span class="gk-cc-t"><b>A fiber plan built for gamers</b><span class="gk-cc-r">24 mo of cloud gaming in every plan</span></span><i aria-hidden="true">▸</i></a></span><b class="st-v">500+</b><span class="st-l">GeForce NOW subscribers at launch</span></div></div><div class="gk-p" role="tabpanel" id="gp-chn" aria-labelledby="gk-chn" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Channel</span><i>Unlocked</i></span><h3>I make digital channels sell</h3><span class="st-q cc"><em>Cases</em><a class="gk-cc" href="#case-eshop"><span class="gk-cc-a"><img src="img/card3-funnel.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span><span class="gk-cc-t"><b>Where the eShop leaked</b><span class="gk-cc-r">1.3% eShop conversion, from 0.7%</span></span><i aria-hidden="true">▸</i></a><a class="gk-cc" href="#case-pay"><span class="gk-cc-a"><img src="img/card3-deal.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span><span class="gk-cc-t"><b>A flagship phone, by the month</b><span class="gk-cc-r">0% instalments at checkout</span></span><i aria-hidden="true">▸</i></a></span><b class="st-v">0.7→1.3%</b><span class="st-l">eShop conversion</span></div></div><div class="gk-p" role="tabpanel" id="gp-ai" aria-labelledby="gk-ai" hidden><div class="st-n lock"><span class="st-k"><span class="st-kt">AI</span><i>Unlocking</i></span><h3>I build with AI to sharpen my craft</h3><span class="st-q cc"><em>Lab</em><a class="gk-cc" href="#builds"><span class="gk-cc-a lab"><img src="img/lab-dd.webp" alt="" width="600" height="600" loading="lazy" decoding="async"></span><span class="gk-cc-t"><b>Open the AI lab</b><span class="gk-cc-r">Games, apps and concepts I built</span></span><i aria-hidden="true">▸</i></a></span><b class="st-v">4</b><span class="st-l">AI experiments so far</span><div class="st-bar"><s></s></div></div></div><div class="gk-p" role="tabpanel" id="gp-hs" aria-labelledby="gk-hs" hidden><div class="st-n gk-intro"><span class="st-k"><span class="st-kt">What I do</span></span><h3>Nine years in telecom across three operators, working between engineering and commercial teams. I understand what the technology can do, and I turn it into products the market will pay for.</h3><p class="gk-tip"><i class="gk-px lr" aria-hidden="true"><svg viewBox="0 0 11 5" shape-rendering="crispEdges"><path d="M2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM1 3h1v1H1zM2 4h1v1H2zM8 0h1v1H8zM9 1h1v1H9zM10 2h1v1h-1zM9 3h1v1H9zM8 4h1v1H8zM4 2h3v1H4z"/></svg></i><span class="t-touch">Swipe or tap a key to see each skill and its cases</span><span class="t-ptr">Click a key, drag, or use the arrow keys to see each skill and its cases</span></p></div></div>
       </div>
     </section>
 
@@ -2532,7 +2584,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
       </div>
     </div>
   </section>
-<div class="cvp msgp" id="msgp" role="dialog" aria-modal="true" aria-labelledby="msgpT" hidden>
+<div class="cvp msgp" id="msgp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="msgpT" hidden>
   <div class="cvp-bg" data-close></div>
   <div class="cvp-card">
     <button type="button" class="cvp-x" data-close aria-label="Close">&#215;</button>
@@ -3912,7 +3964,7 @@ const cn=h.querySelector(".gk-cn"), segs=[...h.querySelectorAll(".gk-seg i")];
 const count=()=>{ cn.textContent=(cur+1)+" / "+N; segs.forEach((g,n)=>g.classList.toggle("on",n===cur)); }; const off=i=>{let d=((i-cur)%N+N)%N; if(d>N/2) d-=N; return d;};
 function lay(dx){const K=ks[0].offsetWidth,mob=innerWidth<=760;ks.forEach((k,i)=>{const d=off(i),a=Math.abs(d); if(Math.abs(d-prevD[i])>1&&dx===undefined){k.style.transition="none";requestAnimationFrame(()=>requestAnimationFrame(()=>k.style.transition=""));} prevD[i]=d;const s=d===0?1:a===1?.62:.46;const x=d===0?0:Math.sign(d)*(K*.5+K*(mob?.12:.16)+K*.62*.5+(a-1)*K*.5);k.style.setProperty("--x",(x+(dx||0))+"px");k.style.setProperty("--s",s);k.style.opacity=d===0?1:a===1?.62:.3;k.style.zIndex=10-a;});}
 let dir=0;function sel(i,focus,press){i=((i%N)+N)%N;const same=i===cur,prev=cur;const fwd=((i-prev)%N+N)%N;cur=i;ks.forEach((k,n)=>{const on=n===i;k.classList.toggle("on",on);k.setAttribute("aria-selected",on);k.tabIndex=on?0:-1;});lay();count();if(press!==false){ks[i].classList.remove("press","lit");h.classList.remove("flash");void ks[i].offsetWidth;ks[i].classList.add(same?"press":"lit");h.classList.add("flash");}if(!same){const fx=(dir||(fwd<=N/2?1:-1))*60;dir=0;ps.forEach((p,n)=>{p.hidden=n!==i;p.classList.remove("in");p.style.transform="";p.style.opacity="";p.style.transition="";});ps[i].style.setProperty("--fx",fx+"px");void ps[i].offsetWidth;ps[i].classList.add("in");if(window.track)track("Skill: open",{key:ks[i].id});}if(focus)ks[i].focus({preventScroll:true});}
-ks.forEach((k,i)=>k.addEventListener("click",()=>{if(moved)return;sel(i);}));
+ks.forEach((k,i)=>k.addEventListener("click",e=>{if(moved)return;if(i===cur&&k.dataset.cta){const l=ps[i].querySelector(".st-q a");if(l){if(window.track)track("What I do: key opens",{key:k.id});l.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}));return;}}sel(i);}));
 h.querySelector(".gk-row").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();sel(cur+(e.key==="ArrowRight"?1:-1),true);}});
 let sx=null,sy=0,dx=0,moved=false,horiz=null,dragging=false,rafD=0;h.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.target.closest("a"))return;sx=e.clientX;sy=e.clientY;dx=0;moved=false;horiz=null;});
   h.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();}},true);
@@ -3937,34 +3989,27 @@ if("IntersectionObserver" in window&&!reduce){const rw=h.querySelector(".gk-row"
 addEventListener("resize",()=>lay());lay();count();
 });</script>
 <script>
-/* visitor weather: approximate location from the connection, current conditions from Open-Meteo. Fails silently. ?wx=storm|sun|moon|pcday|pcnight|cloudy|rain|snow forces a state for previewing */
+/* header skill plate: every 1.8s one slot erases its icon and draws the next skill, left to right, so all ten pass through */
 (function(){
-  const el=document.getElementById("wx"); if(!el) return;
-  const clock=()=>{ const t=el.querySelector(".wx-time"), d=new Date(); t.textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}); t.dateTime=d.toISOString(); };
-  setInterval(()=>{ if(!el.hidden) clock(); },30000);
-  const COND={storm:"Stormy",sun:"Sunny",moon:"Clear",pcday:"Partly cloudy",pcnight:"Partly cloudy",cloudy:"Cloudy",rain:"Rainy",snow:"Snowy",fog:"Foggy"};
-  const set=(kind,temp,city,lo,hi)=>{ const a=el.querySelector(".wx-a"), b=el.querySelector(".wx-b"), src="img/wx-"+(kind==="fog"?"cloudy":kind)+".webp";
-    a.src=src; b.src=src; el.className="wx "+kind; el.querySelector(".wx-deg").textContent=Math.round(temp)+"°"; el.querySelector(".wx-place").textContent=city||""; el.querySelector(".wx-place").hidden=!city; clock(); el.querySelector(".wx-lo").textContent=isFinite(lo)?"↓ "+Math.round(lo)+"°":""; el.querySelector(".wx-hi").textContent=isFinite(hi)?"↑ "+Math.round(hi)+"°":""; el.querySelector(".wx-cond").textContent=(COND[kind]||"")+" "+new Date().toLocaleDateString("en",{weekday:"long"});
-    el.setAttribute("aria-label",`Weather where you are: ${Math.round(temp)} degrees${city?", "+city:""}`); el.hidden=false; { const sk=document.getElementById("wxSk"); if(sk) sk.remove(); } requestAnimationFrame(()=>el.classList.add("in")); };
-  const kindOf=(c,day)=>{ if(c>=95) return "storm"; if(c>=71&&c<=77||c===85||c===86) return "snow"; if(c>=51&&c<=67||c>=80&&c<=82) return "rain"; if(c===45||c===48) return "fog"; if(c===3) return "cloudy"; if(c===1||c===2) return day?"pcday":"pcnight"; return day?"sun":"moon"; };
-  const KINDS=["storm","sun","moon","pcday","pcnight","cloudy","rain","snow"];
-  const demo=()=>{ let n=0; const tick=()=>{ { const t=[16,34,21,27,19,23,14,-2][n%KINDS.length]; set(KINDS[n%KINDS.length],t,"Demo",t-9,t+5); } n++; }; tick(); setInterval(tick,4200); };
-  const live=/(^|\.)(github\.io|hamzasein\.com)$/.test(location.hostname);
-  const force=(location.hash.match(/^#wx-(\w+)/)||[])[1]||new URLSearchParams(location.search).get("wx"); if(force){ set(force,22,"Preview",15,27); return; }
-  const j=(u)=>fetch(u,{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); });
-  const go=()=>{
-    let key="hsWx2"; try{ const c=JSON.parse(sessionStorage.getItem(key)||"null"); if(c&&Date.now()-c.t<15*60e3){ set(c.k,c.tp,c.city,c.lo,c.hi); return; } }catch(e){}
-    j("https://get.geojs.io/v1/ip/geo.json").catch(()=>j("https://ipapi.co/json/").then(d=>({latitude:d.latitude,longitude:d.longitude,city:d.city})))
-    .then(g=>{ const lat=+g.latitude, lon=+g.longitude; if(!isFinite(lat)||!isFinite(lon)) throw 0;
-      return j(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_min,temperature_2m_max&timezone=auto&forecast_days=1`).then(w=>({w,city:g.city})); })
-    .then(({w,city})=>{ const c=w.current; const k=kindOf(c.weather_code,c.is_day===1), lo=w.daily&&w.daily.temperature_2m_min[0], hi=w.daily&&w.daily.temperature_2m_max[0]; set(k,c.temperature_2m,city,lo,hi);
-      try{ sessionStorage.setItem(key,JSON.stringify({t:Date.now(),k,tp:c.temperature_2m,city,lo,hi})); }catch(e){} })
-    .catch(()=>{ if(!live) demo(); else { const sk=document.getElementById("wxSk"); if(sk){ sk.style.opacity=0; setTimeout(()=>sk.remove(),400); } } });
-  };
-  if(document.readyState==="complete") setTimeout(go,600); else addEventListener("load",()=>setTimeout(go,600));
+  const box=document.getElementById("skb"); if(!box) return;
+  const ICONS={"5G products": "<circle cx=\"16\" cy=\"12\" r=\"2.2\"/><path d=\"M16 14.2V28M11 28H21\"/><path d=\"M10.6 6.6a7.6 7.6 0 0 0 0 10.8M21.4 6.6a7.6 7.6 0 0 1 0 10.8\"/><path d=\"M6.4 2.6a13.2 13.2 0 0 0 0 18.8M25.6 2.6a13.2 13.2 0 0 1 0 18.8\"/>", "Zero to one": "<path d=\"M3 12.5H19V7L28 16L19 25V19.5H3Z\"/>", "Go to market": "<path d=\"M4 4H28V28H4Z\"/><circle cx=\"16\" cy=\"16\" r=\"7\"/><path d=\"M16 12V20M12 16H20\"/>", "Cloud gaming": "<path d=\"M9 10H23C26.6 10 28.6 13.6 29.4 18.6C30 23.4 27.4 25.8 25 23.6L21.2 20H10.8L7 23.6C4.6 25.8 2 23.4 2.6 18.6C3.4 13.6 5.4 10 9 10Z\"/><path d=\"M9 13.4V18.6M6.4 16H11.6\"/><circle cx=\"22\" cy=\"14.6\" r=\"1.1\"/><circle cx=\"24.8\" cy=\"17.6\" r=\"1.1\"/>", "Carrier billing": "<path d=\"M10 3H22V29H10Z\"/><path d=\"M10 7H22M10 24H22\"/><circle cx=\"16\" cy=\"15.5\" r=\"3.6\"/>", "Payments": "<path d=\"M3 7H29V25H3Z\"/><path d=\"M3 12H29\"/><path d=\"M7 20H14\"/>", "Analytics": "<path d=\"M5 4V27H29\"/><path d=\"M5.6 7C9 17.5 15 23.4 28 24.4\"/>", "Latency": "<path d=\"M2 17H9.5L12.5 8L16.5 25L19.5 12.5L21.5 17H30\"/>", "Team lead": "<circle cx=\"11\" cy=\"11\" r=\"4\"/><path d=\"M3.5 27C3.5 21.4 6.6 18.2 11 18.2S18.5 21.4 18.5 27\"/><circle cx=\"22.5\" cy=\"10\" r=\"3.2\"/><path d=\"M20 16.9C24.6 16.4 28.5 19 28.5 25\"/>", "AI prototyping": "<path d=\"M16 2V11.5M16 20.5V30M2 16H11.5M20.5 16H30M6.1 6.1L12.8 12.8M19.2 19.2L25.9 25.9M25.9 6.1L19.2 12.8M12.8 19.2L6.1 25.9\"/><circle cx=\"16\" cy=\"16\" r=\"2.4\"/>"}, NAMES=Object.keys(ICONS), n=NAMES.length;
+  const mk=k=>ICONS[NAMES[k]].replace(/<(path|circle)\b/g,'<$1 pathLength="1"');
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; if(reduce) return;
+  const slots=()=>[...box.querySelectorAll(".skb-i")].filter(el=>el.offsetParent!==null);
+  let shown=[0,1,2,3], next=4, j=0, vis=true, timer=0;
+  function swap(){ const S=slots(); if(!S.length) return; if(shown.length>S.length) shown.length=S.length; j=j%S.length; const el=S[j], k=next;
+    next=(next+1)%n; while(shown.includes(next)&&shown.length<n) next=(next+1)%n;
+    el.classList.add("off");
+    setTimeout(()=>{ el.innerHTML=mk(k); shown[j]=k; el.classList.remove("off"); el.classList.add("pre");
+      [...el.children].forEach((c,q)=>{ c.style.transitionDelay=(q*.07).toFixed(2)+"s"; });
+      void el.getBoundingClientRect(); el.classList.remove("pre"); },360);
+    j++; }
+  const loop=()=>{ clearTimeout(timer); timer=setTimeout(()=>{ if(vis&&!document.hidden) swap(); loop(); },1800); };
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ vis=es[0].isIntersecting; }).observe(box);
+  loop();
 })();
 </script>
-<div class="cvp" id="cvp" role="dialog" aria-modal="true" aria-labelledby="cvpT" hidden>
+<div class="cvp" id="cvp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cvpT" hidden>
   <div class="cvp-bg" data-close></div>
   <div class="cvp-card">
     <button type="button" class="cvp-x" data-close aria-label="Close">&#215;</button>
