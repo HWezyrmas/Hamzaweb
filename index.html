@@ -2513,6 +2513,9 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 @keyframes reelNudge{0%{transform:translateX(0)}22%{transform:translateX(-46px)}42%{transform:translateX(6px)}58%{transform:translateX(-22px)}76%{transform:translateX(3px)}100%{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.reel.nudge{animation:none}}
 </style>
+<script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
+(function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth;
+  addEventListener("resize",e=>{ if(innerWidth===w){ e.stopImmediatePropagation(); try{ if(typeof lenis!=="undefined"&&lenis) lenis.resize(); }catch(_){} return; } w=innerWidth; },true); })();</script>
 <script>try{if(localStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
 <style>html.intro-seen #intro{opacity:0!important;pointer-events:none}</style>
 <style>html{background:#06031a}</style>
@@ -3111,7 +3114,7 @@ HudNav(document.getElementById("secnav"));
     else if(e.key==="n"||e.key==="N"){ e.preventDefault(); openNotes(); }
     else if(e.key==="q"||e.key==="Q"||e.key==="e"||e.key==="E"){ e.preventDefault(); const k=TABS.findIndex(t=>t[0]===filter)+((e.key==="e"||e.key==="E")?1:-1); setTab(TABS[(k+TABS.length)%TABS.length][0]); }
   });
-  addEventListener("resize",()=>{ layout(); select(sel,false,true); });
+  let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lw) return; lw=innerWidth; layout(); select(sel,false,true); });
   /* make it obvious there is more to browse: arrows on the scene, a counter, and a nudge the first time it comes into view */
   function labNav(){ const sc=document.getElementById("asmScene"); if(!sc) return;
     if(!sc.querySelector(".asm-arw")){
@@ -3783,7 +3786,7 @@ document.addEventListener("click",e=>{
     if(window.__heroArt&&!RM) window.__heroArt(e);
     if(draw) draw((RM?0:Math.sin(t*.12)*3+t*.25%1*0)+e*38, mx*.12+(RM?0:Math.sin(t*.07)*.04), my*.08);
     /* headline: line one comes toward you, line two holds, line three falls back */
-    if(!RM&&lines.length===3){
+    if(!RM&&!small&&lines.length===3){
       const z=[e*640,e*180,-e*420], y=[-e*110,-e*30,e*50];
       lines.forEach((el,i)=>{ el.style.transform=`translate3d(${(mx*(10-i*4)).toFixed(2)}px,${(y[i]+my*(6-i*2)).toFixed(1)}px,${z[i].toFixed(1)}px)`; el.style.opacity=Math.max(0,1-e*(i===0?1.9:1.4)).toFixed(3); });
       const fade=Math.max(0,1-e*1.7).toFixed(3), lift=`translate3d(0,${(-e*50).toFixed(1)}px,0)`;
