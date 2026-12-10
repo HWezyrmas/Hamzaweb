@@ -1229,6 +1229,9 @@ html.intro-lock,html.intro-lock body,html.ddm-lock,html.ddm-lock body{overflow:h
 .cx-sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:880px;height:calc(100% - 56px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0c0720;border:1px solid rgba(60,255,208,.35);border-bottom:0;border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .42s cubic-bezier(.2,.9,.25,1);will-change:transform}
 .cases.in .cx-scrim{opacity:1}.cases.in .cx-sheet{transform:translateY(var(--dy,0px))}
 .cases.drag .cx-sheet{transition:none}
+.cx-sheet{display:flex;flex-direction:column;overflow:hidden!important}
+.cx-sheet>.cx-bar{position:relative;flex:none}
+.cx-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .cases .cs{display:none;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}.cases .cs.on{display:block}
 .cx-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 16px 12px;background:#0c0720;border-radius:22px 22px 0 0;touch-action:none;cursor:grab}
 .cx-grab{position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.35)}
@@ -3230,6 +3233,9 @@ if(!reduce && "IntersectionObserver" in window){
 (function(){
   const box=document.getElementById("cases"); if(!box) return;
   const arts=[...box.querySelectorAll(".cs")], pos=document.getElementById("cxPos"), sheet=document.getElementById("cxSheet"), bar=box.querySelector(".cx-bar");
+  /* the bar sits outside the scrolling area, so it moves with the sheet instead of being re-pinned by sticky (iOS lagged it on bounce) */
+  const scroller=document.createElement("div"); scroller.className="cx-scroll"; scroller.setAttribute("data-lenis-prevent","");
+  [...sheet.children].forEach(c=>{ if(c!==bar) scroller.appendChild(c); }); sheet.appendChild(scroller);
   let cur=-1, last=null, downX=0, downY=0, tOut=0, pushed=false, skipPop=0;
   addEventListener("pointerdown",e=>{ downX=e.clientX; downY=e.clientY; },true);
   /* switching cases inside an open sheet: esports paint-slash stinger with a stage card */
@@ -3281,7 +3287,7 @@ if(!reduce && "IntersectionObserver" in window){
       document.getElementById("hbR").textContent=k?k.textContent.replace(/\s*[·×]\s*/g," / ").replace(/–/g," to "):"";
       document.querySelectorAll("#cxHud .hb-s").forEach(g=>[...g.children].forEach((b,n)=>{ b.classList.remove("on"); if(n<=i) setTimeout(()=>b.classList.add("on"),reduce?0:380+n*70); })); }
     if(box.hidden||!box.classList.contains("in")){ if(typeof loadStrip==="function"&&!reduce) loadStrip(); if(box.hidden) last=document.activeElement; clearTimeout(tOut); box.hidden=false; box.classList.remove("in"); box.style.setProperty("--dy","0px"); void sheet.offsetWidth; requestAnimationFrame(()=>box.classList.add("in")); document.documentElement.classList.add("cx-open"); try{ lenis&&lenis.stop(); }catch(e){} }
-    sheet.scrollTop=0; arts[i].querySelectorAll("img").forEach(im=>{ im.loading="eager"; });
+    scroller.scrollTop=0; arts[i].querySelectorAll("img").forEach(im=>{ im.loading="eager"; });
     try{ if(push!==false){ if(pushed) history.replaceState({cx:arts[i].id},"","#"+arts[i].id); else { history.pushState({cx:arts[i].id},"","#"+arts[i].id); pushed=true; } } }catch(e){}
     document.getElementById("cxClose").focus({preventScroll:true});
     if(window.track) track("Case: open",{case:arts[i].id});
@@ -3347,7 +3353,7 @@ if(!reduce && "IntersectionObserver" in window){
   document.getElementById("cxScrim").addEventListener("click",()=>close());
   /* swipe the sheet down to close: from the handle bar, or anywhere once scrolled to the top */
   let sy=null, dy=0, st=0, fromBar=false;
-  const start=(y,onBar)=>{ fromBar=onBar; if(!onBar&&sheet.scrollTop>0) return; sy=y; dy=0; st=performance.now(); };
+  const start=(y,onBar)=>{ fromBar=onBar; if(!onBar&&scroller.scrollTop>0) return; sy=y; dy=0; st=performance.now(); };
   const move=(y,e)=>{ if(sy===null) return; dy=Math.max(0,y-sy); if(dy>6){ box.classList.add("drag"); box.style.setProperty("--dy",dy+"px"); if(e.cancelable) e.preventDefault(); } else if(y<sy&&!fromBar){ sy=null; } };
   const end=()=>{ if(sy===null) return; const v=dy/Math.max(1,performance.now()-st); sy=null; box.classList.remove("drag"); if(dy>140||(dy>40&&v>.6)) close(); else box.style.setProperty("--dy","0px"); };
   sheet.addEventListener("touchstart",e=>start(e.touches[0].clientY,!!e.target.closest(".cx-bar")&&!e.target.closest("button")),{passive:true});
