@@ -1911,6 +1911,57 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* ================= desktop audit fixes (phones untouched) ================= */
+html #story .path span.pc,html #story .cred-chips{display:none}
+@media (min-width:761px){
+  /* 1. one gutter for the whole page, matching the header */
+  html .wrap{max-width:1280px;padding-left:20px;padding-right:20px}
+  html #story .wrap>.sec,html #story .wrap>section{padding-left:20px;padding-right:20px}
+  html .coda .in{max-width:1240px;padding-left:20px;padding-right:20px}
+  html .coda .ct-opts{margin-left:0;justify-content:start}
+  /* 3. no dead band under What I do */
+  html #what{padding-bottom:28px}
+  html #story #career>.shead{margin-top:72px}
+  /* 6. subtitles sit under their headings */
+  html .shead{flex-direction:column;align-items:flex-start;gap:10px}
+  html .shead span{font-size:16px;line-height:1.4}
+  /* 4. Talk paragraph on its own panel so the falling characters don't fight it */
+  html .coda .in>p:not(.cf-status){position:relative;padding:20px 24px;background:rgba(4,2,16,.86);box-shadow:inset 0 0 0 1px rgba(60,255,208,.22);
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+  /* 5. career: stops become cards with their cases; the line fills as you scroll */
+  html #career .path{gap:14px}
+  html #career .path::after{content:"";position:absolute;left:0;top:9px;height:2px;width:calc(var(--pf,0)*100%);background:linear-gradient(90deg,#7b5cff,var(--mint));box-shadow:0 0 10px rgba(60,255,208,.5);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  html #career .path li{padding:30px 0 0}
+  html #career .path li>time,html #career .path li>b,html #career .path li>span{position:relative}
+  html #career .path li::after{content:"";position:absolute;inset:22px 0 0;z-index:-1;background:linear-gradient(180deg,rgba(40,24,100,.55),rgba(14,8,38,.35));box-shadow:inset 0 0 0 1px rgba(150,120,255,.22);
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:box-shadow .3s,background .3s}
+  html #career .path li.lit::after{box-shadow:inset 0 0 0 1px rgba(60,255,208,.4)}
+  html #career .path li{isolation:isolate}
+  html #career .path li>time{margin:14px 16px 0}
+  html #career .path li>b{margin:8px 16px 0}
+  html #career .path li>span{margin:4px 16px 0}
+  html #career .path li::before{z-index:2}
+  html #story .path span.pc{display:flex!important;flex-wrap:wrap;gap:6px;margin:14px 16px 16px!important}
+  .pc a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font:700 12px/1 var(--f-display);letter-spacing:.02em;color:#00140f;background:var(--mint);text-decoration:none;
+    clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);transition:background .2s,transform .12s}
+  .pc a::after{content:"▸";font-size:10px}
+  .pc a:hover{background:#fff;transform:translateY(-1px)}
+  .pc a.go{background:#f2b33d}
+  html #career .creds{display:none}
+  html #story .cred-chips{display:flex!important;flex-wrap:wrap;gap:8px;list-style:none;margin:26px 0 0;padding:0}
+  .cred-chips li{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;font:600 13.5px/1.2 var(--f-display);color:#ddd8fb;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+  .cred-chips i{font:700 10px/1 var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#00140f;background:#a990ff;padding:4px 6px}
+}
+/* 2. short laptop screens: keep the hero buttons above the fold */
+@media (min-width:761px) and (max-height:820px){
+  html body .hero .h-copy{padding-top:96px!important;padding-bottom:28px!important}
+  html body .hero .h-title{font-size:clamp(40px,min(5vw,10.5vh),80px)!important}
+  html body .hero .h-sub{margin-top:12px!important}
+  html body .hero .h-cta{margin-top:14px}
+  html body .hero .h-logos{margin-top:14px}
+  html body .hero .h-more{display:none}
+}
+
 /* ---- desktop only: AI lab tidy-up (phones untouched) ---- */
 @media (min-width:761px){
   .asm-spec h3.asm-logo img{height:calc(clamp(66px,6vw,86px)*var(--lsc,1));max-width:340px}
@@ -2620,12 +2671,13 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     <section class="sec" id="career">
       <div class="shead"><h2 class="dec">Career</h2><span>At a glance</span></div>
       <ol class="path" id="path">
-        <li><time>2017</time><b>Zain Jordan</b><span>Product marketing, then digital products. Cloud gaming, carrier billing, VAS.</span></li>
-        <li><time>2023</time><b>Umniah</b><span>Digital Products Supervisor. UGaming, the eShop, instalments. Five direct reports.</span></li>
-        <li><time>2025</time><b>Etisalat by e&amp;</b><span>Product Manager, Product House. B2B 5G services.</span></li>
-        <li class="next"><time>Next</time><b>Something futuristic</b><span>Real-time networks, AI agents, products that feel a few years early.</span></li>
+        <li><time>2017</time><b>Zain Jordan</b><span>Product marketing, then digital products. Cloud gaming, carrier billing, VAS.</span><span class="pc"><a href="#case-gfn">Cloud gaming with NVIDIA</a></span></li>
+        <li><time>2023</time><b>Umniah</b><span>Digital Products Supervisor. UGaming, the eShop, instalments. Five direct reports.</span><span class="pc"><a href="#case-ug">UGaming</a><a href="#case-eshop">The eShop</a><a href="#case-pay">Instalments</a></span></li>
+        <li><time>2025</time><b>Etisalat by e&amp;</b><span>Product Manager, Product House. B2B 5G services.</span><span class="pc"><a href="#case-eand">B2B 5G</a></span></li>
+        <li class="next"><time>Next</time><b>Something futuristic</b><span>Real-time networks, AI agents, products that feel a few years early.</span><span class="pc"><a href="#talk" class="go">Talk to me</a></span></li>
       </ol>
       <p class="creds">Google Cloud Generative AI Leader. AI Agents for Product Leaders. Johns Hopkins/IBM data analytics. Bachelor's from Princess Sumaya University for Technology.</p>
+      <ul class="cred-chips" aria-label="Credentials"><li><i>Cert</i>Google Cloud Generative AI Leader</li><li><i>Cert</i>AI Agents for Product Leaders</li><li><i>Cert</i>Johns Hopkins / IBM data analytics</li><li><i>Degree</i>Princess Sumaya University for Technology</li></ul>
     </section>
 
     <section class="sec" id="builds">
@@ -2930,7 +2982,7 @@ function HudNav(nav){
   }
   function pick(){ if(performance.now()<lockTill) return; let best=-1; targets.forEach((t,i)=>{ if(t&&passed.get(t)) best=i; }); setCurrent(best); }
   if(IO){
-    const io=new IntersectionObserver(es=>{ es.forEach(e=>passed.set(e.target,e.isIntersecting||e.boundingClientRect.top<0)); pick(); },{rootMargin:"-35% 0px -64% 0px"});
+    const io=new IntersectionObserver(es=>{ es.forEach(e=>passed.set(e.target,e.isIntersecting||e.boundingClientRect.top<0)); pick(); },{rootMargin:innerWidth>760?"-52% 0px -47% 0px":"-35% 0px -64% 0px"});
     targets.forEach(t=>t&&io.observe(t));
   }
   routed.forEach((a,i)=>a.addEventListener("click",()=>{ setCurrent(i); lockTill=performance.now()+1100; setTimeout(()=>{ lockTill=0; pick(); },1150); }));
@@ -3517,7 +3569,9 @@ uniform vec2 R;uniform float T,F,E;
 })();
 /* career path lights up as you scroll */
 const pathEls=[...document.querySelectorAll("#path li")];
-function onScroll(){ pathEls.forEach(p=>p.classList.toggle("lit", p.getBoundingClientRect().top < innerHeight*.7)); }
+const pathOl=document.getElementById("path");
+function onScroll(){ pathEls.forEach(p=>p.classList.toggle("lit", p.getBoundingClientRect().top < innerHeight*.7));
+  if(pathOl&&innerWidth>760){ const lit=pathEls.filter(p=>p.classList.contains("lit")).length; pathOl.style.setProperty("--pf",(lit/pathEls.length).toFixed(3)); } }
 addEventListener("scroll",onScroll,{passive:true});
 
 /* ================= motion layer (behaviour adapted from React Bits) ================= */
