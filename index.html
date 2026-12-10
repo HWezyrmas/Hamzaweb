@@ -1911,6 +1911,15 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* touch screens: the hero is sized once from the screen height and only re-measured when the width changes, so the browser bar sliding in and out (in-app browsers resize the whole page) no longer resizes it */
+@media (pointer:coarse){
+  html.vfix .hero{min-height:max(600px,var(--vh0))!important}
+  html.vfix .hero .h-plate{height:var(--vh0)!important}
+}
+@media (pointer:coarse) and (max-width:760px){
+  html.vfix .h-near-l{top:calc(var(--vh0) - 108vw)!important}
+  html.vfix .h-near-r{top:calc(var(--vh0) - 70vw)!important}
+}
 /* ================= desktop audit fixes (phones untouched) ================= */
 html #story .path span.pc,html #story .cred-chips{display:none}
 @media (min-width:761px){
@@ -2514,8 +2523,8 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 @media (prefers-reduced-motion:reduce){.reel.nudge{animation:none}}
 </style>
 <script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
-(function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth;
-  addEventListener("resize",e=>{ if(innerWidth===w){ e.stopImmediatePropagation(); try{ if(typeof lenis!=="undefined"&&lenis) lenis.resize(); }catch(_){} return; } w=innerWidth; },true); })();</script>
+(function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth; const R=document.documentElement, pin=()=>{ R.style.setProperty("--vh0",innerHeight+"px"); R.classList.add("vfix"); }; pin();
+  addEventListener("resize",e=>{ if(innerWidth===w){ e.stopImmediatePropagation(); try{ if(typeof lenis!=="undefined"&&lenis) lenis.resize(); }catch(_){} return; } w=innerWidth; pin(); },true); })();</script>
 <script>try{if(localStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
 <style>html.intro-seen #intro{opacity:0!important;pointer-events:none}</style>
 <style>html{background:#06031a}</style>
