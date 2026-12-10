@@ -1911,6 +1911,80 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* ---- desktop only: AI lab tidy-up (phones untouched) ---- */
+@media (min-width:761px){
+  .asm-spec h3.asm-logo img{height:calc(clamp(66px,6vw,86px)*var(--lsc,1));max-width:340px}
+  .asm-scene{height:clamp(380px,min(42vw,100svh - 400px),500px)}
+  .hn-top{right:auto;left:calc(100% + 12px);bottom:auto;top:50%;transform:translateY(-50%)}
+}
+
+/* experiment wordmarks in place of the plain title */
+.asm-spec h3.asm-logo{line-height:0;text-shadow:none;margin:-4px 0 2px -4px}
+.asm-spec.in h3.asm-logo img{animation:asmLogo .5s steps(6) both}
+@keyframes asmLogo{0%{opacity:0;transform:translateX(-8px);filter:brightness(2.4) saturate(0)}40%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+.asm-spec h3.asm-logo img{display:block;height:clamp(66px,7vw,100px);width:auto;max-width:min(100%,380px);object-fit:contain;object-position:left center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+
+/* ---- AI lab: arrows, counter and a first-view nudge so it reads as browsable ---- */
+.asm-arw{position:absolute;z-index:6;top:50%;display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;padding:0;border:0;cursor:pointer;
+  background:var(--mint);color:#00140f;box-shadow:0 4px 0 rgba(0,0,0,.45),0 0 16px rgba(60,255,208,.3);-webkit-tap-highlight-color:transparent;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);transition:transform .12s,background .2s,opacity .25s}
+.asm-arw.l{left:10px}.asm-arw.r{right:10px}
+@media (min-width:761px){.asm-arw{top:68%}}
+.asm-arw svg{width:8px;height:14px;fill:currentColor}
+.asm-arw.r:not(:disabled) svg{animation:gkArw 1.6s steps(1) infinite}
+.asm-arw:hover{background:#fff}
+.asm-arw:active{transform:translateY(3px)}
+.asm-arw:disabled{opacity:.28;cursor:default;box-shadow:none}
+.asm-arw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.asm-count{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 12px;font:700 12px/1 var(--f-mono);letter-spacing:.08em;color:#cfc9f3}
+.asm-seg{display:flex;gap:4px}
+.asm-seg i{width:18px;height:4px;background:rgba(255,255,255,.18);transition:background .25s,width .25s}
+.asm-seg i.on{width:28px;background:var(--mint)}
+#asm .asm-prog{display:none}
+@media (prefers-reduced-motion:reduce){.asm-arw.r svg{animation:none}}
+
+/* ---- message popup: an old telnet session dials in before the form tunes in ---- */
+.msgp .tn{position:absolute;inset:1px;z-index:3;display:none;overflow:hidden;padding:22px clamp(14px,3vw,24px) 18px;cursor:pointer;
+  background:radial-gradient(ellipse 120% 90% at 50% 45%,#06130f 0%,#020806 70%,#000 100%);
+  clip-path:polygon(calc(var(--cut) - .5px) 0,100% 0,100% calc(100% - var(--cut) + .5px),calc(100% - var(--cut) + .5px) 100%,0 100%,0 calc(var(--cut) - .5px))}
+.msgp.dial .tn{display:flex;flex-direction:column;justify-content:flex-end}
+.msgp.dial .tn.big{justify-content:center;align-items:center;text-align:center}
+.tn.big .tn-o{display:grid;justify-items:center;gap:10px}
+.tn-o .ok{font-weight:600;letter-spacing:.24em;color:#c8fff0}
+.tn-o .art2{color:#a8ffe6}
+.msgp.dial .cvp-card>:not(.tn):not(.cvp-x){visibility:hidden}
+.tn::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.34) 2px 3px);mix-blend-mode:multiply}
+.tn::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));animation:tnFlick .12s steps(2) infinite}
+@keyframes tnFlick{50%{opacity:.86}}
+.tn-o{margin:0;font:500 13px/1.32 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#7dffd9;white-space:pre-wrap;word-break:break-word;
+  text-shadow:0 0 6px rgba(60,255,208,.65),0 0 14px rgba(60,255,208,.25)}
+.tn-o .dim{color:#3fae8f;text-shadow:0 0 6px rgba(60,255,208,.3)}
+.tn-o .art{display:block;white-space:pre;font-size:19px;line-height:1.02;margin:0;color:#e4fff7;text-shadow:0 0 8px rgba(60,255,208,.9),0 0 22px rgba(60,255,208,.45)}
+.tn-o .cur{display:inline-block;width:.6em;height:1.05em;vertical-align:-.15em;background:#7dffd9;box-shadow:0 0 8px #3cffd0;animation:tnCur .9s steps(1) infinite}
+@keyframes tnCur{50%{opacity:0}}
+.tn-skip{position:absolute;right:16px;bottom:12px;z-index:3;font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#3fae8f}
+/* hang up: tear, roll and collapse to a line like an old tube */
+.msgp.off .tn{animation:tnOff .46s steps(12) forwards}
+@keyframes tnOff{
+  0%{transform:none;filter:none}
+  15%{transform:translateX(-7px) skewX(8deg);filter:contrast(1.6) hue-rotate(40deg);clip-path:inset(0 0 55% 0)}
+  25%{transform:translateX(9px) skewX(-12deg);clip-path:inset(30% 0 10% 0)}
+  35%{transform:translate(-4px,6px);filter:brightness(1.8) contrast(1.4);clip-path:inset(0)}
+  55%{transform:scaleY(.02);filter:brightness(3)}
+  80%{transform:scale(.4,.01);filter:brightness(4)}
+  100%{transform:scale(0,.004);opacity:0}}
+/* form tunes in: rgb split, slice jitter, then settles */
+.msgp.tune .cvp-card>:not(.tn):not(.cvp-x){animation:tnIn .54s steps(11) both}
+@keyframes tnIn{
+  0%{opacity:0;transform:scaleY(.04);filter:brightness(2.4)}
+  20%{opacity:1;transform:translateX(10px) skewX(-14deg);text-shadow:-3px 0 #ff2a6d,3px 0 #3cffd0;clip-path:inset(0 0 60% 0)}
+  35%{transform:translateX(-8px) skewX(9deg);clip-path:inset(40% 0 0 0)}
+  50%{transform:translateX(4px);text-shadow:2px 0 #ff2a6d,-2px 0 #3cffd0;clip-path:inset(10% 0 25% 0)}
+  70%{transform:translateX(-2px);text-shadow:1px 0 #ff2a6d,-1px 0 #3cffd0;clip-path:inset(0)}
+  100%{opacity:1;transform:none;text-shadow:none;filter:none;clip-path:none}}
+@media (max-width:560px){.tn-o{font-size:11px}.tn-o .art{font-size:12.2px}}
+
 /* second card in a pair: purple instead of mint, so the two read as separate choices */
 html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc{background:linear-gradient(180deg,rgba(44,20,110,.92),rgba(16,8,44,.92));box-shadow:inset 0 0 0 1px rgba(150,120,255,.6),0 4px 0 rgba(0,0,0,.45),0 0 22px rgba(110,70,255,.18)}
 html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc:hover{background:linear-gradient(180deg,rgba(56,28,130,.95),rgba(20,10,52,.95));box-shadow:inset 0 0 0 1px rgba(170,145,255,.95),0 6px 0 rgba(0,0,0,.45),0 0 26px rgba(110,70,255,.3)}
@@ -2591,6 +2665,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
   <div class="cvp-bg" data-close></div>
   <div class="cvp-card">
     <button type="button" class="cvp-x" data-close aria-label="Close">&#215;</button>
+    <div class="tn" id="tn" aria-hidden="true"><pre class="tn-o" id="tnO"></pre><span class="tn-skip">Tap to skip</span></div>
     <span class="cvp-k">Message me</span>
     <h2 id="msgpT">Tell me what you're working on</h2>
     <form class="cf" id="cf" novalidate data-key="6f6f3a3f-3b16-4c66-b5a4-e5d4a0f216e6">
@@ -2682,17 +2757,17 @@ const IC={
 };
 const SWI_PHONE='<div class="ph"><div class="ph-scr"><div class="ph-hero"><div class="ph-logo"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="square"><path d="M10 20V10h10M44 10h10v10M54 44v10H44M20 54H10V44"/><path d="M14 32c5-7 11-10 18-10s13 3 18 10c-5 7-11 10-18 10s-13-3-18-10Z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="5"/></svg><span>Should I<br>watch it?</span></div><p class="ph-q">What do you want to watch?</p><div class="ph-search">Search movies or TV shows...</div><span class="ph-pill">Trending</span><div class="ph-bt">&#9733; Analyse Vibe</div></div><div class="ph-card"><i><svg viewBox="0 0 24 24" fill="none" stroke="#cfd6e4" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg></i><div><b>Find your movie</b><small>Describe your mood, Claude finds the matches</small></div></div><div class="ph-card"><i><svg viewBox="0 0 24 24" fill="none" stroke="#cfd6e4" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><path d="M5 19c0-3 3-5 7-5s7 2 7 5M3 19h18"/></svg></i><div><b>Should We Watch It?</b><small>Everyone picks a vibe, Claude finds a match</small></div></div></div></div>';
 const BUILDS=[
-  {id:"dd",n:"Dark Deco",s:"Playable",st:"",icon:'<img loading="lazy" src="img/dd-warden.webp" alt="">',ibg:"linear-gradient(160deg,#4a1f7a,#12061f)",prev:'<img loading="lazy" src="img/dd-wide.webp" alt="Dark Deco key art: the Warden swings two axes on an art deco rooftop while the Lamplighter raises her lantern, shadow creatures climbing below">',
+  {id:"dd",n:"Dark Deco",logo:"img/logo-dd.webp",s:"Playable",st:"",icon:'<img loading="lazy" src="img/dd-warden.webp" alt="">',ibg:"linear-gradient(160deg,#4a1f7a,#12061f)",prev:'<img loading="lazy" src="img/dd-wide.webp" alt="Dark Deco key art: the Warden swings two axes on an art deco rooftop while the Lamplighter raises her lantern, shadow creatures climbing below">',
    tag:"Co-op action for two phones",d:"A foggy art deco city seen from the rooftops, with dash and combat in the spirit of Hyper Light Drifter. Built to play with someone else, each on their own phone.",
    pts:["One phone hosts and shares a four letter code, the other joins. Works over Wi-Fi or mobile data, phone to phone through PeerJS.","Two classes: the Warden protects with a greatsword and a Dome, the Lamplighter heals and throws Flares. A Flare inside the Dome makes a burning sanctuary.","A 12 minute run with upgrade cards, Gatekeepers at 4:00 and 8:00 and the Foreman at 11:00.","Solo practice with a bot. Goes live on GitHub Pages with every change, with automated playtests."],
    stack:["Claude Code","JavaScript","PeerJS","GitHub Pages"],cta:[["Play it","https://hwezyrmas.github.io/dark-deco/"]]},
-  {id:"swi",n:"Should I Watch It?",s:"Live",st:"",prev:"PHONE_SWI",tag:"Know the vibe before you press play",d:"A live web app where Claude reads the vibe of any movie or show, finds something for your mood, or settles what a whole group should watch.",
+  {id:"swi",n:"Should I Watch It?",logo:"img/logo-swi.webp",lw:640,lh:251,lsc:.82,s:"Live",st:"",prev:"PHONE_SWI",tag:"Know the vibe before you press play",d:"A live web app where Claude reads the vibe of any movie or show, finds something for your mood, or settles what a whole group should watch.",
    pts:["Analyse Vibe: search any title, or pick from what's trending, and get Claude's read on its vibe.","Find your movie: describe your mood and Claude finds the matches.","Should We Watch It? Everyone picks a vibe and Claude finds one match for the group.","Next.js on Vercel, earning through AdSense, with IP based rate limiting."],
    stack:["Claude API","Next.js","Vercel","AdSense"],cta:[["Open the app","https://shouldiwatchit.vercel.app/"]]},
-  {id:"fl",n:"FieldLink",s:"In progress",st:"wip",tag:"Push to talk and a live map for field crews",d:"A workforce app for tactical situations, designed around where and how it actually gets used.",
+  {id:"fl",n:"FieldLink",logo:"img/logo-fl.webp",lw:640,lh:203,s:"In progress",st:"wip",tag:"Push to talk and a live map for field crews",d:"A workforce app for tactical situations, designed around where and how it actually gets used.",
    pts:["Push to talk with real two way radio tones, tested with live voice between two phones.","Join your team with an Organization ID and see everyone live on a real map.","Dark by default, with a red low light mode for night work.","Built as a platform that can be packaged for different industries."],
    stack:["Claude Code","Web app","Live map"],cta:[]},
-  {id:"sm",n:"Spectre Mesh",s:"Concept and demo",st:"wip",tag:"Off grid comms for mines, oil fields and construction",d:"Situational awareness for sites where there is no signal.",
+  {id:"sm",n:"Spectre Mesh",logo:"img/logo-sm.webp?v=2",lw:640,lh:196,s:"Concept and demo",st:"wip",tag:"Off grid comms for mines, oil fields and construction",d:"Situational awareness for sites where there is no signal.",
    pts:["A rugged radio puck that snaps onto a phone: Wi-Fi HaLow first, LoRa as the fallback.","A field app inspired by CivTAK, plus a web command dashboard with a live map demo.","A full concept brief and a competitive scan of goTenna, Meshtastic, Doodle Labs and MPU5."],
    stack:["Claude Code","Next.js","Leaflet"],cta:[]}
 ];
@@ -2892,7 +2967,7 @@ HudNav(document.getElementById("secnav"));
     sm:{type:"concepts",floor:["4","RIVALS"],stats:[["antenna","Radio","HaLow, LoRa"],["map","Command view","Live map demo"],["scan","Rivals scanned","4"]],col:["#7a8296","#4a5163","#262a36"]},
     next:{type:"games",floor:["?",""],stats:[["lock","Status","Locked"],["spark","Theme","Old gods, new tech"],["clock","Release","More soon"]],col:["#5d5478","#3a3350","#201b30"]}
   };
-  const items=BUILDS.concat([{id:"next",n:"Next game",s:"Coming soon",st:"lock",locked:true,tag:"Old gods, new tech.",d:"My next build with AI is a game. It is in the works, more soon.",pts:[],stack:[],cta:[]}]);
+  const items=BUILDS.concat([{id:"next",n:"Next game",logo:"img/logo-next.webp",lw:640,lh:263,s:"Coming soon",st:"lock",locked:true,tag:"Old gods, new tech.",d:"My next build with AI is a game. It is in the works, more soon.",pts:[],stack:[],cta:[]}]);
   /* placeholder crate until the rendered objects arrive: drop img/lab-<id>.webp in and it is used instead */
   const crate=(c,locked)=>`<svg viewBox="0 0 200 200"><path d="M100 30 168 66 100 102 32 66Z" fill="${c[0]}"/><path d="M32 66 100 102V178L32 142Z" fill="${c[1]}"/><path d="M168 66 100 102V178L168 142Z" fill="${c[2]}"/>
     <path d="M100 30 168 66 100 102 32 66Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M118 118l36-19v22l-36 19Z" fill="${locked?"#8f86c9":"#3cffd0"}" opacity=".9"/><path d="M46 99l36 19v10l-36-19Z" fill="#5200ff" opacity=".85"/></svg>`;
@@ -2926,8 +3001,8 @@ HudNav(document.getElementById("secnav"));
     const tile=rail.querySelector(".asm-tile"); tile.style.transform=`translate3d(${(p.x-OBJ*.15).toFixed(1)}px,${(p.y+OBJ*.47).toFixed(1)}px,0)`;
     rail.querySelectorAll(".asm-it").forEach((el,k)=>{ el.classList.toggle("on",k===i); el.setAttribute("aria-selected",k===i); });
     const ty=m.type; if(ty!==filter||force){ filter=ty; tabs.forEach(t=>{ const on=t.dataset.k===ty; t.setAttribute("aria-pressed",on); if(on&&tabsEl.scrollWidth>tabsEl.clientWidth) tabsEl.scrollTo({left:t.offsetLeft-tabsEl.clientWidth/2+t.offsetWidth/2,behavior:reduce?"auto":"smooth"}); }); }
-    prog.style.width=(100/list.length)+"%"; prog.style.left=(i*100/list.length)+"%";
-    spec.innerHTML=`<h3>${b.n}</h3><span class="asm-st ${b.st}">${b.locked?LOCK:""}${b.s}</span><p class="asm-tag">${b.tag}</p>
+    prog.style.width=(100/list.length)+"%"; prog.style.left=(i*100/list.length)+"%"; labNav();
+    spec.innerHTML=`${b.logo?`<h3 class="asm-logo"><img src="${b.logo}" alt="${b.n}" width="${b.lw||640}" height="${b.lh||223}" decoding="async" style="--lsc:${b.lsc||1}"></h3>`:`<h3>${b.n}</h3>`}<span class="asm-st ${b.st}">${b.locked?LOCK:""}${b.s}</span><p class="asm-tag">${b.tag}</p>
       <ul class="asm-stats">${m.stats.map(([k,l,v])=>`<li>${ico(k)}<span>${l}</span><b>${v}</b></li>`).join("")}</ul>${b.learn?`<p class="asm-learn"><b>What it taught me</b>${b.learn}</p>`:""}`;
     const play=b.cta[0], hasNotes=b.pts.length||b.stack.length;
     acts.innerHTML=(play?`<a class="lib-k" href="${play[1]}" target="_blank" rel="noopener">${play[0]}</a>`:`<span class="lib-k off" aria-disabled="true">${b.locked?"Locked":"Not public yet"}</span>`)
@@ -2939,7 +3014,7 @@ HudNav(document.getElementById("secnav"));
     if(tg){ const close=()=>{ if(notes.hidden) return; notes.hidden=true; tg.setAttribute("aria-expanded","false"); tg.focus({preventScroll:true}); };
       tg.addEventListener("click",openNotes); notes.querySelector(".lib-x").addEventListener("click",close);
       notes.onkeydown=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } }; }
-    if(user){ if(window.track) track("AI lab: open app",{app:b.n}); if(!reduce){ decode(spec.querySelector("h3")); spec.classList.remove("in"); void spec.offsetWidth; spec.classList.add("in"); } }
+    if(user){ if(window.track) track("AI lab: open app",{app:b.n}); if(!reduce){ const h3=spec.querySelector("h3"); if(!h3.classList.contains("asm-logo")) decode(h3); spec.classList.remove("in"); void spec.offsetWidth; spec.classList.add("in"); } }
   }
 
   /* pixel resolve over an element (same beat and block steps as the menu) */
@@ -2985,7 +3060,29 @@ HudNav(document.getElementById("secnav"));
     else if(e.key==="q"||e.key==="Q"||e.key==="e"||e.key==="E"){ e.preventDefault(); const k=TABS.findIndex(t=>t[0]===filter)+((e.key==="e"||e.key==="E")?1:-1); setTab(TABS[(k+TABS.length)%TABS.length][0]); }
   });
   addEventListener("resize",()=>{ layout(); select(sel,false,true); });
+  /* make it obvious there is more to browse: arrows on the scene, a counter, and a nudge the first time it comes into view */
+  function labNav(){ const sc=document.getElementById("asmScene"); if(!sc) return;
+    if(!sc.querySelector(".asm-arw")){
+      const CH=d=>`<svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;
+      sc.insertAdjacentHTML("beforeend",`<button type="button" class="asm-arw l" aria-label="Previous experiment">${CH("M2 0h1v1H2zM1 1h1v2H1zM0 3h1v1H0zM1 4h1v2H1zM2 6h1v1H2z")}</button><button type="button" class="asm-arw r" aria-label="Next experiment">${CH("M1 0h1v1H1zM2 1h1v2H2zM3 3h1v1H3zM2 4h1v2H2zM1 6h1v1H1z")}</button>`);
+      ["pointerdown","mousedown","touchstart"].forEach(ev=>sc.querySelectorAll(".asm-arw").forEach(b=>b.addEventListener(ev,e=>e.stopPropagation(),{passive:true})));
+      sc.querySelector(".asm-arw.l").addEventListener("click",e=>{ e.stopPropagation(); select(sel-1,true); });
+      sc.querySelector(".asm-arw.r").addEventListener("click",e=>{ e.stopPropagation(); select(sel+1,true); });
+      prog.parentElement.insertAdjacentHTML("beforebegin",`<div class="asm-count" aria-hidden="true"><span class="asm-cn"></span><span class="asm-seg"></span></div>`);
+    }
+    sc.querySelector(".asm-arw.l").disabled=sel<=0; sc.querySelector(".asm-arw.r").disabled=sel>=list.length-1;
+    /* desktop: the arrows join the Play / How it works row so they read as controls; phones keep them at the scene edges */
+    requestAnimationFrame(()=>{ const L=sc.querySelector(".asm-arw.l"), R=sc.querySelector(".asm-arw.r");
+      if(innerWidth>760&&acts.offsetWidth){ const w=acts.offsetWidth, cx=acts.offsetLeft, y=acts.offsetTop+(acts.offsetHeight-42)/2;
+        L.style.cssText=`left:${(cx-w/2-54).toFixed(0)}px;top:${y.toFixed(0)}px;margin-top:0`; R.style.cssText=`left:${(cx+w/2+12).toFixed(0)}px;right:auto;top:${y.toFixed(0)}px;margin-top:0`; }
+      else { L.style.cssText=""; R.style.cssText=""; } });
+    const c=document.querySelector("#asm .asm-count"); if(c){ c.querySelector(".asm-cn").textContent=(sel+1)+" / "+list.length;
+      const sg=c.querySelector(".asm-seg"); if(sg.children.length!==list.length) sg.innerHTML=list.map(()=>"<i></i>").join(""); [...sg.children].forEach((g,k)=>g.classList.toggle("on",k===sel)); }
+  }
   build();
+  if("IntersectionObserver" in window&&!reduce){ const sc=document.getElementById("asmScene"); const io=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; io.disconnect();
+    setTimeout(()=>{ if(sel>=list.length-1) return; const base=rail.style.transform, m=/translate3d\((-?[\d.]+)px/.exec(base); if(!m) return; const x=parseFloat(m[1]);
+      rail.style.transform=`translate3d(${x-54}px,0,0)`; setTimeout(()=>{ rail.style.transform=base; },460); },700); },{threshold:.6}); io.observe(sc); }
 })();
 const TICK=["Product leader, engineering meets commercial","Now: B2B 5G at Etisalat by e&","AI experiment: Dark Deco, a co-op game made with Claude","GeForce NOW with NVIDIA","UGaming: Low Latency or Your Money Back","eShop conversion 0.7% → 1.3%","Internet revenue +120%","Subscribers +300% via digital","0% instalments with Arab Bank","AI experiment: Should I Watch It?","Next: something futuristic"];
 document.getElementById("track").innerHTML=[...TICK,...TICK].map(t=>`<span>${t}</span>`).join("");
@@ -4036,8 +4133,35 @@ addEventListener("resize",()=>lay());lay();count();
   </div>
 </div>
 <script>(function(){const m=document.getElementById("msgp");if(!m)return;let last=null;
-const open=()=>{last=document.activeElement;m.hidden=false;document.documentElement.classList.add("cvp-lock");try{lenis&&lenis.stop()}catch(e){}const f=m.querySelector("input[name=name]");(f||m.querySelector(".cvp-x")).focus({preventScroll:true});if(window.track)track("Contact: open form")};
-const close=()=>{if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove("cvp-lock");try{lenis&&lenis.start()}catch(e){}if(last&&last.focus)last.focus({preventScroll:true})};
+const focusForm=()=>{const f=m.querySelector("input[name=name]");(f||m.querySelector(".cvp-x")).focus({preventScroll:true})};
+const tnO=document.getElementById("tnO"),tnBox=document.getElementById("tn");let tnRun=0,tnDone=null;
+const ART=" ___ ___  _  _ _  _ ___ ___ _____ ___ ___  \n/ __/ _ \\| \\| | \\| | __/ __|_   _| __|   \\ \n| (_| (_) | .` | .` | _| (__  | | | _|| |) |\n \\___\\___/|_|\\_|_|\\_|___\\___| |_| |___|___/ ";
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const RND=(n)=>Math.random()*n|0, HX=()=>Array.from({length:8},()=>(RND(256)).toString(16).padStart(2,"0")).join(" ");
+const BAR=p=>"["+"#".repeat(p/5|0)+".".repeat(20-(p/5|0))+"] "+String(p).padStart(3," ")+"%";
+const MINI=["  .-----.  ","  | o o |  ","  |  ^  |  ","  '-----'  ","   _  _ ","  ( \\/ )"," __|  |__","|__ /\\ __|"];
+const FLOOD=["IAC DO TERMINAL-TYPE","IAC WILL NAWS","IAC SB NAWS 80 24 IAC SE","IAC DO ECHO","IAC WILL SUPPRESS-GO-AHEAD","TTYPE VT100","SENT DO NEW-ENVIRON","RCVD WILL ECHO","route add hamzasein.com via 5g-slice-07","negotiating latency budget... 18ms","handshake ok","mount /dev/portfolio ro","loading /cases/*.case","loading /lab/dark-deco.rom","loading /lab/fieldlink.apk","checking /cv/hamza.pdf","sync carrier-billing tables","verifying payments gateway","spawn product-sense --level max","grep -r \"0 to 1\" ./career","link quality 99.2%","ping hamza ... pong"];
+function line(){ const r=Math.random(); if(r<.3) return '<span class="dim">'+"0x"+(RND(65535)).toString(16).padStart(4,"0")+"  "+HX()+"</span>"; if(r<.42) return BAR(RND(101)); if(r<.52) return '<span class="art2">'+esc(MINI[RND(MINI.length)])+"</span>"; return (Math.random()<.5?"> ":"")+esc(FLOOD[RND(FLOOD.length)]); }
+function dial(){ const id=++tnRun; tnBox.classList.remove("big"); const lines=[]; let cur="";
+  const paint=()=>{ tnO.innerHTML=lines.join("\n")+(lines.length?"\n":"")+cur+'<span class="cur"></span>'; };
+  const push=h=>{ lines.push(h); if(lines.length>70) lines.splice(0,lines.length-70); };
+  return new Promise(res=>{ tnDone=res;
+    const cmd="telnet hamzasein.com 23"; let j=0; cur="C:\\&gt; ";
+    (function ty(){ if(id!==tnRun) return; cur+=esc(cmd[j++]); paint(); if(j<cmd.length) setTimeout(ty,11); else { push(cur); cur=""; flood(); } })();
+    function flood(){ const t0=performance.now();
+      (function f(){ if(id!==tnRun) return; const el=performance.now()-t0; for(let k=0,n=1+RND(el>500?5:3);k<n;k++) push(line()); paint();
+        if(el<1300) setTimeout(f,22); else banner(); })(); }
+    function banner(){ if(id!==tnRun) return; tnBox.classList.add("big"); tnO.innerHTML='<span class="art">'+esc(ART)+'</span><span class="ok">LINK ESTABLISHED <span class="cur"></span></span>'; setTimeout(()=>{ if(id===tnRun) res(); },480); }
+  }); }
+const tuneIn=()=>{ m.classList.add("off"); setTimeout(()=>{ m.classList.remove("dial","off"); tnBox.classList.remove("big"); m.classList.add("tune"); setTimeout(()=>{ m.classList.remove("tune"); focusForm(); },560); },460); };
+tnBox.addEventListener("click",e=>{ e.stopPropagation(); if(m.classList.contains("dial")&&!m.classList.contains("off")){ tnRun++; if(tnDone) tnDone(); } });
+const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const open=()=>{last=document.activeElement;m.hidden=false;document.documentElement.classList.add("cvp-lock");try{lenis&&lenis.stop()}catch(e){}
+  let seen=false; try{seen=sessionStorage.getItem("hsDial")==="1"; sessionStorage.setItem("hsDial","1");}catch(e){}
+  if(reduceM||seen){ focusForm(); }
+  else { m.classList.remove("tune","off"); m.classList.add("dial"); m.querySelector(".cvp-x").focus({preventScroll:true}); dial().then(()=>{ if(!m.hidden) tuneIn(); }); }
+  if(window.track)track("Contact: open form")};
+const close=()=>{if(m.hidden)return;tnRun++;m.classList.remove("dial","off","tune");m.hidden=true;document.documentElement.classList.remove("cvp-lock");try{lenis&&lenis.start()}catch(e){}if(last&&last.focus)last.focus({preventScroll:true})};
 document.querySelectorAll("[data-msg]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();open()}));
 m.addEventListener("click",e=>{if(e.target.closest("[data-close]"))close()});
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
