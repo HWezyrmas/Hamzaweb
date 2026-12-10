@@ -3049,7 +3049,7 @@ HudNav(document.getElementById("secnav"));
     sel=Math.min(sel,list.length-1); layout(); select(sel,false,true);
   }
   function layout(){ geom(); rail.querySelectorAll(".asm-it").forEach((el,i)=>{ const p=pos(i); el.style.left=p.x+"px"; el.style.top=p.y+"px"; el.style.setProperty("--d",i%2?1:.86); el.style.zIndex=i%2?3:2; }); }
-  let job=0;
+  let job=0, shown=-1;
   function select(i,user,force){
     i=Math.max(0,Math.min(list.length-1,i)); if(i===sel&&!force) return; sel=i; const b=list[i], m=META[b.id], p=pos(i);
     rail.style.transform=`translate3d(${CX-p.x-OBJ/2}px,0,0)`;
@@ -3057,6 +3057,8 @@ HudNav(document.getElementById("secnav"));
     rail.querySelectorAll(".asm-it").forEach((el,k)=>{ el.classList.toggle("on",k===i); el.setAttribute("aria-selected",k===i); });
     const ty=m.type; if(ty!==filter||force){ filter=ty; tabs.forEach(t=>{ const on=t.dataset.k===ty; t.setAttribute("aria-pressed",on); if(on&&tabsEl.scrollWidth>tabsEl.clientWidth) tabsEl.scrollTo({left:t.offsetLeft-tabsEl.clientWidth/2+t.offsetWidth/2,behavior:reduce?"auto":"smooth"}); }); }
     prog.style.width=(100/list.length)+"%"; prog.style.left=(i*100/list.length)+"%"; labNav();
+    /* same item and not a tap: only re-place things. iOS fires pointercancel whenever a vertical scroll starts on the scene, and rebuilding here replayed the entrance and blanked the panel */
+    if(!user&&shown===i){ acts.style.left=(CX)+"px"; return; } shown=i;
     spec.innerHTML=`${b.logo?`<h3 class="asm-logo"><img src="${b.logo}" alt="${b.n}" width="${b.lw||640}" height="${b.lh||223}" decoding="async" style="--lsc:${b.lsc||1}"></h3>`:`<h3>${b.n}</h3>`}<span class="asm-st ${b.st}">${b.locked?LOCK:""}${b.s}</span><p class="asm-tag">${b.tag}</p>
       <ul class="asm-stats">${m.stats.map(([k,l,v])=>`<li>${ico(k)}<span>${l}</span><b>${v}</b></li>`).join("")}</ul>${b.learn?`<p class="asm-learn"><b>What it taught me</b>${b.learn}</p>`:""}`;
     const play=b.cta[0], hasNotes=b.pts.length||b.stack.length;
@@ -3104,7 +3106,7 @@ HudNav(document.getElementById("secnav"));
     if(moved) rail.style.transform=`translate3d(${down.base+dx}px,0,0)`; });
   addEventListener("pointerup",e=>{ if(!down) return; const dx=e.clientX-down.x; rail.classList.remove("drag");
     if(moved){ select(sel-Math.round(dx/GAP),true,true); setTimeout(()=>moved=false,0); } down=null; });
-  addEventListener("pointercancel",()=>{ if(down){ rail.classList.remove("drag"); select(sel,false,true); down=null; moved=false; } });
+  addEventListener("pointercancel",()=>{ if(down){ rail.classList.remove("drag"); if(moved) select(sel,false,true); down=null; moved=false; } });
   /* keyboard */
   scene.addEventListener("keydown",e=>{
     if(e.key==="ArrowRight"||e.key==="ArrowDown"){ e.preventDefault(); select(sel+1,true); }
