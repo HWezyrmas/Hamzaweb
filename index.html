@@ -1712,6 +1712,20 @@ html #builds .asm{position:relative;z-index:1;margin-top:clamp(16px,3vw,26px)}
   .asm-key{display:none}
 }
 @media (prefers-reduced-motion:reduce){.asm-track,.asm-tile,.asm-it,.asm-it .obj,.asm-prog span{transition:none}.asm-spec.in *{animation:none!important}}
+/* ---- performance pass (iPhone): no filter on the bay, a flat floor image, compositor-only moves ---- */
+.asm-bay{filter:none}
+.asm{position:relative;isolation:isolate}
+.asm::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:7px;bottom:-7px;background:#2a0c86;pointer-events:none;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.asm::after{content:"";position:absolute;z-index:-2;inset:18px 10px -18px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.55);pointer-events:none}
+.asm-floor{left:0;top:0;width:100%;height:100%;transform:none;-webkit-mask:none;mask:none;
+  background:url(img/lab-floor.webp) 58% 62%/2000px 900px no-repeat}
+.asm-it .refl{filter:none;opacity:.42}
+.asm-it.on .refl{opacity:.48}
+.asm-tile{left:0!important;top:0!important;transition:transform .55s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.asm-tile::after{filter:none}
+.asm-it .obj{will-change:transform}
+.asm-track.drag .asm-it{transition:none}
 /* ===================== footer: technical poster ===================== */
 html #story .foot.xf{display:grid;grid-template-rows:auto auto auto;gap:clamp(28px,3.4vw,44px);min-height:0;margin:0;max-width:none;
   padding:clamp(34px,4vw,52px) max(20px,calc(50% - 560px)) calc(104px + env(safe-area-inset-bottom,0px))!important;background:#000;color:#f1f1f1;border:0;
@@ -1894,6 +1908,66 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* ---- case sheet grows out of the glass key it was opened from ---- */
+.cases.fadein .cx-scrim{animation:cxFade .35s ease both}
+@keyframes cxFade{from{opacity:0}}
+.cases.grow .cx-sheet{transform:none!important;clip-path:circle(var(--r0) at var(--cx) var(--cy));transition:clip-path .62s cubic-bezier(.65,0,.25,1)}
+.cases.grow.in .cx-sheet{clip-path:circle(var(--r1) at var(--cx) var(--cy))}
+.cx-splash{position:fixed;z-index:450;width:0;height:0;pointer-events:none}
+.cx-splash .ring{position:absolute;left:calc(var(--s)*-.5);top:calc(var(--s)*-.5);width:var(--s);height:var(--s);border-radius:50%;border:3px solid var(--mint);box-shadow:0 0 24px rgba(60,255,208,.6);animation:cxRing .7s cubic-bezier(.2,.8,.3,1) forwards}
+.cx-splash .ring.b{border-color:#7b5cff;box-shadow:0 0 24px rgba(123,92,255,.6);animation-delay:.08s;opacity:0}
+.cx-splash b{position:absolute;left:calc(var(--z)*-.5);top:calc(var(--z)*-.5);width:var(--z);height:var(--z);background:var(--mint);animation:cxDrop .6s cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
+.cx-splash b.p{background:#7b5cff}
+@keyframes cxRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(4.2);opacity:0;border-width:1px}}
+@keyframes cxDrop{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.cases.grow .cx-sheet>*{transition:opacity .3s ease .12s,transform .5s cubic-bezier(.2,.9,.25,1)}
+.cases.grow:not(.in) .cx-sheet>*{opacity:0;transform:scale(.96);transition-delay:0s}
+.gk.launch img{animation:gkLaunch .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gkLaunch{30%{transform:scale(.9)}60%{transform:scale(1.08);filter:brightness(1.5)}}
+
+/* ---- What I do: arrows, counter, brighter neighbours so it reads as a carousel ---- */
+.gks>.gk-count{grid-row:2;grid-column:1}
+.gks>.gk-p{grid-row:3!important}
+.gk-arw{position:absolute;z-index:3;top:calc(clamp(230px,26vw,330px)/2);display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border:0;cursor:pointer;
+  background:var(--mint);color:#00140f;box-shadow:0 4px 0 rgba(0,0,0,.45),0 0 16px rgba(60,255,208,.3);-webkit-tap-highlight-color:transparent;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);transition:transform .12s,background .2s}
+.gk-arw.l{left:max(4px,calc(50% - 450px))}.gk-arw.r{right:max(4px,calc(50% - 450px))}
+.gk-arw svg{width:8px;height:14px;fill:currentColor}
+.gk-arw.r svg{animation:gkArw 1.6s steps(1) infinite}
+@keyframes gkArw{50%{transform:translateX(2px)}}
+.gk-arw:hover{background:#fff}
+.gk-arw:active{transform:translateY(3px)}
+.gk-arw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html #what .gk-arw{top:calc(clamp(190px,19vw,270px)/2)}
+.gk-count{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 2px;font:700 12px/1 var(--f-mono);letter-spacing:.08em;color:#cfc9f3}
+.gk-seg{display:flex;gap:4px}
+.gk-seg i{width:18px;height:4px;background:rgba(255,255,255,.18);transition:background .25s,width .25s}
+.gk-seg i.on{width:28px;background:var(--mint)}
+@media (max-width:760px){html #what .gk-arw{top:23vw;width:40px;height:40px;margin-top:-20px}.gk-arw.l{left:2px}.gk-arw.r{right:2px}}
+@media (prefers-reduced-motion:reduce){.gk-arw.r svg{animation:none}}
+
+/* ---- contact: two choices, the form lives in a popup ---- */
+.ct-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:26px auto 0;text-align:left}
+.ct-o{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px 14px 12px;border:0;cursor:pointer;text-decoration:none;font:inherit;text-align:left;
+  background:var(--mint);color:#00140f;box-shadow:0 4px 0 rgba(0,0,0,.45),0 0 18px rgba(60,255,208,.25);transition:transform .12s,box-shadow .12s,background .2s;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);-webkit-tap-highlight-color:transparent}
+.ct-o.b{background:#5200ff;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 4px 0 rgba(0,0,0,.45)}
+.ct-o kbd{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#00140f;color:var(--mint);font:700 13px/1 var(--f-mono);animation:tcPress 1.6s steps(1) infinite}
+.ct-o.b kbd{background:#fff;color:#5200ff;animation-delay:.8s}
+.ct-o span{flex:1;display:grid;gap:3px;min-width:0}
+.ct-o b{font:800 16px/1.1 var(--f-mast);letter-spacing:.06em;text-transform:uppercase}
+.ct-o em{font:500 13px/1.3 var(--f-display);font-style:normal;opacity:.78}
+.ct-o i{font-style:normal;animation:tcNudge 1.6s steps(2) infinite}
+.ct-o.b i{animation-delay:.8s}
+.ct-o:hover{background:#fff;color:#00140f;transform:translateY(-2px)}
+.ct-o.b:hover{background:#7b5cff;color:#fff}
+.ct-o:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.ct-o:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:560px){.ct-opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ct-o kbd,.ct-o i{animation:none}}
+.msgp .cf{margin:0;max-width:none}
+.msgp .cvp-card{width:min(600px,100%)}
+
 @media (max-width:520px){.cvp-th{aspect-ratio:300/220}.cvp-o h3{font-size:20px}.cvp-o p{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.cvp-card{animation:none}}
 
@@ -1909,6 +1983,11 @@ html.cx-busy .cx-scrim{background:#06031a;opacity:1}
 
 .gk-more{margin:22px 0 -8px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-display);font-weight:600;font-size:14px;color:#cfc9f5}
 .gk-more i{font-style:normal;color:var(--mint);animation:gkBob 1.4s ease-in-out infinite}
+/* hint marker: a pixel chevron in a keycap, stepping like the game buttons */
+.gk-more .gk-px{flex:none;display:grid;place-items:center;width:24px;height:24px;background:var(--mint);color:#00140f;animation:none;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.gk-more .gk-px svg{width:11px;height:8px;fill:currentColor;animation:gkPx 1.2s steps(1) infinite}
+@keyframes gkPx{50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.gk-more .gk-px svg{animation:none}}
 @keyframes gkBob{50%{transform:translateY(3px)}}
 .gk-more .t-ptr{display:none}
 @media (hover:hover) and (pointer:fine){.gk-more .t-ptr{display:inline}.gk-more .t-touch{display:none}}
@@ -2029,10 +2108,13 @@ html #story .gks{margin-top:var(--s-head)}
 
 .gk-tip .t-ptr{display:none}
 @media (hover:hover) and (pointer:fine){.gk-tip .t-ptr{display:inline}.gk-tip .t-touch{display:none}}
-.gk-tip::before{content:"\2194";display:inline-block;margin-right:8px;color:var(--mint);animation:gkHint 1.6s ease-in-out infinite}
+.gk-tip{display:flex;align-items:center;justify-content:center;gap:8px}
+.gk-tip .gk-px{flex:none;display:grid;place-items:center;width:30px;height:24px;background:var(--mint);color:#00140f;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.gk-tip .gk-px svg{width:17px;height:8px;fill:currentColor;animation:gkPxLR 1.2s steps(1) infinite}
+@keyframes gkPxLR{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 @keyframes gkHint{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
 .gk-row.nudge{animation:reelNudge .95s cubic-bezier(.3,0,.2,1)}
-@media (prefers-reduced-motion:reduce){.gk-row.nudge,.gk-tip::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.gk-row.nudge,.gk-tip .gk-px svg{animation:none}}
 
 .gk::before{content:"";position:absolute;left:50%;top:50%;width:78%;height:78%;transform:translate(-50%,-50%);border-radius:28%;background:radial-gradient(closest-side,rgba(60,255,208,.0) 55%,rgba(60,255,208,.35) 80%,rgba(110,60,255,.0) 100%);box-shadow:0 0 50px 12px rgba(110,60,255,.45),0 0 24px rgba(60,255,208,.35);opacity:0;transition:opacity .4s;pointer-events:none}
 .gk.on::before{opacity:1}
@@ -2312,8 +2394,8 @@ html #what .st{--ln:rgba(60,255,208,.35)}
       <div class="shead"><h2 class="dec">What I do</h2><span>Four things, from the network up</span></div>
       <div class="gks" id="gkeys">
         <div class="gk-glow" aria-hidden="true"></div>
-        <div class="gk-stage" id="gkStage"><div class="gk-row" role="tablist" aria-label="What I do" id="gkRow"><button type="button" class="gk" role="tab" id="gk-net" aria-controls="gp-net" aria-selected="false" tabindex="-1" aria-label="Network"><img src="img/key-net.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-pro" aria-controls="gp-pro" aria-selected="false" tabindex="-1" aria-label="Product"><img src="img/key-pro.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk on" role="tab" id="gk-hs" aria-controls="gp-hs" aria-selected="true" aria-label="Hamza Sein"><img src="img/key-hs.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-chn" aria-controls="gp-chn" aria-selected="false" tabindex="-1" aria-label="Channel"><img src="img/key-chn.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-ai" aria-controls="gp-ai" aria-selected="false" tabindex="-1" aria-label="AI"><img src="img/key-ai.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button></div></div>
-        <div class="gk-p" role="tabpanel" id="gp-net" aria-labelledby="gk-net" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Network</span><i>Unlocked</i></span><h3>I turn network tech into business products</h3><b class="st-v">4</b><span class="st-l">enterprise 5G products I own at e&amp;</span><p class="gk-more"><i aria-hidden="true">▾</i><span class="t-touch">Tap the button below to read the full case</span><span class="t-ptr">Click the button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-eand"><kbd aria-hidden="true">A</kbd><span>The unglamorous middle of 5G</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-pro" aria-labelledby="gk-pro" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Product</span><i>Unlocked</i></span><h3>I take products from 0&nbsp;to&nbsp;1</h3><b class="st-v">500+</b><span class="st-l">GeForce NOW subscribers at launch</span><p class="gk-more"><i aria-hidden="true">▾</i><span class="t-touch">Tap a button below to read the full case</span><span class="t-ptr">Click a button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-gfn"><kbd aria-hidden="true">A</kbd><span>Cloud gaming with NVIDIA</span><i aria-hidden="true">▸</i></a><a class="gk-go b" href="#case-ug"><kbd aria-hidden="true">B</kbd><span>A fiber plan built for gamers</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-hs" aria-labelledby="gk-hs"><div class="st-n gk-intro"><span class="st-k"><span class="st-kt">What I do</span></span><h3>Nine years in telecom across three operators, working between engineering and commercial teams. I understand what the technology can do, and I turn it into products the market will pay for.</h3><p class="gk-tip"><span class="t-touch">Swipe or tap a key to see each skill and its cases</span><span class="t-ptr">Click a key, drag, or use the arrow keys to see each skill and its cases</span></p></div></div><div class="gk-p" role="tabpanel" id="gp-chn" aria-labelledby="gk-chn" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Channel</span><i>Unlocked</i></span><h3>I make digital channels sell</h3><b class="st-v">0.7→1.3%</b><span class="st-l">eShop conversion</span><p class="gk-more"><i aria-hidden="true">▾</i><span class="t-touch">Tap a button below to read the full case</span><span class="t-ptr">Click a button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-eshop"><kbd aria-hidden="true">A</kbd><span>Where the eShop leaked</span><i aria-hidden="true">▸</i></a><a class="gk-go b" href="#case-pay"><kbd aria-hidden="true">B</kbd><span>A flagship phone, by the month</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-ai" aria-labelledby="gk-ai" hidden><div class="st-n lock"><span class="st-k"><span class="st-kt">AI</span><i>Unlocking</i></span><h3>I build with AI to sharpen my craft</h3><b class="st-v">4</b><span class="st-l">AI experiments so far</span><div class="st-bar"><s></s></div><p class="gk-more"><i aria-hidden="true">▾</i><span class="t-touch">Tap the button below to open the AI lab</span><span class="t-ptr">Click the button below to open the AI lab</span></p><span class="st-q"><em>Lab</em><a class="gk-go" href="#builds"><kbd aria-hidden="true">A</kbd><span>Open the experiments</span><i aria-hidden="true">▸</i></a></span></div></div>
+        <div class="gk-stage" id="gkStage"><div class="gk-row" role="tablist" aria-label="What I do" id="gkRow"><button type="button" class="gk on" role="tab" id="gk-net" aria-controls="gp-net" aria-selected="true" tabindex="0" aria-label="Network"><img src="img/key-net.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-pro" aria-controls="gp-pro" aria-selected="false" tabindex="-1" aria-label="Product"><img src="img/key-pro.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-chn" aria-controls="gp-chn" aria-selected="false" tabindex="-1" aria-label="Channel"><img src="img/key-chn.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-ai" aria-controls="gp-ai" aria-selected="false" tabindex="-1" aria-label="AI"><img src="img/key-ai.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="gk" role="tab" id="gk-hs" aria-controls="gp-hs" aria-selected="false" tabindex="-1" aria-label="Hamza Sein"><img src="img/key-hs.webp" alt="" width="640" height="640" loading="lazy" decoding="async" draggable="false"></button></div></div>
+        <div class="gk-p in" role="tabpanel" id="gp-net" aria-labelledby="gk-net"><div class="st-n"><span class="st-k"><span class="st-kt">Network</span><i>Unlocked</i></span><h3>I turn network tech into business products</h3><b class="st-v">4</b><span class="st-l">enterprise 5G products I own at e&amp;</span><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap the button below to read the full case</span><span class="t-ptr">Click the button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-eand"><kbd aria-hidden="true">A</kbd><span>The unglamorous middle of 5G</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-pro" aria-labelledby="gk-pro" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Product</span><i>Unlocked</i></span><h3>I take products from 0&nbsp;to&nbsp;1</h3><b class="st-v">500+</b><span class="st-l">GeForce NOW subscribers at launch</span><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap a button below to read the full case</span><span class="t-ptr">Click a button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-gfn"><kbd aria-hidden="true">A</kbd><span>Cloud gaming with NVIDIA</span><i aria-hidden="true">▸</i></a><a class="gk-go b" href="#case-ug"><kbd aria-hidden="true">B</kbd><span>A fiber plan built for gamers</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-chn" aria-labelledby="gk-chn" hidden><div class="st-n"><span class="st-k"><span class="st-kt">Channel</span><i>Unlocked</i></span><h3>I make digital channels sell</h3><b class="st-v">0.7→1.3%</b><span class="st-l">eShop conversion</span><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap a button below to read the full case</span><span class="t-ptr">Click a button below to read the full case</span></p><span class="st-q"><em>Cases</em><a class="gk-go" href="#case-eshop"><kbd aria-hidden="true">A</kbd><span>Where the eShop leaked</span><i aria-hidden="true">▸</i></a><a class="gk-go b" href="#case-pay"><kbd aria-hidden="true">B</kbd><span>A flagship phone, by the month</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-ai" aria-labelledby="gk-ai" hidden><div class="st-n lock"><span class="st-k"><span class="st-kt">AI</span><i>Unlocking</i></span><h3>I build with AI to sharpen my craft</h3><b class="st-v">4</b><span class="st-l">AI experiments so far</span><div class="st-bar"><s></s></div><p class="gk-more"><i class="gk-px" aria-hidden="true"><svg viewBox="0 0 7 5" shape-rendering="crispEdges"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></i><span class="t-touch">Tap the button below to open the AI lab</span><span class="t-ptr">Click the button below to open the AI lab</span></p><span class="st-q"><em>Lab</em><a class="gk-go" href="#builds"><kbd aria-hidden="true">A</kbd><span>Open the experiments</span><i aria-hidden="true">▸</i></a></span></div></div><div class="gk-p" role="tabpanel" id="gp-hs" aria-labelledby="gk-hs" hidden><div class="st-n gk-intro"><span class="st-k"><span class="st-kt">What I do</span></span><h3>Nine years in telecom across three operators, working between engineering and commercial teams. I understand what the technology can do, and I turn it into products the market will pay for.</h3><p class="gk-tip"><i class="gk-px lr" aria-hidden="true"><svg viewBox="0 0 11 5" shape-rendering="crispEdges"><path d="M2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM1 3h1v1H1zM2 4h1v1H2zM8 0h1v1H8zM9 1h1v1H9zM10 2h1v1h-1zM9 3h1v1H9zM8 4h1v1H8zM4 2h3v1H4z"/></svg></i><span class="t-touch">Swipe or tap a key to see each skill and its cases</span><span class="t-ptr">Click a key, drag, or use the arrow keys to see each skill and its cases</span></p></div></div>
       </div>
     </section>
 
@@ -2444,7 +2526,19 @@ html #what .st{--ln:rgba(60,255,208,.35)}
       <span class="k">What's next</span>
       <h2 id="typeH" aria-label="Let's build something futuristic.">Let's build something futuristic.</h2>
       <p>Nine years in telecom taught me how to turn raw infrastructure into products people pay for. Experimenting with AI keeps me close to what becomes possible next. I want to take the next new product from zero to one: real-time networks, AI agents, interfaces that feel a few years early. If you're working on something like that, I want to hear about it.</p>
-      <form class="cf" id="cf" novalidate data-key="6f6f3a3f-3b16-4c66-b5a4-e5d4a0f216e6">
+      <div class="ct-opts">
+        <a class="ct-o" href="https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a" target="_blank" rel="noopener" data-ct="linkedin"><kbd aria-hidden="true">A</kbd><span><b>Message me on LinkedIn</b><em>Opens my profile in a new tab</em></span><i aria-hidden="true">▸</i></a>
+        <button type="button" class="ct-o b" data-msg aria-haspopup="dialog" aria-controls="msgp"><kbd aria-hidden="true">B</kbd><span><b>Message me here</b><em>A short form, straight to my inbox</em></span><i aria-hidden="true">▸</i></button>
+      </div>
+    </div>
+  </section>
+<div class="cvp msgp" id="msgp" role="dialog" aria-modal="true" aria-labelledby="msgpT" hidden>
+  <div class="cvp-bg" data-close></div>
+  <div class="cvp-card">
+    <button type="button" class="cvp-x" data-close aria-label="Close">&#215;</button>
+    <span class="cvp-k">Message me</span>
+    <h2 id="msgpT">Tell me what you're working on</h2>
+    <form class="cf" id="cf" novalidate data-key="6f6f3a3f-3b16-4c66-b5a4-e5d4a0f216e6">
         <div class="cf-row">
           <label class="cf-f"><span>Your name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
           <label class="cf-f"><span>Work email</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
@@ -2454,12 +2548,11 @@ html #what .st{--ln:rgba(60,255,208,.35)}
         <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="cf-foot">
           <button type="submit" class="cf-send">Send message</button>
-          <a class="cf-alt" href="https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a" target="_blank" rel="noopener">Or message me on LinkedIn</a>
         </div>
         <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
       </form>
-    </div>
-  </section>
+  </div>
+</div>
   <footer class="foot xf" aria-label="Footer">
     <p class="xf-tag"><span class="xf-sl" aria-hidden="true"></span>Turning complex telecom tech<br>into products that sell</p>
     <div class="xf-band">
@@ -2751,17 +2844,19 @@ HudNav(document.getElementById("secnav"));
   const art=b=>{ const m=META[b.id]; return `<img src="img/lab-${b.id}.webp" alt="" draggable="false" onerror="this.outerHTML=this.dataset.ph" data-ph='${crate(m.col,b.locked).replace(/'/g,"&#39;")}'>`; };
 
   /* tabs */
-  const TABS=[["all","All"],["games","Games"],["apps","Apps"],["concepts","Concepts"]];
-  tabsEl.insertAdjacentHTML("beforeend",TABS.map(([k,t])=>`<button type="button" class="asm-tab" data-k="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")+'<span class="asm-key" aria-hidden="true">E</span>');
+  const TABS=[["games","Games"],["apps","Apps"],["concepts","Concepts"]];
+  /* tabs follow the item in view: keep each category together, in tab order */
+  const ORDER=TABS.map(t=>t[0]); items.sort((a,b)=>ORDER.indexOf(META[a.id].type)-ORDER.indexOf(META[b.id].type));
+  tabsEl.insertAdjacentHTML("beforeend",TABS.map(([k,t])=>`<button type="button" class="asm-tab" data-k="${k}" aria-pressed="${k==="games"}">${t}</button>`).join("")+'<span class="asm-key" aria-hidden="true">E</span>');
   const tabs=[...tabsEl.querySelectorAll(".asm-tab")];
-  let filter="all", list=items, sel=0, GAP=0, OBJ=0, ZIG=0, CX=0;
+  let filter="games", list=items, sel=0, GAP=0, OBJ=0, ZIG=0, CX=0;
 
   function geom(){ const w=scene.clientWidth, h=scene.clientHeight, mob=w<=860;
     OBJ=mob?Math.min(210,w*.54):Math.min(270,w*.23); GAP=mob?OBJ*.8:OBJ*.88; ZIG=mob?OBJ*.12:OBJ*.2;
     CX=mob?w/2:w*.6; scene.style.setProperty("--obj",OBJ+"px"); return {w,h,mob}; }
   function pos(i){ const g=geom(); return {x:i*GAP, y:g.h*(g.mob?.4:.42)+(i%2?ZIG:-ZIG)-OBJ/2}; }
   function build(){
-    list=filter==="all"?items:items.filter(b=>META[b.id].type===filter);
+    list=items;
     rail.innerHTML='<span class="asm-tile" aria-hidden="true"><span class="pool"></span><span class="shine"></span></span>'+list.map((b,i)=>{ const m=META[b.id];
       return `<button type="button" class="asm-it${b.locked?" locked":""}" role="option" aria-selected="false" aria-label="${b.n}, ${b.s}" data-i="${i}" tabindex="-1">
         <span class="refl" aria-hidden="true" style="--src:url(img/lab-${b.id}.webp)">${art(b)}</span><span class="obj" style="--src:url(img/lab-${b.id}.webp)">${art(b)}</span><span class="asm-n" aria-hidden="true"><i>${ico(m.stats[0][0])}</i>${m.floor[0]}${m.floor[1]?" "+m.floor[1]:""}</span></button>`; }).join("");
@@ -2773,8 +2868,9 @@ HudNav(document.getElementById("secnav"));
   function select(i,user,force){
     i=Math.max(0,Math.min(list.length-1,i)); if(i===sel&&!force) return; sel=i; const b=list[i], m=META[b.id], p=pos(i);
     rail.style.transform=`translate3d(${CX-p.x-OBJ/2}px,0,0)`;
-    const tile=rail.querySelector(".asm-tile"); tile.style.left=(p.x-OBJ*.15)+"px"; tile.style.top=(p.y+OBJ*.47)+"px";
+    const tile=rail.querySelector(".asm-tile"); tile.style.transform=`translate3d(${(p.x-OBJ*.15).toFixed(1)}px,${(p.y+OBJ*.47).toFixed(1)}px,0)`;
     rail.querySelectorAll(".asm-it").forEach((el,k)=>{ el.classList.toggle("on",k===i); el.setAttribute("aria-selected",k===i); });
+    const ty=m.type; if(ty!==filter||force){ filter=ty; tabs.forEach(t=>{ const on=t.dataset.k===ty; t.setAttribute("aria-pressed",on); if(on&&tabsEl.scrollWidth>tabsEl.clientWidth) tabsEl.scrollTo({left:t.offsetLeft-tabsEl.clientWidth/2+t.offsetWidth/2,behavior:reduce?"auto":"smooth"}); }); }
     prog.style.width=(100/list.length)+"%"; prog.style.left=(i*100/list.length)+"%";
     spec.innerHTML=`<h3>${b.n}</h3><span class="asm-st ${b.st}">${b.locked?LOCK:""}${b.s}</span><p class="asm-tag">${b.tag}</p>
       <ul class="asm-stats">${m.stats.map(([k,l,v])=>`<li>${ico(k)}<span>${l}</span><b>${v}</b></li>`).join("")}</ul>${b.learn?`<p class="asm-learn"><b>What it taught me</b>${b.learn}</p>`:""}`;
@@ -2812,7 +2908,7 @@ HudNav(document.getElementById("secnav"));
       h.textContent=[...full].map((c,i)=>i<done||c===" "?c:GL[(Math.random()*GL.length)|0]).join(""); if(n>=7){ h.textContent=full; return; } } requestAnimationFrame(tick); })(t0); }
 
   /* tabs: Q and E step through them, like shoulder buttons */
-  function setTab(k){ filter=k; tabs.forEach(t=>t.setAttribute("aria-pressed",t.dataset.k===k)); sel=0; build(); }
+  function setTab(k){ const i=list.findIndex(b=>META[b.id].type===k); if(i>=0) select(i,true,true); }
   tabs.forEach(t=>t.addEventListener("click",()=>setTab(t.dataset.k)));
   /* drag to browse */
   scene.addEventListener("dragstart",e=>e.preventDefault());
@@ -3139,7 +3235,10 @@ if(!reduce && "IntersectionObserver" in window){
     if(window.track) track("Case: open",{case:arts[i].id});
   }
   function close(fromPop){
-    if(box.hidden||!box.classList.contains("in")) return; box.classList.remove("in","drag"); box.style.setProperty("--dy","0px"); tOut=setTimeout(()=>{ box.hidden=true; },reduce?0:420); document.documentElement.classList.remove("cx-open"); try{ lenis&&lenis.start(); }catch(e){}
+    if(box.hidden||!box.classList.contains("in")) return;
+    if(growKey&&!reduce&&!box.classList.contains("drag")){ const r=growKey.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight){ clearTimeout(growT); box.style.setProperty("--ci",insetFor(growKey)); box.classList.add("grow"); growT=setTimeout(()=>box.classList.remove("grow"),560); } }
+    growKey=null;
+    box.classList.remove("in","drag"); box.style.setProperty("--dy","0px"); tOut=setTimeout(()=>{ box.hidden=true; },reduce?0:box.classList.contains("grow")?520:420); document.documentElement.classList.remove("cx-open"); try{ lenis&&lenis.start(); }catch(e){}
     if(!fromPop&&pushed){ skipPop++; try{ history.back(); }catch(e){ skipPop--; } } pushed=false;
     if(last&&last.focus) last.focus({preventScroll:true});
   }
@@ -3148,8 +3247,50 @@ if(!reduce && "IntersectionObserver" in window){
     const card=a.closest(".tc"); if(card&&!card.classList.contains("hot")) return;
     if(Math.hypot(e.clientX-downX,e.clientY-downY)>10) return;
     const i=arts.findIndex(x=>"#"+x.id===a.getAttribute("href")); if(i<0) return;
-    e.preventDefault(); e.stopImmediatePropagation(); stage(i);
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(box.hidden&&!reduce&&a.closest("#what")){ const k=a.closest("#what").querySelector(".gk.on"); if(k){ paintOpen(i,k); return; } }
+    stage(i);
   },true);
+  /* opened from a What I do case button: the sheet grows out of that skill's glass key, and folds back into it on close */
+  let growKey=null, growT=0;
+  function insetFor(k){ const r=k.getBoundingClientRect(), sl=sheet.offsetLeft, stp=sheet.offsetTop, sw=sheet.offsetWidth, sh=sheet.offsetHeight;
+    const cx=r.left+r.width/2-sl, cy=r.top+r.height/2-stp, far=Math.max(Math.hypot(cx,cy),Math.hypot(sw-cx,cy),Math.hypot(cx,sh-cy),Math.hypot(sw-cx,sh-cy));
+    box.style.setProperty("--cx",cx.toFixed(1)+"px"); box.style.setProperty("--cy",cy.toFixed(1)+"px"); box.style.setProperty("--r0",(r.width*.42).toFixed(1)+"px"); box.style.setProperty("--r1",(far+4).toFixed(1)+"px");
+    return ""; }
+  /* splash: two shock rings and droplets bursting out of the key */
+  function splash(k){ const r=k.getBoundingClientRect(), fx=document.createElement("div"); fx.className="cx-splash"; fx.setAttribute("aria-hidden","true");
+    fx.style.left=(r.left+r.width/2)+"px"; fx.style.top=(r.top+r.height/2)+"px"; fx.style.setProperty("--s",r.width+"px");
+    let h='<i class="ring"></i><i class="ring b"></i>'; for(let n=0;n<14;n++){ const a=n/14*Math.PI*2+Math.random()*.3, d=r.width*(.9+Math.random()*1.1), z=4+Math.random()*7;
+      h+=`<b style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--z:${z.toFixed(0)}px;--dl:${(Math.random()*.08).toFixed(2)}s" class="${n%3?"":"p"}"></b>`; }
+    fx.innerHTML=h; document.body.appendChild(fx); setTimeout(()=>fx.remove(),900); }
+  /* the paint slash from inside the sheet, bursting out of the glass key and filling the screen before the case shows */
+  function paintOpen(i,k){
+    if(busy) return; if(!stripImg){ grow(i,k); return; } busy=true; const im=stripImg;
+    last=document.activeElement; clearTimeout(tOut); growKey=null; box.classList.add("cold"); box.hidden=false; document.documentElement.classList.add("cx-open"); try{ lenis&&lenis.stop(); }catch(e){}
+    const w=Math.min(innerWidth,880), hh=innerHeight-56, r={left:(innerWidth-w)/2,top:56,width:w,height:hh};
+    Object.assign(wipe.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
+    { const sc=Math.max(r.width/FW,r.height/FH), dw=FW*sc, dh=FH*sc; geo={w:r.width,dw,dh,dx:(r.width-dw)/2,dy:r.height-dh}; [pv,pm].forEach(el=>{ el.style.webkitMaskSize=el.style.maskSize=`${dw.toFixed(1)}px ${(dh*NF).toFixed(1)}px`; }); clearP(); }
+    const kr=k.getBoundingClientRect(), st=wipe.querySelector(".cx-stage"); st.classList.remove("on");
+    { const ox=kr.left+kr.width/2-r.left, oy=kr.top+kr.height/2-r.top, far=Math.max(Math.hypot(ox,oy),Math.hypot(r.width-ox,oy),Math.hypot(ox,r.height-oy),Math.hypot(r.width-ox,r.height-oy));
+      wipe.style.transition="none"; wipe.style.borderRadius="0"; wipe.style.clipPath=`circle(${(kr.width*.45).toFixed(1)}px at ${ox.toFixed(1)}px ${oy.toFixed(1)}px)`;
+      wipe.classList.add("on"); void wipe.offsetWidth; wipe.style.transition="clip-path .6s cubic-bezier(.3,.7,.2,1)"; wipe.style.clipPath=`circle(${(far+20).toFixed(1)}px at ${ox.toFixed(1)}px ${oy.toFixed(1)}px)`; }
+    box.classList.add("fadein");
+    k.classList.add("launch"); setTimeout(()=>k.classList.remove("launch"),600);
+    /* hide the page behind only once the paint covers it, so the burst reads against the section it came from */
+    const busyT=setTimeout(()=>{ document.documentElement.classList.add("cx-busy"); document.querySelectorAll("video").forEach(v=>{ if(!v.paused){ v.dataset.cxp=1; v.pause(); } }); },480);
+    const done=()=>{ clearTimeout(busyT); clearP(); wipe.classList.remove("on","shake"); Object.assign(wipe.style,{transition:"",clipPath:"",borderRadius:""}); box.classList.remove("cold","fadein"); unbusy(); busy=false; };
+    const guard=setTimeout(()=>{ done(); if(!arts[i].classList.contains("on")||box.hidden) show(i); },4000);
+    const inF=[0,1,2,3,4,5], outF=Array.from({length:NOUT},(_,n)=>NIN+n);
+    play(im,inF,10).then(()=>{ box.classList.remove("cold"); show(i); wipe.classList.remove("shake"); void wipe.offsetWidth; wipe.classList.add("shake"); return new Promise(r2=>setTimeout(r2,260)); })
+      .then(()=>play(im,outF,24)).then(()=>{ clearTimeout(guard); done(); },()=>{ clearTimeout(guard); done(); });
+  }
+  function grow(i,k){
+    clearTimeout(tOut); clearTimeout(growT); last=document.activeElement; growKey=k;
+    box.hidden=false; box.classList.remove("in"); box.classList.add("grow"); box.style.setProperty("--ci",insetFor(k));
+    k.classList.add("launch"); setTimeout(()=>k.classList.remove("launch"),600); splash(k);
+    show(i);
+    growT=setTimeout(()=>box.classList.remove("grow"),720);
+  }
   document.getElementById("cxClose").addEventListener("click",()=>close());
   document.getElementById("cxScrim").addEventListener("click",()=>close());
   /* swipe the sheet down to close: from the handle bar, or anywhere once scrolled to the top */
@@ -3764,9 +3905,13 @@ route(); onScroll();
 </script>
 <script>(function(){var t=document.getElementById('skillTree');if(!t||!('IntersectionObserver' in window))return;t.classList.add('st-js');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){t.classList.add('lit');o.disconnect()}},{threshold:.3});o.observe(t)})();</script>
 <script>document.querySelectorAll(".gks").forEach(function(h){const ks=[...h.querySelectorAll(".gk")],ps=[...h.querySelectorAll(".gk-p")],st=h.querySelector(".gk-stage");let cur=ks.findIndex(k=>k.classList.contains("on"));
-const N=ks.length, prevD=ks.map(()=>0); const off=i=>{let d=((i-cur)%N+N)%N; if(d>N/2) d-=N; return d;};
-function lay(dx){const K=ks[0].offsetWidth,mob=innerWidth<=760;ks.forEach((k,i)=>{const d=off(i),a=Math.abs(d); if(Math.abs(d-prevD[i])>1&&dx===undefined){k.style.transition="none";requestAnimationFrame(()=>requestAnimationFrame(()=>k.style.transition=""));} prevD[i]=d;const s=d===0?1:a===1?.62:.46;const x=d===0?0:Math.sign(d)*(K*.5+K*(mob?.12:.16)+K*.62*.5+(a-1)*K*.5);k.style.setProperty("--x",(x+(dx||0))+"px");k.style.setProperty("--s",s);k.style.opacity=d===0?1:a===1?.36:.16;k.style.zIndex=10-a;});}
-let dir=0;function sel(i,focus,press){i=((i%N)+N)%N;const same=i===cur,prev=cur;const fwd=((i-prev)%N+N)%N;cur=i;ks.forEach((k,n)=>{const on=n===i;k.classList.toggle("on",on);k.setAttribute("aria-selected",on);k.tabIndex=on?0:-1;});lay();if(press!==false){ks[i].classList.remove("press","lit");h.classList.remove("flash");void ks[i].offsetWidth;ks[i].classList.add(same?"press":"lit");h.classList.add("flash");}if(!same){const fx=(dir||(fwd<=N/2?1:-1))*60;dir=0;ps.forEach((p,n)=>{p.hidden=n!==i;p.classList.remove("in");p.style.transform="";p.style.opacity="";p.style.transition="";});ps[i].style.setProperty("--fx",fx+"px");void ps[i].offsetWidth;ps[i].classList.add("in");if(window.track)track("Skill: open",{key:ks[i].id});}if(focus)ks[i].focus({preventScroll:true});}
+const N=ks.length, prevD=ks.map(()=>0);
+const CHEV=d=>`<svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;
+st.insertAdjacentHTML("afterend",`<button type="button" class="gk-arw l" aria-label="Previous skill">${CHEV("M2 0h1v1H2zM1 1h1v2H1zM0 3h1v1H0zM1 4h1v2H1zM2 6h1v1H2z")}</button><button type="button" class="gk-arw r" aria-label="Next skill">${CHEV("M1 0h1v1H1zM2 1h1v2H2zM3 3h1v1H3zM2 4h1v2H2zM1 6h1v1H1z")}</button><div class="gk-count" aria-hidden="true"><span class="gk-cn"></span><span class="gk-seg">${ks.map(()=>"<i></i>").join("")}</span></div>`);
+const cn=h.querySelector(".gk-cn"), segs=[...h.querySelectorAll(".gk-seg i")];
+const count=()=>{ cn.textContent=(cur+1)+" / "+N; segs.forEach((g,n)=>g.classList.toggle("on",n===cur)); }; const off=i=>{let d=((i-cur)%N+N)%N; if(d>N/2) d-=N; return d;};
+function lay(dx){const K=ks[0].offsetWidth,mob=innerWidth<=760;ks.forEach((k,i)=>{const d=off(i),a=Math.abs(d); if(Math.abs(d-prevD[i])>1&&dx===undefined){k.style.transition="none";requestAnimationFrame(()=>requestAnimationFrame(()=>k.style.transition=""));} prevD[i]=d;const s=d===0?1:a===1?.62:.46;const x=d===0?0:Math.sign(d)*(K*.5+K*(mob?.12:.16)+K*.62*.5+(a-1)*K*.5);k.style.setProperty("--x",(x+(dx||0))+"px");k.style.setProperty("--s",s);k.style.opacity=d===0?1:a===1?.62:.3;k.style.zIndex=10-a;});}
+let dir=0;function sel(i,focus,press){i=((i%N)+N)%N;const same=i===cur,prev=cur;const fwd=((i-prev)%N+N)%N;cur=i;ks.forEach((k,n)=>{const on=n===i;k.classList.toggle("on",on);k.setAttribute("aria-selected",on);k.tabIndex=on?0:-1;});lay();count();if(press!==false){ks[i].classList.remove("press","lit");h.classList.remove("flash");void ks[i].offsetWidth;ks[i].classList.add(same?"press":"lit");h.classList.add("flash");}if(!same){const fx=(dir||(fwd<=N/2?1:-1))*60;dir=0;ps.forEach((p,n)=>{p.hidden=n!==i;p.classList.remove("in");p.style.transform="";p.style.opacity="";p.style.transition="";});ps[i].style.setProperty("--fx",fx+"px");void ps[i].offsetWidth;ps[i].classList.add("in");if(window.track)track("Skill: open",{key:ks[i].id});}if(focus)ks[i].focus({preventScroll:true});}
 ks.forEach((k,i)=>k.addEventListener("click",()=>{if(moved)return;sel(i);}));
 h.querySelector(".gk-row").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();sel(cur+(e.key==="ArrowRight"?1:-1),true);}});
 let sx=null,sy=0,dx=0,moved=false,horiz=null,dragging=false,rafD=0;h.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.target.closest("a"))return;sx=e.clientX;sy=e.clientY;dx=0;moved=false;horiz=null;});
@@ -3783,9 +3928,13 @@ let vis=false,touched=false,nT=0,hold=0,hover=false;const row=h.querySelector(".
   if(matchMedia("(hover:hover)").matches){ h.addEventListener("mouseenter",()=>{hover=true;}); h.addEventListener("mouseleave",()=>{hover=false; hold=Math.max(hold,performance.now()+1500);}); }
   ks.forEach(k=>k.addEventListener("click",pause));
   if("IntersectionObserver" in window&&!reduce)new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearInterval(nT);if(vis){hold=Math.max(hold,performance.now()+1800);nT=setInterval(tick,AUTO);}},{threshold:.35}).observe(h);
-const map={"1":0,"2":1,"3":3,"4":4};
+const map={"1":0,"2":1,"3":2,"4":3};
 addEventListener("keydown",e=>{if(!vis||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;const c=document.getElementById("cases");if(c&&!c.hidden)return;if(e.key in map){pause();sel(map[e.key]);}});
-addEventListener("resize",()=>lay());lay();
+h.querySelector(".gk-arw.l").addEventListener("click",()=>{pause();dir=-1;sel(cur-1);});
+h.querySelector(".gk-arw.r").addEventListener("click",()=>{pause();dir=1;sel(cur+1);});
+/* first time the keys come into view: a small sideways nudge so it reads as draggable */
+if("IntersectionObserver" in window&&!reduce){const rw=h.querySelector(".gk-row");const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();setTimeout(()=>{rw.classList.add("nudge");setTimeout(()=>rw.classList.remove("nudge"),1000);},500);},{threshold:.6});io.observe(st);}
+addEventListener("resize",()=>lay());lay();count();
 });</script>
 <script>
 /* visitor weather: approximate location from the connection, current conditions from Open-Meteo. Fails silently. ?wx=storm|sun|moon|pcday|pcnight|cloudy|rain|snow forces a state for previewing */
@@ -3835,6 +3984,13 @@ addEventListener("resize",()=>lay());lay();
     </div>
   </div>
 </div>
+<script>(function(){const m=document.getElementById("msgp");if(!m)return;let last=null;
+const open=()=>{last=document.activeElement;m.hidden=false;document.documentElement.classList.add("cvp-lock");try{lenis&&lenis.stop()}catch(e){}const f=m.querySelector("input[name=name]");(f||m.querySelector(".cvp-x")).focus({preventScroll:true});if(window.track)track("Contact: open form")};
+const close=()=>{if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove("cvp-lock");try{lenis&&lenis.start()}catch(e){}if(last&&last.focus)last.focus({preventScroll:true})};
+document.querySelectorAll("[data-msg]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();open()}));
+m.addEventListener("click",e=>{if(e.target.closest("[data-close]"))close()});
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+document.querySelectorAll("[data-ct=linkedin]").forEach(a=>a.addEventListener("click",()=>{if(window.track)track("Contact: LinkedIn")}));})();</script>
 <script>(function(){const m=document.getElementById("cvp");if(!m)return;let last=null;
 const open=()=>{last=document.activeElement;m.hidden=false;document.documentElement.classList.add("cvp-lock");try{lenis&&lenis.stop()}catch(e){}m.querySelector(".cvp-x").focus();if(window.track)track("CV picker: open")};
 const close=()=>{if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove("cvp-lock");try{lenis&&lenis.start()}catch(e){}if(last&&last.focus)last.focus()};
