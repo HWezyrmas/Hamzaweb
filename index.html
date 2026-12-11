@@ -1911,6 +1911,22 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* HS mark as voxel SVG */
+.hsv{display:block;width:100%;height:100%;overflow:visible}
+.hsv polygon{stroke-width:.06;stroke-linejoin:round;transition:fill .12s,stroke .12s}
+.hsv .fy{fill:#c8fff0;stroke:#c8fff0}.hsv .fx{fill:#7b45ff;stroke:#7b45ff}.hsv .fz{fill:#4426d6;stroke:#4426d6}
+.hsv g.c0 polygon{fill:#fff;stroke:#fff;transition:none}
+.hsv g.c1 .fy{fill:#3cffd0;stroke:#3cffd0}.hsv g.c1 .fx,.hsv g.c1 .fz{fill:#2fd9b0;stroke:#2fd9b0}
+.hsv g.c2 .fy{fill:#7effe2;stroke:#7effe2}.hsv g.c2 .fx{fill:#5a6dff;stroke:#5a6dff}.hsv g.c2 .fz{fill:#3b5fe0;stroke:#3b5fe0}
+.hsv g.c3 .fy{fill:#a8fff0;stroke:#a8fff0}.hsv g.c3 .fx{fill:#6a57ff;stroke:#6a57ff}
+.h-logo .hsv{position:absolute;inset:0;z-index:1;filter:drop-shadow(0 0 calc(2px + 4px*var(--g,0)) rgba(60,255,208,calc(.35 + .5*var(--g,0)))) drop-shadow(0 0 calc(8px + 14px*var(--g,0)) rgba(110,50,255,calc(.35 + .3*var(--g,0))));transition:filter .25s}
+.h-halo{transition:opacity .25s,transform .25s}
+.intro-stage .hsv,body>.hsv{filter:drop-shadow(0 0 8px rgba(60,255,208,.45)) drop-shadow(0 0 26px rgba(110,50,255,.55))}
+.hsv.snap{animation:hsSnap .42s steps(5);transform-box:fill-box;transform-origin:50% 50%}
+.hsv.flare{filter:drop-shadow(0 0 14px rgba(60,255,208,.9)) drop-shadow(0 0 40px rgba(110,50,255,.8))!important}
+.intro-stage .hsv g.c0 polygon{fill:#fff;stroke:#fff;filter:drop-shadow(0 0 .4px #fff)}
+@keyframes hsSnap{from{transform:scale(1.07)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.hsv polygon{transition:none}}
 /* touch screens: the hero is sized once from the screen height and only re-measured when the width changes, so the browser bar sliding in and out (in-app browsers resize the whole page) no longer resizes it */
 @media (pointer:coarse){
   html.vfix .hero{min-height:max(600px,var(--vh0))!important}
@@ -2525,7 +2541,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 <script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
 (function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth; const R=document.documentElement, pin=()=>{ R.style.setProperty("--vh0",innerHeight+"px"); R.classList.add("vfix"); }; pin();
   addEventListener("resize",e=>{ if(innerWidth===w){ e.stopImmediatePropagation(); try{ if(typeof lenis!=="undefined"&&lenis) lenis.resize(); }catch(_){} return; } w=innerWidth; pin(); },true); })();</script>
-<script>try{if(localStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
+<script>try{if(/(^|\.)hamzasein\.com$/.test(location.hostname)&&localStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
 <style>html.intro-seen #intro{opacity:0!important;pointer-events:none}</style>
 <style>html{background:#06031a}</style>
 </head>
@@ -2783,7 +2799,6 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ---------- visitor analytics (Umami: no cookies, country/city, referrer, events) ---------- */
 window.UMAMI_ID="c82ac5f4-5222-4fb5-998f-3aaa7e710ab0";   // paste the Website ID from cloud.umami.is here
@@ -4006,122 +4021,124 @@ const HS={targetY:()=>null};
   imgs.forEach(im=>io.observe(im));
 })();
 
-/* ================= HS mark: self-build, impossible reveal, endless current (three.js) ================= */
+/* ================= HS mark: voxel SVG, built in steps, impossible join, endless current (no three.js) ================= */
 (function(){
   const intro=document.getElementById("intro"), stage=document.getElementById("introStage"), flashEl=document.getElementById("introFlash"), slot=document.getElementById("hLogo");
-  const done=()=>{ window.__introDone=true; dispatchEvent(new Event("hsintrodone")); intro.classList.add("gone"); document.documentElement.classList.remove("intro-lock"); if(typeof lenis!=="undefined"&&lenis) lenis.scrollTo(0,{immediate:true}); scrollTo(0,0); setTimeout(()=>intro.remove(),600); };
-  if(!window.THREE){ done(); return; }
-  const T=THREE;
-  /* geometry in logo space (X right-down, Y left-down, Z up) -> three (x=X, y=Z, z=Y) */
-  const b=4,a=8,ox=7;
-  const RUNS=[ // [axis, fixed X,Y,Z, from, to]   cells inclusive, grows from->to
-    ["z",0,0,0, 0,8],            // H left leg
-    ["z",5,0,0, 0,3],            // H right leg, lower
-    ["x",0,0,4, 0,ox+a],         // crossbar running into the S middle arm
-    ["z",5,0,0, 5,8],            // H right leg, upper
-    ["z",ox,0,0, 4,8],           // S upper-left vertical
-    ["x",0,0,8, ox,ox+a],        // S top arm
-    ["z",ox+a,0,0, 4,0],         // S lower-right vertical
-    ["x",0,0,0, ox+a,ox],        // S bottom arm
-    ["y",ox,0,0, -1,-7],         // closing beam, really 8 cells off along the view axis
-  ];
-  const LIGHT=[0x7ef7d8,0x5200ff,0x160a4a], DARK=[0xc8fff0,0x7b45ff,0x4426d6];
-  const holoU={uT:{value:-99},uHolo:{value:0}};
-  const mats=[0,1,2,3,4,5].map(()=>{ const m=new T.MeshBasicMaterial({color:0xffffff});
-    m.onBeforeCompile=sh=>{ sh.uniforms.uT=holoU.uT; sh.uniforms.uHolo=holoU.uHolo;
-      sh.vertexShader="varying vec3 vWp;\n"+sh.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\n vWp=(modelMatrix*vec4(transformed,1.0)).xyz;");
-      sh.fragmentShader="uniform float uT; uniform float uHolo; varying vec3 vWp;\n"+sh.fragmentShader.replace("#include <dithering_fragment>",
-        "float hs=dot(vWp,vec3(0.6,-0.55,0.58));\n float band=exp(-pow((hs-uT)/2.6,2.0));\n vec3 rb=0.5+0.5*cos(6.2831*(hs*0.07+vec3(0.0,0.33,0.67)));\n gl_FragColor.rgb=mix(gl_FragColor.rgb,rb*0.9+0.25,band*0.8*uHolo)+band*uHolo*0.22;\n #include <dithering_fragment>"); };
-    return m; });
-  // three box face order: +x,-x,+y,-y,+z,-z  ->  +X violet, -X violet dark, +Z(top) mint, -Z navy, +Y navy, -Y navy dark
-  function paint(P){ const c=P.map(v=>new T.Color(v)); mats[0].color.copy(c[1]); mats[1].color.copy(c[1]).multiplyScalar(.7); mats[2].color.copy(c[0]); mats[3].color.copy(c[2]).multiplyScalar(.8); mats[4].color.copy(c[2]); mats[5].color.copy(c[2]).multiplyScalar(.75); }
-  paint(DARK);
-  const scene=new T.Scene(), group=new T.Group(); scene.add(group);
-  const meshes=RUNS.map(([ax,X,Y,Z,f,t])=>{
-    const n=Math.abs(t-f)+1, g=new T.BoxGeometry(ax==="x"?n:1, ax==="z"?n:1, ax==="y"?n:1);
-    const m=new T.Mesh(g,mats); const lo=Math.min(f,t), dir=Math.sign(t-f)||1;
-    const c={x:X+.5,y:Y+.5,z:Z+.5}; c[ax]=lo+n/2;
-    m.position.set(c.x,c.z,c.y); m.userData={ax,n,dir,lo,c}; group.add(m); return m; });
-  const box=new T.Box3().setFromObject(group), ctr=box.getCenter(new T.Vector3()); meshes.forEach(m=>m.position.sub(ctr));
-  /* path for the light pulse: crossbar -> around the S, then the loop repeats through the impossible join */
-  const L=(x,y,z)=>new T.Vector3(x+.5,z+.5,y+.5).sub(ctr);
-  const loop=[L(ox,0,4),L(ox+a,0,4),L(ox+a,0,0),L(ox,0,0),L(ox,-8,0) /* == top-right on screen */];
-  const loop2=[L(ox+a,0,8),L(ox,0,8),L(ox,0,4)];
-  const lead=[L(0,0,0),L(0,0,4),L(ox,0,4)];
-  const pulse=new T.Mesh(new T.BoxGeometry(1.12,1.12,1.12),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95}));
-  const trail=[...Array(7)].map((_,i)=>{ const m=new T.Mesh(new T.BoxGeometry(1.08,1.08,1.08),new T.MeshBasicMaterial({color:0x3cffd0,transparent:true,opacity:.7*(1-i/7)})); m.visible=false; group.add(m); return m; });
-  pulse.visible=false; group.add(pulse);
-  const renderer=new T.WebGLRenderer({antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
-  stage.appendChild(renderer.domElement);
-  const cam=new T.OrthographicCamera(-1,1,1,-1,-200,200);
-  const corners=[]; RUNS.forEach(([ax,X,Y,Z,f,t])=>{ const lo={x:X,y:Y,z:Z}, hi={x:X+1,y:Y+1,z:Z+1}; lo[ax]=Math.min(f,t); hi[ax]=Math.max(f,t)+1;
-    for(const a of [lo.x,hi.x]) for(const b of [lo.y,hi.y]) for(const c of [lo.z,hi.z]) corners.push(new T.Vector3(a,c,b).sub(ctr)); });
-  let halfH=1, asp=1, HFIX=0, lastAsp=.9;
-  function fit(el){ const w=el.clientWidth||1,h=el.clientHeight||1; renderer.setSize(w,h,false); asp=w/h; frame2(); }
-  function frame2(){ cam.updateMatrixWorld(); const inv=cam.matrixWorldInverse; let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-    corners.forEach(c=>{ const p=c.clone().applyMatrix4(inv); x0=Math.min(x0,p.x); x1=Math.max(x1,p.x); y0=Math.min(y0,p.y); y1=Math.max(y1,p.y); });
-    const cx=(x0+x1)/2, cy=(y0+y1)/2; halfH=HFIX||Math.max((y1-y0)/2,(x1-x0)/2/asp)*(host===slot?1.02:1.08); lastAsp=(x1-x0)/(y1-y0);
-    cam.left=cx-halfH*asp; cam.right=cx+halfH*asp; cam.top=cy+halfH; cam.bottom=cy-halfH; cam.updateProjectionMatrix(); }
-  let host=stage;
-  const ISO_AZ=Math.PI/4, ISO_EL=Math.atan(1/Math.SQRT2);
-  function view(az,el){ const r=60; cam.position.set(r*Math.cos(el)*Math.cos(az), r*Math.sin(el), r*Math.cos(el)*Math.sin(az)); cam.lookAt(0,0,0); frame2(); }
-  const AZ0=ISO_AZ+0.62, EL0=0.4;
-  fit(host); view(AZ0,EL0); const h0=halfH; view(ISO_AZ,ISO_EL); HFIX=Math.max(h0,halfH); frame2(); slot.style.setProperty("--la",lastAsp.toFixed(3));
+  const done=()=>{ window.__introDone=true; dispatchEvent(new Event("hsintrodone")); intro.classList.add("gone"); document.documentElement.classList.remove("intro-lock"); if(typeof lenis!=="undefined"&&lenis) lenis.scrollTo(0,{immediate:true}); scrollTo(0,0); };
+  const NS="http://www.w3.org/2000/svg";
+  /* geometry in logo space (X right-down, Y left-down, Z up); drawn with x=X, y=Z (up), z=Y */
+  const ox=7,a=8;
+  const RUNS=[ // [axis, fixed X,Y,Z, from, to] cells inclusive, built from -> to
+    ["z",0,0,0, 0,8],["z",5,0,0, 0,3],["x",0,0,4, 0,ox+a],["z",5,0,0, 5,8],["z",ox,0,0, 4,8],
+    ["x",0,0,8, ox,ox+a],["z",ox+a,0,0, 4,0],["x",0,0,0, ox+a,ox],["y",ox,0,0, -1,-7] ];
+  const cells=[], at=new Map(), K=(X,Y,Z)=>X+","+Y+","+Z;
+  RUNS.forEach(([ax,X,Y,Z,f,t])=>{ const d=Math.sign(t-f)||1; for(let v=f;;v+=d){ const c={X,Y,Z}; c[ax==="x"?"X":ax==="y"?"Y":"Z"]=v; const k=K(c.X,c.Y,c.Z);
+    if(!at.has(k)){ const cell={X:c.X,Y:c.Y,Z:c.Z,x:c.X+.5,y:c.Z+.5,z:c.Y+.5,i:cells.length}; at.set(k,cell); cells.push(cell); } if(v===t) break; } });
+  let cx=0,cy=0,cz=0; cells.forEach(c=>{ cx+=c.x; cy+=c.y; cz+=c.z; }); cx/=cells.length; cy/=cells.length; cz/=cells.length;
+  cells.forEach(c=>{ c.x-=cx; c.y-=cy; c.z-=cz; });
+  /* the three faces we ever see (camera stays in the +x,+y,+z octant); skip faces buried against a neighbour */
+  const FACES=[ {n:[1,0,0],q:[[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5],[.5,-.5,.5]],nb:(c)=>K(c.X+1,c.Y,c.Z),cl:"fx"},
+                {n:[0,1,0],q:[[-.5,.5,-.5],[.5,.5,-.5],[.5,.5,.5],[-.5,.5,.5]],nb:(c)=>K(c.X,c.Y,c.Z+1),cl:"fy"},
+                {n:[0,0,1],q:[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]],nb:(c)=>K(c.X,c.Y+1,c.Z),cl:"fz"} ];
+  function makeSvg(){ const s=document.createElementNS(NS,"svg"); s.setAttribute("class","hsv"); s.setAttribute("aria-hidden","true"); s.setAttribute("shape-rendering","geometricPrecision");
+    const gs=cells.map(c=>{ const g=document.createElementNS(NS,"g"); const ps=FACES.filter(F=>!at.has(F.nb(c))).map(F=>{ const p=document.createElementNS(NS,"polygon"); p.setAttribute("class",F.cl); g.appendChild(p); return {p,F}; }); g.__f=ps; s.appendChild(g); return g; });
+    return {s,gs}; }
+  const ISO_AZ=Math.PI/4, ISO_EL=Math.atan(1/Math.SQRT2), AZ0=ISO_AZ+.62, EL0=.4;
+  function basis(az,el){ const d=[Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az)];
+    let r=[d[2],0,-d[0]]; const rl=Math.hypot(r[0],r[2]); r=[r[0]/rl,0,r[2]/rl];
+    const u=[d[1]*r[2]-d[2]*r[1], d[2]*r[0]-d[0]*r[2], d[0]*r[1]-d[1]*r[0]]; return {d,r,u}; }
+  const P=(B,x,y,z)=>[x*B.r[0]+y*B.r[1]+z*B.r[2], -(x*B.u[0]+y*B.u[1]+z*B.u[2])];
+  function bounds(az,el){ const B=basis(az,el); let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    cells.forEach(c=>{ for(const dx of[-.5,.5]) for(const dy of[-.5,.5]) for(const dz of[-.5,.5]){ const [sx,sy]=P(B,c.x+dx,c.y+dy,c.z+dz); x0=Math.min(x0,sx); x1=Math.max(x1,sx); y0=Math.min(y0,sy); y1=Math.max(y1,sy); } });
+    return [x0,y0,x1,y1]; }
+  function draw(m,az,el,shown){ const B=basis(az,el), d=B.d;
+    const order=cells.map(c=>c.i).sort((i,j)=>(cells[i].x*d[0]+cells[i].y*d[1]+cells[i].z*d[2])-(cells[j].x*d[0]+cells[j].y*d[1]+cells[j].z*d[2]));
+    order.forEach(i=>{ const c=cells[i], g=m.gs[i]; m.s.appendChild(g); g.style.visibility=shown&&!shown[i]?"hidden":"";
+      g.__f.forEach(({p,F})=>{ p.setAttribute("points",F.q.map(([qx,qy,qz])=>P(B,c.x+qx,c.y+qy,c.z+qz).map(v=>v.toFixed(3)).join(",")).join(" ")); }); }); }
+  function frameBox(m,boxes,pad){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; boxes.forEach(b=>{ x0=Math.min(x0,b[0]); y0=Math.min(y0,b[1]); x1=Math.max(x1,b[2]); y1=Math.max(y1,b[3]); });
+    const w=x1-x0, h=y1-y0; m.s.setAttribute("viewBox",[x0-w*pad,y0-h*pad,w*(1+2*pad),h*(1+2*pad)].map(v=>v.toFixed(3)).join(" ")); return w/h; }
   const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, clamp=v=>Math.max(0,Math.min(1,v));
-  function grow(m,k){ const d=m.userData; const s=Math.max(.0001,k); m.scale.set(1,1,1); const key=d.ax==="x"?"x":d.ax==="z"?"y":"z"; m.scale[key]=s;
-    const len=d.n*s, start=d.dir>0? d.lo : d.lo+d.n; const centerAlong= d.dir>0? start+len/2 : start-len/2; const c={...d.c}; c[d.ax]=centerAlong; m.position.set(c.x-ctr.x,c.z-ctr.y,c.y-ctr.z); m.visible=k>0; }
-  const reduceM=reduce;
-  let t0=performance.now(), phase="build", landed=false, pulseT=0;
-  const BUILD=1.25, TURN=1.0;
-  /* the intro plays once per visitor (campaign visits included); repeat visits land straight on the page */
-  let seenIntro=false; try{ seenIntro=localStorage.getItem("hsIntroSeen")==="1"; localStorage.setItem("hsIntroSeen","1"); }catch(e){}
-  if(reduceM||seenIntro){ phase="skip"; intro.style.transition="none"; intro.classList.add("out"); }
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- header mark ---- */
+  const H=makeSvg(); const isoBox=bounds(ISO_AZ,ISO_EL); slot.style.setProperty("--la",frameBox(H,[isoBox],.02).toFixed(3)); draw(H,ISO_AZ,ISO_EL); slot.appendChild(H.s);
+
+  /* the current: one voxel at a time around the S and through the impossible join, forever */
+  const C=(X,Y,Z)=>at.get(K(X,Y,Z)).i, path=[];
+  for(let X=ox;X<=ox+a;X++) path.push(C(X,0,4));          // crossbar into the middle arm
+  for(let Z=3;Z>=0;Z--) path.push(C(ox+a,0,Z));           // down the right
+  for(let X=ox+a-1;X>=ox;X--) path.push(C(X,0,0));        // back along the bottom
+  for(let Y=-1;Y>=-7;Y--) path.push(C(ox,Y,0));           // out along the closing beam...
+  const JOIN=path.length;
+  for(let X=ox+a;X>=ox;X--) path.push(C(X,0,8));          // ...and it arrives at the top. Impossible.
+  for(let Z=7;Z>=5;Z--) path.push(C(ox,0,Z));             // down the left, back to the crossbar
+  const TRAIL=["c0","c1","c2","c3"]; let step=0, rest=0, cur=null;
+  function tick(){ if(document.hidden) return;
+    H.gs.forEach(g=>g.classList.remove(...TRAIL));
+    if(rest>0){ rest--; return; }
+    for(let j=0;j<TRAIL.length;j++){ const k=step-j; if(k>=0) H.gs[path[k%path.length]].classList.add(TRAIL[j]); }
+    const k=step%path.length; slot.style.setProperty("--g",(k>=JOIN-2&&k<=JOIN+3)?1:0);
+    step++; if(step%path.length===0&&step>=path.length*2){ step=0; rest=26; slot.style.setProperty("--g",0); } }
+  function startCurrent(){ if(RM||cur) return; cur=setInterval(tick,62); }
+
+  /* tap or hover: turn the mark so the trick shows, then spring back */
+  let spin=0;
+  function turn(){ if(RM||spin) return; const t0=performance.now(), dAz=.55, dEl=-.12;
+    const springK=k=>1-Math.cos(k*Math.PI*2.4)*Math.exp(-k*5.2);
+    (function f(now){ const t=(now-t0)/1000; let k;
+      if(t<.34) k=1-Math.pow(1-t/.34,3); else if(t<.62) k=1; else k=1-springK(clamp((t-.62)/.75));
+      draw(H,ISO_AZ+dAz*k,ISO_EL+dEl*k);
+      if(t<1.37) spin=requestAnimationFrame(f); else { draw(H,ISO_AZ,ISO_EL); spin=0; } })(t0);
+    if(window.track) track("Logo: turned"); }
+  const id=slot.closest("a")||slot;
+  if(matchMedia("(hover:hover)").matches) id.addEventListener("pointerenter",turn);
+  id.addEventListener("click",turn);
+
+  /* ---- intro: one glowing block, then the current lays the mark down block by block at an angle where nothing joins;
+         on the last block the view snaps to the impossible angle, the current closes the loop, the mark flares and flies up ---- */
+  const HOLD=.38, LAY=.02, SNAP=.45, LOOP=.016, FLARE=.32;
+  /* on the live domain it plays once per visitor; anywhere else (previews) it plays every load */
+  let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&localStorage.getItem("hsIntroSeen")==="1"; localStorage.setItem("hsIntroSeen","1"); }catch(e){}
   document.documentElement.classList.add("intro-lock");
+  if(RM||seenIntro){ intro.style.transition="none"; intro.classList.add("out"); done(); startCurrent(); return; }
+  const I=makeSvg(); frameBox(I,[bounds(AZ0,EL0),bounds(AZ0+.12,EL0+.04),isoBox],.06); stage.appendChild(I.s);
+  const seq=cells.map(c=>c.i), shown=new Array(cells.length).fill(0);
+  const T1=HOLD, T2=T1+seq.length*LAY, T3=T2+SNAP, T4=T3+path.length*LOOP, T5=T4+FLARE;
+  const mark=(gs,list,head)=>{ gs.forEach(g=>g.classList.remove(...TRAIL)); for(let j=0;j<TRAIL.length;j++){ const k=head-j; if(k>=0&&k<list.length) gs[list[k]].classList.add(TRAIL[j]); } };
+  const backOut=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
+  let phase="go", t0=performance.now(), landed=false, lastKey="";
   function land(instant){
-    if(landed) return; landed=true; phase="current";
-    meshes.forEach(m=>grow(m,1)); view(ISO_AZ,ISO_EL);
-    const r=slot.getBoundingClientRect(), s=stage.getBoundingClientRect();
-    document.body.appendChild(stage);
-    stage.style.transition="none"; stage.style.left=s.left+"px"; stage.style.top=s.top+"px"; stage.style.width=s.width+"px"; stage.style.transform="none";
-    stage.getBoundingClientRect();
-    const fast=!!instant; const sc=r.width/s.width;
-    stage.style.transition=`transform ${fast?0:.8}s cubic-bezier(.65,0,.25,1)`;
-    stage.style.transform=`translate(${r.left-s.left}px,${r.top-s.top}px) scale(${sc})`;
+    if(landed) return; landed=true; phase="done";
+    const r=slot.getBoundingClientRect(), s=I.s.getBoundingClientRect(), vb=I.s.viewBox.baseVal;
+    /* where the finished mark sits inside the intro svg, and where it has to end up in the header */
+    const m=Math.min(s.width/vb.width,s.height/vb.height), offX=s.left+(s.width-vb.width*m)/2-vb.x*m, offY=s.top+(s.height-vb.height*m)/2-vb.y*m;
+    const cl=offX+isoBox[0]*m, ct=offY+isoBox[1]*m, cw=(isoBox[2]-isoBox[0])*m;
+    const tw=r.width/1.04, tl=r.left+r.width*.02/1.04, th=tw*(isoBox[3]-isoBox[1])/(isoBox[2]-isoBox[0]), tt=r.top+(r.height-th)/2;
+    const sc=tw/cw, tx=tl-s.left-(cl-s.left)*sc, ty=tt-s.top-(ct-s.top)*sc;
+    const fly=I.s; fly.classList.remove("snap"); document.body.appendChild(fly);
+    fly.style.cssText=`position:fixed;left:${s.left}px;top:${s.top}px;width:${s.width}px;height:${s.height}px;z-index:1002;transform-origin:0 0;transition:none;margin:0`;
+    fly.getBoundingClientRect();
+    fly.style.transition=`transform ${instant?0:.7}s cubic-bezier(.65,0,.25,1)`;
+    fly.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`;
     intro.classList.add("out");
-    setTimeout(()=>{ stage.style.transition="none"; stage.style.transform="none"; stage.style.position="absolute"; stage.style.left="0"; stage.style.top="0"; stage.style.width="100%"; stage.style.height="100%";
-      stage.style.width="100%"; slot.appendChild(stage); HFIX=0; host=slot; fit(slot); view(ISO_AZ,ISO_EL); done(); }, fast?0:850);
+    setTimeout(()=>{ fly.remove(); done(); startCurrent(); }, instant?0:740);
   }
-  document.getElementById("introSkip").addEventListener("click",()=>{ phase="skip"; track("Skipped logo intro"); });
-  intro.addEventListener("pointerdown",()=>{ if(phase!=="current"&&phase!=="skip"&&!landed){ phase="skip"; if(window.track) track("Skipped logo intro",{how:"tap"}); } });
-  const hero=document.getElementById("hero"); let last=performance.now();
-  function frame(now){
-    requestAnimationFrame(frame);
-    const t=(now-t0)/1000;
-    if(phase==="skip"){ intro.style.transition="none"; intro.classList.add("out"); land(true); }
-    if(phase==="build"){
-      view(AZ0, EL0);
-      meshes.forEach((m,i)=>grow(m, ease(clamp((t - i*BUILD/meshes.length*.85)/(BUILD/meshes.length*1.4)))));
-      if(t>BUILD+.25){ phase="turn"; t0=now; }
-    } else if(phase==="turn"){
-      const k=ease(clamp(t/TURN)); view(AZ0+(ISO_AZ-AZ0)*k, EL0+(ISO_EL-EL0)*k);
-      if(k>=1){ phase="snap"; t0=now; flashEl.classList.add("go"); group.scale.setScalar(1.06); }
-    } else if(phase==="snap"){
-      group.scale.setScalar(1+.06*Math.max(0,1-t/0.35));
-      if(t>.4) land();
-    } else if(phase==="current"){
-      { const P=6, c=((now/1000)%P)/P; holoU.uHolo.value=reduceM?0:1; const k=(c>0.62&&c<0.9)?(c-.62)/.28:-1; holoU.uT.value= k>=0? -16+32*k : -99; if(host===slot) slot.style.setProperty('--g', reduceM?0:(k>=0? Math.sin(Math.PI*k).toFixed(3):0)); }
-      if(host===slot){ const hr=hero.getBoundingClientRect(); if(hr.bottom<0) return; if(LITE && now-last<33) return; }
-      last=now; view(ISO_AZ,ISO_EL);
-      pulseT+=0.016*(reduceM?0:1);
-      const route=pulseT<2? lead: (Math.floor((pulseT-2)/5)%2===0? loop: loop2);
-      const local= pulseT<2? pulseT/2 : ((pulseT-2)%5)/5;
-      const seg=route.length-1, f=local*seg, i=Math.min(seg-1,Math.floor(f)), k=f-i;
-      if(!reduceM){ const p=route[i].clone().lerp(route[i+1],k); trail.forEach((m,j)=>{ m.visible=true; m.position.lerp(j?trail[j-1].position:p, .55); }); pulse.visible=true; pulse.position.copy(p); }
-    }
-    renderer.render(scene,cam);
-  }
-  requestAnimationFrame(frame);
-  addEventListener("resize",()=>fit(host));
+  document.getElementById("introSkip").addEventListener("click",()=>{ phase="skip"; if(window.track) track("Skipped logo intro"); });
+  intro.addEventListener("pointerdown",()=>{ if(!landed&&phase!=="skip"){ phase="skip"; if(window.track) track("Skipped logo intro",{how:"tap"}); } });
+  (function f(now){ if(landed) return; requestAnimationFrame(f); const t=(now-t0)/1000;
+    if(phase==="skip"){ I.gs.forEach(g=>g.classList.remove(...TRAIL)); draw(I,ISO_AZ,ISO_EL); intro.style.transition="none"; land(true); return; }
+    if(t<T1){ /* a single block, blinking like a cursor */
+      const on=Math.floor(t/.1)%2===0, key="h"+on; if(key!==lastKey){ lastKey=key; shown.fill(0); shown[seq[0]]=1; draw(I,AZ0+.12,EL0+.04,shown); mark(I.gs,seq,on?0:-9); } }
+    else if(t<T2){ /* lay the mark: the head is the current */
+      const n=Math.min(seq.length,Math.floor((t-T1)/LAY)+1), k=(t-T1)/(T2-T1), key="l"+n+"_"+Math.round(k*30);
+      if(key!==lastKey){ lastKey=key; for(let j=0;j<n;j++) shown[seq[j]]=1; draw(I,AZ0+.12*(1-k),EL0+.04*(1-k),shown); mark(I.gs,seq,n-1); } }
+    else if(t<T3){ /* the turn: snap to the impossible angle with a small overshoot */
+      const k=backOut(clamp((t-T2)/SNAP)); I.gs.forEach(g=>g.classList.remove(...TRAIL)); draw(I,AZ0+(ISO_AZ-AZ0)*k,EL0+(ISO_EL-EL0)*k); lastKey=""; }
+    else if(t<T4){ /* the current closes the loop through the join */
+      const n=Math.floor((t-T3)/LOOP), key="c"+n; if(key!==lastKey){ if(lastKey.charAt(0)!=="c") draw(I,ISO_AZ,ISO_EL); lastKey=key; mark(I.gs,path,n); } }
+    else if(t<T5){ if(lastKey!=="f"){ lastKey="f"; I.gs.forEach(g=>g.classList.remove(...TRAIL)); flashEl.classList.add("go"); I.s.classList.add("snap","flare"); } }
+    else land();
+  })(t0);
 })();
 
 route(); onScroll();
