@@ -6,7 +6,7 @@
 <title>Hamza Sein, product leader</title>
 <meta name="description" content="Product leader who turns complex telecom tech into products that sell. Nine years at e&amp;, Umniah and Zain, first to market twice in Jordan: cloud gaming with NVIDIA and a fiber plan for gamers.">
 <meta name="theme-color" content="#06031a">
-<link rel="icon" href="img/hs-mark.svg" type="image/svg+xml">
+<link rel="icon" href="img/hs-badge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="canonical" href="https://hamzasein.com/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:title" content="Hamza Sein, product leader">
 <meta property="og:description" content="Product leader who turns complex telecom tech into products that sell. Nine years at e&amp;, Umniah and Zain, first to market twice in Jordan: cloud gaming with NVIDIA and a fiber plan for gamers.">
 <meta property="og:site_name" content="Hamza Sein">
-<meta property="og:image" content="https://hamzasein.com/img/og-hud.jpg">
+<meta property="og:image" content="https://hamzasein.com/img/og-badge.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,9 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hamza Sein, product leader">
 <meta name="twitter:description" content="Product leader who turns complex telecom tech into products that sell. Nine years at e&amp;, Umniah and Zain, first to market twice in Jordan: cloud gaming with NVIDIA and a fiber plan for gamers.">
-<meta name="twitter:image" content="https://hamzasein.com/img/og-hud.jpg">
+<meta name="twitter:image" content="https://hamzasein.com/img/og-badge.jpg">
 <meta name="twitter:image:alt" content="Hamza Sein, product leader in telecom, with launch results.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hamza Sein","jobTitle":"Product leader","worksFor":{"@type":"Organization","name":"e&"},"url":"https://hamzasein.com/","image":"https://hamzasein.com/img/og-hud.jpg","sameAs":["https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a"],"knowsAbout":["Product management","5G","Cloud gaming","eCommerce","Payments","Telecommunications"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hamza Sein","jobTitle":"Product leader","worksFor":{"@type":"Organization","name":"e&"},"url":"https://hamzasein.com/","image":"https://hamzasein.com/img/og-badge.jpg","sameAs":["https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a"],"knowsAbout":["Product management","5G","Cloud gaming","eCommerce","Payments","Telecommunications"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1952,6 +1952,23 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* intro: portrait badge */
+.bi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.bi-card{position:relative;height:78%;aspect-ratio:760/910;filter:drop-shadow(0 0 16px rgba(60,255,208,.35)) drop-shadow(0 0 40px rgba(110,50,255,.4))}
+.bi-img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bi-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bi-frame rect{fill:none;stroke:#3cffd0;stroke-width:34;stroke-dasharray:100;stroke-dashoffset:100}
+.bi-scan{position:absolute;left:4%;right:4%;top:0;height:3px;margin-top:-1px;opacity:0;background:#c8fff0;box-shadow:0 0 10px 2px rgba(60,255,208,.9),0 0 26px 6px rgba(60,255,208,.35)}
+.bi-name{margin:0;min-height:1.2em;font:700 clamp(15px,2.4vw,19px)/1.2 var(--f-mono);letter-spacing:.32em;color:#e4e0fa;transition:opacity .25s}
+.bi-name.out{opacity:0}
+.bi-card.pop{animation:biPop .42s steps(5)}
+@keyframes biPop{from{transform:scale(1.06)}to{transform:none}}
+.xf-mark{filter:none!important}
+/* header portrait badge */
+.h-logo .hs-badge{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 0 6px rgba(60,255,208,.35))}
+html.intro-lock .h-logo .hs-badge{opacity:0}
+.h-logo.hs-in .hs-badge{animation:hsBadgeIn .5s steps(6) both}
+@keyframes hsBadgeIn{0%{clip-path:inset(46% 46% 46% 46% round 12%);filter:brightness(2.4) drop-shadow(0 0 10px rgba(60,255,208,.9))}100%{clip-path:inset(0 0 0 0 round 0);filter:drop-shadow(0 0 6px rgba(60,255,208,.35))}}
 /* "open to" status: a terminal line, like the skill plate and the telnet popup */
 .h-open{display:inline-flex;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;margin-left:12px;margin-bottom:0;vertical-align:1px;font:500 12px/1.2 var(--f-mono);letter-spacing:.02em;color:#c9c2f5;white-space:nowrap}
 .h-open::before{content:">";color:var(--mint);margin-right:7px}
@@ -2907,7 +2924,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     <div class="xf-band">
       <div class="xf-idx" aria-hidden="true"><span>0_09</span><i class="xf-dots"><b></b><b class="o"></b></i></div>
       <svg class="xf-orb" viewBox="0 0 180 80" aria-hidden="true"><ellipse cx="90" cy="40" rx="84" ry="24" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="94" cy="36" rx="70" ry="30" transform="rotate(-12 94 36)" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="90" cy="40" rx="52" ry="16" transform="rotate(8 90 40)" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><path d="M48 8l26 22" stroke="currentColor" stroke-width="1"/><circle r="5" fill="#f1f1f1"><animateMotion class="xf-mo" dur="9s" repeatCount="indefinite" path="M6,40 a84,24 0 1,0 168,0 a84,24 0 1,0 -168,0"/></circle></svg>
-      <img class="xf-mark" src="img/hs-mark.svg" alt="" width="64" height="74">
+      <img class="xf-mark" src="img/hs-badge.svg" alt="" width="62" height="74">
       <div class="xf-lines">
         <p><span>Product leader<sup>&#8482;</sup></span><i class="xf-ring" aria-hidden="true"></i><span class="xf-pill" aria-hidden="true"><b></b></span><strong class="xf-word">Hamza Sein</strong></p>
         <p><span>Nine years in telecom &raquo;</span><span>Next: Head of Product</span></p>
@@ -4241,7 +4258,9 @@ const HS={targetY:()=>null};
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---- header mark ---- */
-  const H=makeSvg(); const isoBox=bounds(ISO_AZ,ISO_EL); slot.style.setProperty("--la",frameBox(H,[isoBox],.02).toFixed(3)); draw(H,ISO_AZ,ISO_EL); slot.appendChild(H.s);
+  const H=makeSvg(); const isoBox=bounds(ISO_AZ,ISO_EL); frameBox(H,[isoBox],.02); draw(H,ISO_AZ,ISO_EL);
+  /* the header now carries the portrait badge; the voxel mark only lives in the intro */
+  slot.style.setProperty("--la",".835"); slot.insertAdjacentHTML("beforeend",'<img class="hs-badge" src="img/hs-badge.svg" alt="" width="760" height="910" decoding="async">');
 
   /* the current: one voxel at a time around the S and through the impossible join, forever */
   const C=(X,Y,Z)=>at.get(K(X,Y,Z)).i, path=[];
@@ -4259,7 +4278,7 @@ const HS={targetY:()=>null};
     for(let j=0;j<TRAIL.length;j++){ const k=step-j; if(k>=0) H.gs[path[k%path.length]].classList.add(TRAIL[j]); }
     const k=step%path.length; slot.style.setProperty("--g",(k>=JOIN-2&&k<=JOIN+3)?1:0);
     step++; if(step%path.length===0&&step>=path.length*2){ step=0; rest=26; slot.style.setProperty("--g",0); } }
-  function startCurrent(){ if(RM||cur) return; cur=setInterval(tick,62); }
+  function startCurrent(){ /* header badge arrives: a quick stepped reveal */ if(RM) return; slot.classList.remove("hs-in"); void slot.offsetWidth; slot.classList.add("hs-in"); }
 
   /* tap or hover: turn the mark so the trick shows, then spring back */
   let spin=0;
@@ -4271,53 +4290,50 @@ const HS={targetY:()=>null};
       if(t<1.37) spin=requestAnimationFrame(f); else { draw(H,ISO_AZ,ISO_EL); spin=0; } })(t0);
     if(window.track) track("Logo: turned"); }
   const id=slot.closest("a")||slot;
-  if(matchMedia("(hover:hover)").matches) id.addEventListener("pointerenter",turn);
-  id.addEventListener("click",turn);
+  void turn; void id;
 
-  /* ---- intro: one glowing block, then the current lays the mark down block by block at an angle where nothing joins;
-         on the last block the view snaps to the impossible angle, the current closes the loop, the mark flares and flies up ---- */
-  const HOLD=.38, LAY=.02, SNAP=.45, LOOP=.016, FLARE=.32;
-  /* on the live domain it plays once per visitor; anywhere else (previews) it plays every load */
+  /* ---- intro: the badge frame draws itself, the portrait prints in line by line under a mint scan,
+         the name types in underneath, then the badge flies into the header slot ---- */
   let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&localStorage.getItem("hsIntroSeen")==="1"; localStorage.setItem("hsIntroSeen","1"); }catch(e){}
   document.documentElement.classList.add("intro-lock");
-  if(RM||seenIntro){ intro.style.transition="none"; intro.classList.add("out"); done(); startCurrent(); return; }
-  const I=makeSvg(); frameBox(I,[bounds(AZ0,EL0),bounds(AZ0+.12,EL0+.04),isoBox],.06); stage.appendChild(I.s);
-  const seq=cells.map(c=>c.i), shown=new Array(cells.length).fill(0);
-  const T1=HOLD, T2=T1+seq.length*LAY, T3=T2+SNAP, T4=T3+path.length*LOOP, T5=T4+FLARE;
-  const mark=(gs,list,head)=>{ gs.forEach(g=>g.classList.remove(...TRAIL)); for(let j=0;j<TRAIL.length;j++){ const k=head-j; if(k>=0&&k<list.length) gs[list[k]].classList.add(TRAIL[j]); } };
-  const backOut=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
-  let phase="go", t0=performance.now(), landed=false, lastKey="";
+  const finish=(arrive)=>{ done(); if(arrive) startCurrent(); };
+  if(RM||seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
+  stage.innerHTML='<div class="bi"><div class="bi-card"><img class="bi-img" src="img/hs-badge.svg" alt="" width="760" height="910"><i class="bi-scan"></i>'
+    +'<svg class="bi-frame" viewBox="0 0 760 910" aria-hidden="true"><rect x="17" y="17" width="726" height="876" rx="110" pathLength="100"/></svg></div>'
+    +'<p class="bi-name" aria-hidden="true"></p></div>';
+  const card=stage.querySelector(".bi-card"), img=stage.querySelector(".bi-img"), scan=stage.querySelector(".bi-scan"), fr=stage.querySelector(".bi-frame rect"), nm=stage.querySelector(".bi-name");
+  const NAME="HAMZA SEIN", FRAME=.55, PRINT=1.35, BANDS=22, TYPE=.5, HOLD=.35;
+  const T1=.15+FRAME, T2=T1+PRINT, T3=T2+TYPE, T4=T3+HOLD;
+  let phase="go", t0=performance.now(), landed=false;
+  img.style.clipPath="inset(0 0 100% 0)";
   function land(instant){
-    if(landed) return; landed=true; phase="done";
-    const r=slot.getBoundingClientRect(), s=I.s.getBoundingClientRect(), vb=I.s.viewBox.baseVal;
-    /* where the finished mark sits inside the intro svg, and where it has to end up in the header */
-    const m=Math.min(s.width/vb.width,s.height/vb.height), offX=s.left+(s.width-vb.width*m)/2-vb.x*m, offY=s.top+(s.height-vb.height*m)/2-vb.y*m;
-    const cl=offX+isoBox[0]*m, ct=offY+isoBox[1]*m, cw=(isoBox[2]-isoBox[0])*m;
-    const tw=r.width/1.04, tl=r.left+r.width*.02/1.04, th=tw*(isoBox[3]-isoBox[1])/(isoBox[2]-isoBox[0]), tt=r.top+(r.height-th)/2;
-    const sc=tw/cw, tx=tl-s.left-(cl-s.left)*sc, ty=tt-s.top-(ct-s.top)*sc;
-    const fly=I.s; fly.classList.remove("snap"); document.body.appendChild(fly);
-    fly.style.cssText=`position:fixed;left:${s.left}px;top:${s.top}px;width:${s.width}px;height:${s.height}px;z-index:1002;transform-origin:0 0;transition:none;margin:0`;
+    if(landed) return; landed=true;
+    const r=slot.getBoundingClientRect(), c=card.getBoundingClientRect();
+    const fly=card; fly.classList.remove("pop"); document.body.appendChild(fly); scan.remove();
+    img.style.clipPath="none"; fr.parentNode.style.opacity="0";
+    fly.style.cssText=`position:fixed;left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px;z-index:1002;transform-origin:0 0;margin:0;transition:none`;
     fly.getBoundingClientRect();
+    const sc=r.width/c.width;
     fly.style.transition=`transform ${instant?0:.7}s cubic-bezier(.65,0,.25,1)`;
-    fly.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    fly.style.transform=`translate(${(r.left-c.left).toFixed(1)}px,${(r.top-c.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
     intro.classList.add("out");
-    setTimeout(()=>{ fly.remove(); done(); startCurrent(); }, instant?0:740);
+    setTimeout(()=>{ fly.remove(); finish(instant); }, instant?0:720);
   }
   document.getElementById("introSkip").addEventListener("click",()=>{ phase="skip"; if(window.track) track("Skipped logo intro"); });
   intro.addEventListener("pointerdown",()=>{ if(!landed&&phase!=="skip"){ phase="skip"; if(window.track) track("Skipped logo intro",{how:"tap"}); } });
   (function f(now){ if(landed) return; requestAnimationFrame(f); const t=(now-t0)/1000;
-    if(phase==="skip"){ I.gs.forEach(g=>g.classList.remove(...TRAIL)); draw(I,ISO_AZ,ISO_EL); intro.style.transition="none"; land(true); return; }
-    if(t<T1){ /* a single block, blinking like a cursor */
-      const on=Math.floor(t/.1)%2===0, key="h"+on; if(key!==lastKey){ lastKey=key; shown.fill(0); shown[seq[0]]=1; draw(I,AZ0+.12,EL0+.04,shown); mark(I.gs,seq,on?0:-9); } }
-    else if(t<T2){ /* lay the mark: the head is the current */
-      const n=Math.min(seq.length,Math.floor((t-T1)/LAY)+1), k=(t-T1)/(T2-T1), key="l"+n+"_"+Math.round(k*30);
-      if(key!==lastKey){ lastKey=key; for(let j=0;j<n;j++) shown[seq[j]]=1; draw(I,AZ0+.12*(1-k),EL0+.04*(1-k),shown); mark(I.gs,seq,n-1); } }
-    else if(t<T3){ /* the turn: snap to the impossible angle with a small overshoot */
-      const k=backOut(clamp((t-T2)/SNAP)); I.gs.forEach(g=>g.classList.remove(...TRAIL)); draw(I,AZ0+(ISO_AZ-AZ0)*k,EL0+(ISO_EL-EL0)*k); lastKey=""; }
-    else if(t<T4){ /* the current closes the loop through the join */
-      const n=Math.floor((t-T3)/LOOP), key="c"+n; if(key!==lastKey){ if(lastKey.charAt(0)!=="c") draw(I,ISO_AZ,ISO_EL); lastKey=key; mark(I.gs,path,n); } }
-    else if(t<T5){ if(lastKey!=="f"){ lastKey="f"; I.gs.forEach(g=>g.classList.remove(...TRAIL)); flashEl.classList.add("go"); I.s.classList.add("snap","flare"); } }
-    else land();
+    if(phase==="skip"){ intro.style.transition="none"; land(true); return; }
+    /* 1: the frame draws round */
+    fr.style.strokeDashoffset=(100-100*ease(clamp((t-.15)/FRAME))).toFixed(2);
+    /* 2: the portrait prints top to bottom in bands, a mint scan line leading */
+    const k=clamp((t-T1)/PRINT), band=Math.floor(k*BANDS)/BANDS, y=(band*100).toFixed(2);
+    img.style.clipPath=`inset(0 0 ${(100-band*100).toFixed(2)}% 0)`;
+    scan.style.top=y+"%"; scan.style.opacity=(t>T1&&k<1)?1:0;
+    /* 3: the name types in */
+    const n=Math.round(clamp((t-T2)/TYPE)*NAME.length); if(nm.textContent.length!==n) nm.textContent=NAME.slice(0,n)+(n<NAME.length&&n>0?"_":"");
+    /* 4: flash, then fly */
+    if(t>T3&&!flashEl.classList.contains("go")){ flashEl.classList.add("go"); card.classList.add("pop"); nm.classList.add("out"); }
+    if(t>T4) land();
   })(t0);
 })();
 
