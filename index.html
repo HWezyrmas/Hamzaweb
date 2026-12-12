@@ -1683,6 +1683,16 @@ html .gk.on.lit img{animation:gkOn .55s steps(1) both,gkHover 3s cubic-bezier(.4
 .gk-shd{position:absolute;left:8%;right:8%;bottom:-9%;height:9%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(60,255,208,.42),rgba(110,60,255,.16) 60%,rgba(110,60,255,0));opacity:0;transition:opacity .35s cubic-bezier(.22,1,.36,1)}
 .gk.on .gk-shd{opacity:.9;animation:gkShd 3s cubic-bezier(.45,0,.55,1) .55s infinite alternate}
 @keyframes gkShd{to{scale:.7;opacity:.4}}
+.gk-ring{position:absolute;inset:11%;border-radius:26%;border:2.5px solid rgba(140,255,230,.95);box-shadow:0 0 18px rgba(60,255,208,.65),inset 0 0 12px rgba(60,255,208,.45);opacity:0;pointer-events:none;z-index:-1}
+.gk.arrive .gk-ring{animation:gkRing 1s cubic-bezier(.22,1,.36,1) .3s both}
+@keyframes gkRing{0%{scale:.92;opacity:1}100%{scale:1.4;opacity:0}}
+.gk-scan{position:absolute;inset:12%;border-radius:24%;overflow:hidden;pointer-events:none;z-index:2;opacity:0;mix-blend-mode:screen}
+.gk-scan::before{content:"";position:absolute;left:-10%;right:-10%;height:40%;top:105%;background:linear-gradient(0deg,rgba(60,255,208,0),rgba(60,255,208,.35) 60%,rgba(230,255,250,.9) 66%,rgba(160,120,255,.3) 72%,rgba(120,80,255,0))}
+.gk.arrive .gk-scan{animation:gkScanO .75s linear both}
+.gk.arrive .gk-scan::before{animation:gkScan .75s cubic-bezier(.45,0,.55,1) both}
+@keyframes gkScanO{0%,100%{opacity:0}12%,80%{opacity:1}}
+@keyframes gkScan{from{top:105%}to{top:-45%}}
+@media (prefers-reduced-motion:reduce){.gk.arrive .gk-ring,.gk.arrive .gk-scan,.gk.arrive .gk-scan::before{animation:none}}
 @media (prefers-reduced-motion:reduce){.asm-it.on .obj>*,.asm-it.on .refl>*,.asm-it.on::before,.gk.on img,html .gk.on.lit img,.gk.on::before,.gk.on .gk-shd,html .gk.on[data-cta]::after{animation:none}}
 /* soft volumetric beam instead of a hard block */
 .asm-tile::after{clip-path:none;left:8%;right:8%;filter:blur(2px);
@@ -1743,7 +1753,20 @@ html .gk.on.lit img{animation:gkOn .55s steps(1) both,gkHover 3s cubic-bezier(.4
   background:url(img/lab-floor.webp) 58% 62%/2000px 900px no-repeat}
 .asm-it .refl{filter:none;opacity:.42}
 .asm-it.on .refl{opacity:.48}
-.asm-tile{left:0!important;top:0!important;transition:transform .55s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.asm-tile{left:0!important;top:0!important;transition:transform .32s cubic-bezier(.22,1,.36,1);will-change:transform}
+/* the tile used to trail the rail (different speeds), so it shot off and came back: a flash. It now moves in step and stays put,
+   and each new pick gets a landing: the beam drops in from above, the pad pops and a ring of light spreads across the floor */
+.asm-tile.land::after{transform-origin:50% 100%;animation:tileBeam .62s cubic-bezier(.22,1,.36,1) .1s both}
+@keyframes tileBeam{0%{scale:.35 0;opacity:0}35%{scale:.35 1;opacity:1}100%{scale:1 1;opacity:1}}
+.asm-tile.land::before{animation:tilePad .5s cubic-bezier(.34,1.56,.64,1) .3s both}
+@keyframes tilePad{0%{scale:.55;filter:brightness(1.6)}100%{scale:1;filter:none}}
+.asm-tile.land .pool{animation:tilePool .9s cubic-bezier(.22,1,.36,1) .3s both}
+@keyframes tilePool{0%{scale:.25;opacity:0}30%{opacity:1}100%{scale:1;opacity:1}}
+.asm-tile .ring{position:absolute;inset:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(60,255,208,0) 62%,rgba(160,255,235,.9) 72%,rgba(60,255,208,0) 82%)}
+.asm-tile.land .ring{clip-path:none;animation:tileRing .8s cubic-bezier(.22,1,.36,1) .32s both}
+@keyframes tileRing{0%{scale:.4;opacity:1}100%{scale:2.2;opacity:0}}
+@media (prefers-reduced-motion:reduce){.asm-tile.land::after,.asm-tile.land::before,.asm-tile.land .pool,.asm-tile.land .ring{animation:none}}
 .asm-tile::after{filter:none}
 .asm-it .obj{will-change:transform}
 .asm-track.drag .asm-it{transition:none}
@@ -1929,6 +1952,21 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* "open to" status: a terminal line, like the skill plate and the telnet popup */
+.h-open{display:inline-flex;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;margin-left:12px;margin-bottom:0;vertical-align:1px;font:500 12px/1.2 var(--f-mono);letter-spacing:.02em;color:#c9c2f5;white-space:nowrap}
+.h-open::before{content:">";color:var(--mint);margin-right:7px}
+.h-open i{order:2;display:inline-block;width:.6em;height:1.05em;margin-left:3px;border-radius:0;box-shadow:none;background:var(--mint);animation:hCaret 1.1s steps(1) infinite}
+@keyframes hCaret{50%{opacity:0}}
+@media (max-width:560px){.h-open{margin:8px 0 0;display:flex}}
+@media (prefers-reduced-motion:reduce){.h-open i{animation:none}}
+/* tailored visit (?for=company): one line written for them, in place of the side note */
+.h-for{margin:12px 0 0;max-width:560px;padding:9px 13px 10px;border:1px solid rgba(60,255,208,.35);background:rgba(10,6,32,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);animation:fadeIn 1s .8s both}
+.h-for b{display:block;font:600 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.h-for p{margin:5px 0 6px;font-size:14.5px;line-height:1.4;color:#e4e0fa}
+.h-for a{font:600 13px/1.2 var(--f-mono);color:var(--mint);text-decoration:none}
+.h-for a::after{content:"\00a0\25B8"}
+html.for-on .h-diff{display:none}
+@media (min-width:761px){.h-for{margin-left:auto;margin-right:auto}}
 /* case window: the case art runs to the top edge as a banner; bar, title and result float on it */
 html .cases.cxhud .cx-bar{position:absolute;top:0;left:0;right:0;z-index:8;padding:14px 16px 10px 22px;transition:background .2s cubic-bezier(.22,1,.36,1),box-shadow .2s cubic-bezier(.22,1,.36,1)}
 html .cases.cxhud .cx-sheet.cx-solid .cx-bar{background:rgba(10,6,32,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(60,255,208,.18)}
@@ -2666,7 +2704,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     </div>
     <div class="h-copy" id="hCopy">
 <div class="h-lead"><div class="h-lead-t">
-      <p class="h-k">Product leader at e&amp;, previously Zain and Umniah</p>
+      <p class="h-k">Product leader at e&amp;, previously Zain and Umniah <span class="h-open"><i aria-hidden="true"></i>open to Head of Product roles</span></p>
       <h1 class="h-title" id="hTitle" aria-label="I turn complex tech into products that sell."><span><i>I turn complex tech</i></span><span><i>into products</i></span><span><i>that sell.</i></span></h1>
       </div></div>
       <p class="h-sub"><b>I work where engineering meets commercial.</b> Nine years in telecom turning 5G, cloud and digital services into products customers pay for, twice first to market in Jordan. Next: leading product as a Head of Product.</p>
@@ -2676,6 +2714,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
         <li><b>+300%</b><span>subscriber growth through digital channels</span></li>
       </ul>
       <p class="h-diff">On the side, I prototype my own ideas with AI. It keeps me honest about what I'm asking engineers to build.</p>
+      <div class="h-for" id="hFor" hidden><b id="hForK"></b><p id="hForL"></p><a id="hForA" href="#">Start with this case</a></div>
       <div class="h-cta"><a class="h-btn" href="cv-ats.html" data-cvpick>View my CV</a><a class="h-btn alt" href="https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
       <p class="h-logos"><span>Worked with</span><b>Zain</b><b>Umniah</b><b>e&amp;</b><b>NVIDIA</b><b>Arab Bank</b><b>HyperPay</b></p>
     </div>
@@ -3166,7 +3205,7 @@ HudNav(document.getElementById("secnav"));
   function pos(i){ const g=geom(); return {x:i*GAP, y:g.h*(g.mob?.4:.42)+(i%2?ZIG:-ZIG)-OBJ/2}; }
   function build(){
     list=items;
-    rail.innerHTML='<span class="asm-tile" aria-hidden="true"><span class="pool"></span><span class="shine"></span></span>'+list.map((b,i)=>{ const m=META[b.id];
+    rail.innerHTML='<span class="asm-tile" aria-hidden="true"><span class="pool"></span><span class="ring"></span><span class="shine"></span></span>'+list.map((b,i)=>{ const m=META[b.id];
       return `<button type="button" class="asm-it${b.locked?" locked":""}" role="option" aria-selected="false" aria-label="${b.n}, ${b.s}" data-i="${i}" tabindex="-1">
         <span class="refl" aria-hidden="true" style="--src:url(img/lab-${b.id}.webp)">${art(b)}</span><span class="obj" style="--src:url(img/lab-${b.id}.webp)">${art(b)}</span><span class="asm-n" aria-hidden="true"><i>${ico(m.stats[0][0])}</i>${m.floor[0]}${m.floor[1]?" "+m.floor[1]:""}</span></button>`; }).join("");
     rail.querySelectorAll(".asm-it").forEach(el=>el.addEventListener("click",()=>{ if(moved) return; select(+el.dataset.i,true); }));
@@ -3177,7 +3216,7 @@ HudNav(document.getElementById("secnav"));
   function select(i,user,force){
     i=Math.max(0,Math.min(list.length-1,i)); if(i===sel&&!force) return; sel=i; const b=list[i], m=META[b.id], p=pos(i);
     rail.style.transform=`translate3d(${CX-p.x-OBJ/2}px,0,0)`;
-    const tile=rail.querySelector(".asm-tile"); tile.style.transform=`translate3d(${(p.x-OBJ*.15).toFixed(1)}px,${(p.y+OBJ*.47).toFixed(1)}px,0)`;
+    const tile=rail.querySelector(".asm-tile"); tile.style.transform=`translate3d(${(p.x-OBJ*.15).toFixed(1)}px,${(p.y+OBJ*.47).toFixed(1)}px,0)`; if(tile.dataset.at!==String(i)){ tile.dataset.at=i; tile.classList.remove("land"); void tile.offsetWidth; tile.classList.add("land"); }
     rail.querySelectorAll(".asm-it").forEach((el,k)=>{ el.classList.toggle("on",k===i); el.setAttribute("aria-selected",k===i); });
     const ty=m.type; if(ty!==filter||force){ filter=ty; tabs.forEach(t=>{ const on=t.dataset.k===ty; t.setAttribute("aria-pressed",on); if(on&&tabsEl.scrollWidth>tabsEl.clientWidth) tabsEl.scrollTo({left:t.offsetLeft-tabsEl.clientWidth/2+t.offsetWidth/2,behavior:reduce?"auto":"smooth"}); }); }
     prog.style.width=(100/list.length)+"%"; prog.style.left=(i*100/list.length)+"%"; labNav();
@@ -4316,6 +4355,7 @@ const map={"1":0,"2":1,"3":2,"4":3};
 addEventListener("keydown",e=>{if(!vis||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;const c=document.getElementById("cases");if(c&&!c.hidden)return;if(e.key in map){stop();sel(map[e.key]);}});
 h.querySelector(".gk-arw.l").addEventListener("click",()=>{stop();dir=-1;sel(cur-1);});
 h.querySelector(".gk-arw.r").addEventListener("click",()=>{stop();dir=1;sel(cur+1);});
+window.__gkGo=id=>{const i=[...ks].findIndex(k=>k.id===id);if(i<0||i===cur)return;stop();dir=1;sel(i);};
 /* first time the keys come into view: a small sideways nudge so it reads as draggable */
 if("IntersectionObserver" in window&&!reduce){const rw=h.querySelector(".gk-row");const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();setTimeout(()=>{rw.classList.add("nudge");setTimeout(()=>rw.classList.remove("nudge"),1000);},500);},{threshold:.6});io.observe(st);}
 addEventListener("resize",()=>lay());lay();count();
@@ -4371,7 +4411,44 @@ addEventListener("resize",()=>lay());lay();count();
   },true);
 })();
 </script>
-<script>document.querySelectorAll("#gkRow .gk").forEach(k=>{ if(!k.querySelector(".gk-shd")) k.insertAdjacentHTML("beforeend",'<i class="gk-shd" aria-hidden="true"></i>'); });</script>
+<script>
+/* What I do keys: floor glow, plus an "arrive" moment when a key comes into focus: a scan of light rises through the glass and a ring pushes out behind it */
+(function(){ const ks=document.querySelectorAll("#gkRow .gk");
+  ks.forEach(k=>{ if(!k.querySelector(".gk-shd")) k.insertAdjacentHTML("beforeend",'<i class="gk-shd" aria-hidden="true"></i><i class="gk-ring" aria-hidden="true"></i><i class="gk-scan" aria-hidden="true"></i>'); k.__on=k.classList.contains("on"); });
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const mo=new MutationObserver(ms=>{ ms.forEach(m=>{ const k=m.target, on=k.classList.contains("on"); if(on&&!k.__on){ k.classList.remove("arrive"); void k.offsetWidth; k.classList.add("arrive"); clearTimeout(k.__t); k.__t=setTimeout(()=>k.classList.remove("arrive"),1400); } k.__on=on; }); });
+  ks.forEach(k=>mo.observe(k,{attributes:true,attributeFilter:["class"]}));
+})();
+</script>
+<script>
+/* tailored links: hamzasein.com/?for=cequens opens with a line for that team, the matching key in What I do, and a "start with" case */
+(function(){
+  const T={
+    cequens:{n:"CEQUENS",c:"case-ug",k:"gk-net",l:"You sell on top of operator networks. I've spent nine years inside the operators, turning network capability into products people pay for."},
+    unifonic:{n:"Unifonic",c:"case-ug",k:"gk-net",l:"You sell on top of operator networks. I've spent nine years inside the operators, turning network capability into products people pay for."},
+    arpuplus:{n:"ArpuPlus",c:"case-gfn",k:"gk-pro",l:"Partner services sold through operators are your business. I launched NVIDIA GeForce NOW with Zain, first in Jordan, with 500+ subscribers at launch."},
+    foodics:{n:"Foodics",c:"case-pay",k:"gk-chn",l:"Payments and conversion are where I've done my sharpest work: 0% instalments at checkout, and an eShop taken from 0.7% to 1.3% conversion."},
+    arabicai:{n:"Arabic.AI",c:"case-eshop",k:"gk-ai",l:"I prototype my own products with AI, so I know what to ask of an AI team, and what not to promise customers."},
+    tarjama:{n:"Tarjama",c:"case-eshop",k:"gk-ai",l:"I prototype my own products with AI, so I know what to ask of an AI team, and what not to promise customers."},
+    qiddiya:{n:"Qiddiya",c:"case-gfn",k:"gk-pro",l:"Gaming is where my most visible work sits: the first cloud gaming launch in Jordan with NVIDIA, and a fibre plan sold on ping rather than megabits."},
+    huawei:{n:"Huawei Cloud",c:"case-gfn",k:"gk-pro",l:"I launched cloud gaming with NVIDIA GeForce NOW at Zain, first in Jordan, with 500+ subscribers at launch."},
+    almosafer:{n:"Almosafer",c:"case-eshop",k:"gk-chn",l:"Online conversion runs through my track record: I found where the eShop leaked and took it from 0.7% to 1.3%."},
+    tamatem:{n:"Tamatem",c:"case-pay",k:"gk-pro",l:"Games and payments, both: I launched cloud gaming with NVIDIA, and put monthly instalments into checkout."}
+  };
+  let key=""; try{ key=(new URLSearchParams(location.search).get("for")||sessionStorage.getItem("hsFor")||"").toLowerCase().replace(/[^a-z0-9]/g,""); }catch(e){}
+  const t=T[key]; if(!t) return;
+  try{ sessionStorage.setItem("hsFor",key); }catch(e){}
+  const box=document.getElementById("hFor"), a=document.getElementById("hForA"), art=document.getElementById(t.c);
+  document.getElementById("hForK").textContent="For the "+t.n+" team";
+  document.getElementById("hForL").textContent=t.l;
+  const h3=art&&art.querySelector("h3"); a.textContent="Start with: "+(h3?h3.textContent.trim():"this case"); a.href="#"+t.c;
+  a.addEventListener("click",()=>{ if(window.track) track("Tailored: start case",{for:key,case:t.c}); });
+  box.hidden=false; document.documentElement.classList.add("for-on");
+  if(window.track) track("Tailored visit",{for:key});
+  const goKey=()=>{ if(window.__gkGo) window.__gkGo(t.k); };
+  if(document.readyState==="complete") goKey(); else addEventListener("load",goKey);
+})();
+</script>
 <div class="cvp" id="cvp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cvpT" hidden>
   <div class="cvp-bg" data-close></div>
   <div class="cvp-card">
