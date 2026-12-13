@@ -2969,7 +2969,11 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 /* ---------- visitor analytics (Umami: no cookies, country/city, referrer, events) ---------- */
 window.UMAMI_ID="c82ac5f4-5222-4fb5-998f-3aaa7e710ab0";   // paste the Website ID from cloud.umami.is here
 window.HS_Q=window.HS_Q||[];
-window.track=function(name,data){ try{ if(window.umami&&umami.track) umami.track(name,data); else HS_Q.push([name,data]); }catch(e){} };
+/* ---------- PostHog (EU cloud): page views, the custom events below, heatmaps and session replay; form inputs are masked ---------- */
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags identify setPersonProperties group alias set_config startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+/* only the live domain reports, so previews and local tests don't pollute the data */
+if(/(^|\.)hamzasein\.com$/.test(location.hostname)) posthog.init("phc_CnGtN3yX5HWGXy2brrHrKYe73YXQz4HrQHWgKygJxkxJ",{api_host:"https://eu.i.posthog.com",person_profiles:"identified_only",capture_pageview:true,capture_pageleave:true,session_recording:{maskAllInputs:true}});
+window.track=function(name,data){ try{ if(window.posthog&&posthog.capture) posthog.capture(name,data||{}); }catch(e){} try{ if(window.umami&&umami.track) umami.track(name,data); else HS_Q.push([name,data]); }catch(e){} };
 (function(){
   if(!window.UMAMI_ID) return;
   const s=document.createElement("script"); s.defer=true; s.src="https://cloud.umami.is/script.js"; s.dataset.websiteId=UMAMI_ID;
@@ -4471,6 +4475,7 @@ addEventListener("resize",()=>lay());lay();count();
   a.addEventListener("click",()=>{ if(window.track) track("Tailored: start case",{for:key,case:t.c}); });
   box.hidden=false; document.documentElement.classList.add("for-on");
   if(window.track) track("Tailored visit",{for:key});
+  try{ window.posthog&&posthog.register({tailored_for:key}); }catch(e){}
   const goKey=()=>{ if(window.__gkGo) window.__gkGo(t.k); };
   if(document.readyState==="complete") goKey(); else addEventListener("load",goKey);
 })();
