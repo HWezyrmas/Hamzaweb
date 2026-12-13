@@ -1952,6 +1952,17 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* company logos in the career timeline: one mono colour so they sit with the site, brighter when the stop is lit or hovered */
+.path .clogo{display:flex;align-items:flex-end;height:34px;margin-top:12px;color:#8f86c4;transition:color .3s;font-style:normal}
+.path .clogo svg,.path .clogo span{display:block;height:100%;width:auto}
+.path .clogo .lg-z{height:24px}
+.path .clogo .lg-u{height:32px;aspect-ratio:321/96;background:currentColor;-webkit-mask:url(img/logo-umniah.png) left bottom/contain no-repeat;mask:url(img/logo-umniah.png) left bottom/contain no-repeat}
+.path .clogo .lg-e{height:34px}
+.path .clogo .lg-n{height:30px;width:30px;border:1.5px dashed currentColor;display:grid;place-items:center;font:700 15px/1 var(--f-mono,monospace);opacity:.8}
+.path li.lit .clogo,.path li:hover .clogo{color:#fff}
+html #career .path li>.clogo{position:relative}
+@media (min-width:761px){html #career .path li>.clogo{margin:12px 16px 0}}
+@media (max-width:760px){.path .clogo{height:28px;margin-top:8px}.path .clogo .lg-z{height:20px}.path .clogo .lg-u{height:27px}.path .clogo .lg-e{height:28px}.path .clogo .lg-n{height:26px;width:26px}}
 /* ---------- analytics consent: mint data panel above the dock, folds into a tag ---------- */
 .cns{--ink:#07041a;--m:#3cffd0;--cut:16px;--dh:64px;position:fixed;left:50%;z-index:70;
   bottom:calc(12px + env(safe-area-inset-bottom) + var(--dh) + 24px);
@@ -2447,8 +2458,7 @@ html .cvp>.cvp-card{max-height:none;margin:auto 0}
 
 
 .gk-go,.gk,.cx-next,.cx-close{-webkit-tap-highlight-color:transparent}
-.cx-p{position:absolute;inset:0;opacity:0;-webkit-mask-image:url(img/slash.webp);mask-image:url(img/slash.webp);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;will-change:mask-position}
-.cx-p.v{background:#5200ff}.cx-p.m{background:#3cffd0}
+.cx-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 html.cx-busy:not(.cx-busy-open) #story>*:not(.cases),html.cx-busy:not(.cx-busy-open) .h-top{visibility:hidden}
 html.cx-busy *{animation-play-state:paused!important}
 html.cx-busy .cases *{animation-play-state:running!important}
@@ -2970,10 +2980,10 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     <section class="sec" id="career">
       <div class="shead"><h2 class="dec">Career</h2><span>At a glance</span></div>
       <ol class="path" id="path">
-        <li><time>2017</time><b>Zain Jordan</b><span>Product marketing, then digital products. Cloud gaming, carrier billing, VAS.</span><span class="pc"><a href="#case-gfn">Cloud gaming with NVIDIA</a></span></li>
-        <li><time>2023</time><b>Umniah</b><span>Digital Products Supervisor. UGaming, the eShop, instalments. Five direct reports.</span><span class="pc"><a href="#case-ug">UGaming</a><a href="#case-eshop">The eShop</a><a href="#case-pay">Instalments</a></span></li>
-        <li><time>2025</time><b>Etisalat by e&amp;</b><span>Product Manager, Product House. B2B 5G services.</span><span class="pc"><a href="#case-eand">B2B 5G</a></span></li>
-        <li class="next"><time>Next</time><b>Something futuristic</b><span>Real-time networks, AI agents, products that feel a few years early.</span><span class="pc"><a href="#talk" class="go">Talk to me</a></span></li>
+        <li><time>2017</time><i class="clogo"><svg class="lg-z" fill="currentColor" aria-hidden="true" focusable="false" viewBox="0 0 155 42" xmlns="http://www.w3.org/2000/svg"><path d="M119.64 38.9913V15.1498C119.64 13.2921 119.15 12.0334 118.235 11.1119C117.257 10.1213 115.814 9.58939 114.077 9.58939C113.945 9.58939 113.778 9.58939 113.65 9.60614V33.4456C113.65 35.2906 114.136 36.5535 115.055 37.475C116.021 38.4572 117.476 39.0038 119.2 39.0038C119.336 39.0038 119.497 39.0038 119.64 38.9913ZM120.186 3.81331C120.186 1.86561 118.599 0.282318 116.643 0.282318C114.691 0.282318 113.104 1.86561 113.104 3.81331C113.104 5.77357 114.691 7.36524 116.643 7.36524C118.599 7.36524 120.186 5.77357 120.186 3.81331ZM102.234 27.4391V33.4456C102.234 35.2906 102.72 36.5535 103.644 37.475C104.613 38.4572 106.073 39.0038 107.797 39.0038C107.937 39.0038 108.094 39.0038 108.232 38.9913V26.1804C108.232 20.6682 106.728 16.9613 104.054 14.0733C101.298 11.1099 97.1806 9.39671 92.4098 9.39671C83.2577 9.39671 76.9182 16.0985 76.9182 24.8254C76.9182 33.4016 82.7886 39.1232 90.4034 39.1232C96.2738 39.1232 99.8006 35.6299 99.8006 31.5377C99.8006 30.0088 99.321 28.3711 98.2759 26.8129C97.4298 31.2151 94.9962 33.6361 91.0757 33.6361C86.8892 33.6361 83.2074 30.4612 83.2074 24.6746C83.2074 18.9865 86.8976 15.0953 92.4265 15.0953C95.1952 15.0953 97.4214 16.0608 99.1011 17.7153C101.084 19.6797 102.234 22.6851 102.234 27.4391ZM149.029 31.1167C148.962 31.1167 148.906 31.079 148.847 31.0015C144.545 25.4014 136.652 15.0806 134.937 12.8293C133.127 10.4732 131.709 9.69829 129.837 9.69829C128.453 9.69829 127.334 10.2072 126.566 11.024C125.707 11.9434 125.274 13.3654 125.274 14.9822V33.4456C125.274 35.2906 125.751 36.5535 126.679 37.475C127.653 38.4572 129.045 39.0038 130.729 39.0038C130.861 39.0038 130.949 39.0038 131.068 38.9913V17.8221C131.068 17.6692 131.135 17.5854 131.238 17.5854C131.313 17.5854 131.362 17.6189 131.42 17.709C133.944 20.9887 143.513 33.5063 145.347 35.8603C147.159 38.2143 148.568 39.0059 150.43 39.0059C151.823 39.0059 152.946 38.5033 153.706 37.6886C154.56 36.765 155 35.3598 155 33.7304V15.2608C155 13.4157 154.51 12.1507 153.591 11.2146C152.613 10.2407 151.232 9.69829 149.532 9.69829C149.412 9.69829 149.324 9.69829 149.197 9.70667V30.8884C149.199 31.0413 149.128 31.1167 149.029 31.1167ZM54.7417 33.3262C54.505 33.3262 54.3689 33.2466 54.3689 33.0895C54.3689 33.0058 54.4359 32.8989 54.572 32.7942C56.4129 31.3031 68.5913 21.4787 70.4489 19.952C73.6783 17.353 74.3569 16.0838 74.3569 14.2366C74.3569 13.0848 73.8187 11.9769 73.0061 11.2983C72.028 10.469 70.5683 10.0208 68.2059 10.0208H47.4598C47.4598 10.1213 47.4598 10.2407 47.4598 10.3517C47.4598 11.4261 47.6923 12.5947 48.2263 13.3654C49.064 14.5675 50.6473 15.2608 52.7856 15.2608H66.4027C66.6436 15.2608 66.7755 15.332 66.7755 15.4555C66.7755 15.5623 66.7169 15.6335 66.564 15.7466C64.6372 17.309 53.395 26.3794 50.5929 28.6182C47.3551 31.2172 46.7121 32.5115 46.7121 34.3545C46.7121 35.498 47.2546 36.6059 48.0671 37.2802C49.0452 38.1138 50.5091 38.5724 52.8798 38.5724H74.5768C74.5768 38.4845 74.5768 38.4321 74.5768 38.3651C74.5768 36.8237 74.1412 35.5001 73.2176 34.6603C72.16 33.6822 70.7882 33.3262 68.2185 33.3262H54.7417Z" /><path d="M33.1075 15.7299C33.1075 12.2743 30.4499 9.66059 26.6571 9.95169C18.6087 10.5695 17.5699 19.7237 22.8099 20.3101C28.2886 20.9216 30.2488 15.1288 30.3535 14.8042C30.3535 14.8021 30.3577 14.8021 30.3577 14.8042C30.3703 15.1979 30.6614 23.1688 22.5334 23.1688C18.3092 23.1688 16.1353 19.7174 16.1353 16.7247C16.1353 12.291 20.4496 7.88043 26.5335 7.64587C29.9431 7.51393 32.1881 8.32024 33.9474 10.0794C37.5328 13.6649 36.5003 20.3876 33.5976 23.7071C28.9922 28.9763 22.5167 30.3146 16.4851 27.6108C10.4535 24.905 8.2901 17.0744 11.9467 10.5213C13.2913 8.11081 18.1752 2.74102 26.567 2.74102C37.2207 2.74102 42.624 10.2931 41.6481 19.1645C40.9004 25.9626 36.7705 30.8863 34.8563 32.966C26.4456 42.1055 14.0871 43.9275 6.30051 39.1756C2.01558 36.5598 -0.47664 31.8644 0.0762554 26.5511C0.551661 30.39 2.46376 33.7094 5.64709 35.8812C12.0117 40.2227 22.657 40.8196 30.3494 32.3586C22.6172 38.1347 13.5824 38.0467 7.41468 34.0278C1.75379 30.3397 0.197725 22.9782 2.96848 15.6964C1.57787 22.1887 3.81249 28.2056 8.72152 31.3429C16.3741 36.231 27.5241 33.4204 34.5505 25.5479C36.9443 22.8651 38.3182 19.2462 38.2742 15.9435C38.1988 10.4376 34.3641 5.49502 26.6173 5.49502C18.6653 5.49502 13.2033 11.6418 13.2033 16.7582C13.2033 22.4379 17.1008 25.6778 22.1858 25.6778C27.2142 25.6736 33.1075 22.5028 33.1075 15.7299Z" /></svg></i><b>Zain Jordan</b><span>Product marketing, then digital products. Cloud gaming, carrier billing, VAS.</span><span class="pc"><a href="#case-gfn">Cloud gaming with NVIDIA</a></span></li>
+        <li><time>2023</time><i class="clogo"><span class="lg-u" aria-hidden="true"></span></i><b>Umniah</b><span>Digital Products Supervisor. UGaming, the eShop, instalments. Five direct reports.</span><span class="pc"><a href="#case-ug">UGaming</a><a href="#case-eshop">The eShop</a><a href="#case-pay">Instalments</a></span></li>
+        <li><time>2025</time><i class="clogo"><svg class="lg-e" fill="currentColor" aria-hidden="true" focusable="false" version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 156" ><path d="m24.7 155.6q-6.1 0-10.7-2.1-4.6-2.1-7.7-5.7-3.1-3.6-4.7-8.3-1.6-4.8-1.6-10.1 0-5.6 1.7-10.3 1.8-4.6 4.9-8 3.1-3.4 7.5-5.3 4.4-1.9 9.9-1.9 5.7 0 10.2 2.2 4.5 2.2 7.6 6.1 3 3.8 4.5 9.1 1.4 5.3 1.1 11.5h-36.3q0.1 3 1.2 5.5 1 2.5 2.7 4.4 1.8 1.8 4.1 2.8 2.4 1 5.1 1 8.9 0 11.9-6.9h10.7q-0.8 3-2.6 5.8-1.7 3-4.4 5.2-2.7 2.2-6.5 3.6-3.8 1.4-8.6 1.4zm-0.7-43.2q-2.3 0.1-4.6 0.8-2.2 0.7-4 2.2-1.8 1.5-3 3.9-1.2 2.3-1.3 5.5h25.2q-0.1-2.8-1.1-5.1-1-2.4-2.7-4-1.6-1.5-3.9-2.4-2.2-0.9-4.6-0.9v0.1z"/><path d="m54.3 92h11v13h9.9v7.9h-9.9v26.9q0 3.8 1.2 5 1.1 1.3 4.6 1.3h4v8.3h-8.1q-3.9 0-6.4-0.6-2.5-0.6-3.9-2-1.4-1.5-1.9-4-0.5-2.6-0.5-6.3v-28.6h-7.3v-7.9h7.3v-13z"/><path d="m91.2 87.9v11h-10.9v-11zm0 17.1v49.4h-10.9v-49.4z"/><path d="m128.6 118.9q-0.9-3.5-3.9-5-3-1.6-7.7-1.6-3.8 0-6.5 1.4-2.7 1.4-2.7 3.9 0 4.6 7.2 6.1l6.7 1.3q3.6 0.9 6.9 1.9 3.3 1.1 5.7 2.7 2.3 1.7 3.7 4.1 1.4 2.4 1.4 6 0 3.9-1.7 6.9-1.7 2.9-4.6 4.9-2.9 2-6.7 3-3.8 1.1-8.1 1.1-4.8 0-8.7-1.3-3.9-1.3-6.7-3.5-2.8-2.2-4.5-5.2-1.7-3-2-6.6h10.6q0.7 3.9 3.6 6.1 2.8 2.2 8.1 2.2 4.5 0 7.3-1.7 2.7-1.7 2.8-4.6-0.1-2.9-2.5-4.5-2.4-1.6-6.4-2.4l-7.4-1.5q-3.2-0.7-6-1.7-2.7-1.1-4.7-2.8-2-1.7-3.1-4.1-1.2-2.5-1.1-5.8c0-2.3 0.5-4.2 1.6-6q1.6-2.6 4.3-4.4 2.8-1.9 6.4-2.9 3.7-1 7.8-1 3.9 0 7.4 0.9 3.5 0.9 6.3 2.8 2.8 1.9 4.8 4.7 1.9 2.8 2.7 6.6h-10.3z"/><path d="m164.6 103.6q4.6 0 8.5 1.1 3.9 1.1 6.8 3.6 2.8 2.4 4.3 6.5 1.5 4 1.5 9.9 0 0.9-0.1 2.4 0 1.5-0.1 3.3 0.1 1.7 0 3.6 0 1.9-0.1 3.5 0 4.7 0.4 9.2 0.4 4.6 1.1 7.7h-10q-0.3-1.6-0.5-3-0.2-1.5-0.4-4.1-2.3 4.2-6.5 6.2-4.2 2.1-9.7 2.1-4.1 0-7.4-1.1-3.4-1-5.8-2.9-2.4-2-3.8-4.7-1.3-2.7-1.3-6.1 0-4.6 2.7-7.6 2.6-3 7.2-4.9 4.5-2 10.5-3 6-1 12.8-1.7v-1.2q0-3.1-0.8-5.2-0.8-2.1-2.3-3.3-1.4-1.2-3.3-1.7-1.9-0.5-4.2-0.5-4.3-0.1-7.1 2.2-2.8 2.2-3 6.7h-10.8q0.3-3.8 2-6.9 1.6-3.1 4.4-5.4 2.8-2.2 6.6-3.5 3.8-1.2 8.4-1.2zm10.4 27.6q-5.9 0.5-10 1.3-4.2 0.7-6.8 1.8-2.7 1.1-3.9 2.6-1.3 1.6-1.3 3.7 0 3.2 2.5 5 2.5 1.8 6.6 1.8 6.1 0 9.5-3.3 3.4-3.4 3.4-11.2v-1.7z"/><path d="m203.9 154.4h-10.9v-66.5h10.9z"/><path d="m232.7 103.6q4.6 0 8.5 1.1 3.9 1.1 6.8 3.6 2.8 2.4 4.3 6.5 1.5 4 1.4 9.9 0 0.9 0 2.4-0.1 1.5-0.1 3.3 0 1.7 0 3.6-0.1 1.9-0.1 3.5 0 4.7 0.4 9.2 0.4 4.6 1.1 7.7h-10q-0.3-1.6-0.5-3-0.2-1.5-0.4-4.1-2.3 4.2-6.5 6.2-4.3 2.1-9.7 2.1-4.1 0-7.4-1.1-3.4-1-5.8-2.9-2.5-2-3.8-4.7-1.3-2.7-1.3-6.1 0-4.6 2.7-7.6 2.6-3 7.1-4.9 4.6-2 10.6-3 6-1 12.8-1.7v-1.2q0-3.1-0.8-5.2-0.8-2.1-2.3-3.3-1.4-1.2-3.3-1.7-2-0.5-4.3-0.5-4.2-0.1-7 2.2-2.9 2.2-3.1 6.7h-10.7q0.3-3.8 1.9-6.9 1.7-3.1 4.5-5.4 2.8-2.2 6.6-3.5 3.8-1.2 8.4-1.2zm10.4 27.6q-5.9 0.5-10 1.3-4.2 0.7-6.8 1.8-2.7 1.1-3.9 2.6-1.3 1.6-1.3 3.7 0 3.2 2.5 5 2.5 1.8 6.6 1.8 6.1 0 9.4-3.3 3.4-3.4 3.4-11.2v-1.7z"/><path d="m262.6 92h10.9v13h10v7.9h-10v26.9q0 3.8 1.2 5 1.2 1.3 4.7 1.3h4v8.3h-8.1q-3.9 0-6.4-0.6-2.5-0.6-3.9-2-1.4-1.5-1.9-4-0.5-2.6-0.5-6.3v-28.6h-7.3v-7.9h7.3v-13z"/><path d="m188.3 12.9c-2.4-8.2-16.2-14.8-34.6-12.4-27 3.5-49.3 19.1-52.9 37.6 8.6-11.9 24.5-19.5 43.7-23.3 13.4-2.7 19 0.2 19.8 3.2 1.9 6.7-11.1 16.3-40.4 23.9-14.2 3.6-31.4 5.6-41.5 5.9 10.6 8.8 32.6 9.5 56.5 3.3 30.7-7.9 53.3-24 49.4-38.1z"/><path d="m147.9 65.4c-15 1.9-29.6 0.5-43.2-3.6 10.7 12.7 27.3 19.9 45 17.6 17.6-2.2 31.9-13.4 39-28.3-12.1 7.3-25.9 12.3-40.8 14.3z"/></svg></i><b>Etisalat by e&amp;</b><span>Product Manager, Product House. B2B 5G services.</span><span class="pc"><a href="#case-eand">B2B 5G</a></span></li>
+        <li class="next"><time>Next</time><i class="clogo"><span class="lg-n" aria-hidden="true">?</span></i><b>Something futuristic</b><span>Real-time networks, AI agents, products that feel a few years early.</span><span class="pc"><a href="#talk" class="go">Talk to me</a></span></li>
       </ol>
       <p class="creds">Google Cloud Generative AI Leader. AI Agents for Product Leaders. Johns Hopkins/IBM data analytics. Bachelor's from Princess Sumaya University for Technology.</p>
       <ul class="cred-chips" aria-label="Credentials"><li><i>Cert</i>Google Cloud Generative AI Leader</li><li><i>Cert</i>AI Agents for Product Leaders</li><li><i>Cert</i>Johns Hopkins / IBM data analytics</li><li><i>Degree</i>Princess Sumaya University for Technology</li></ul>
@@ -3150,7 +3160,7 @@ function route(){}
       const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
         body:JSON.stringify({access_key:key,subject:"New message from hamzasein.com",from_name:"hamzasein.com",...d})});
       const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.success!==false){ f.reset(); say("Sent. I'll reply to your email soon.","ok"); }
+      if(r.ok&&j.success!==false){ f.reset(); say("Sent. I'll reply to your email soon.","ok"); try{ window.track&&track("Contact: sent"); }catch(_){} }
       else say("That didn't go through. Try again, or message me on LinkedIn.","err");
     }catch(_){ say("That didn't go through. Try again, or message me on LinkedIn.","err"); }
     btn.disabled=false;
@@ -3694,18 +3704,31 @@ if(!reduce && "IntersectionObserver" in window){
   /* switching cases inside an open sheet: esports paint-slash stinger with a stage card */
   let busy=false;
   const wipe=document.createElement("div"); wipe.className="cx-wipe"; wipe.setAttribute("aria-hidden","true");
-  wipe.innerHTML='<i class="cx-p v"></i><i class="cx-p m"></i><div class="cx-stage"><i class="cx-sc"><img alt="" decoding="async"><span class="cx-sct"><b></b><em></em><strong></strong></span></i><span class="cx-lab"></span><b class="cx-name"></b></div>'; box.appendChild(wipe);
-  const pv=wipe.querySelector(".cx-p.v"), pm=wipe.querySelector(".cx-p.m"), FW=640, FH=360, NF=21, NIN=6, NOUT=15;
-  /* paint = two flat colour layers masked by the stroke sprite; only the mask position changes per frame */
-  let strip=null; const loadStrip=()=>{ if(strip) return strip; strip=new Promise(res=>{ const im=new Image(); im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).then(()=>res(im),()=>res(im)); }; im.onerror=()=>res(null); im.src="img/slash.webp"; }); return strip; };
-  let geo=null;
-  const clearP=()=>{ pv.style.opacity=pm.style.opacity=0; };
-  function frame(f,el,ox){ const g=geo; el.style.webkitMaskPosition=el.style.maskPosition=`${(g.dx+ox).toFixed(1)}px ${(g.dy-f*g.dh).toFixed(1)}px`; el.style.opacity=1; }
-  function play(im,frames,fps){ return new Promise(res=>{ let t0=null, last=-1; const step=t=>{ if(t0===null) t0=t; const k=Math.min(frames.length-1,Math.floor((t-t0)/(1000/fps)));
-      if(k!==last){ last=k; frame(frames[k],pm,0); frame(frames[Math.max(0,k-1)],pv,-geo.w*.04); }
-      if(k<frames.length-1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); }); }
-  const unbusy=()=>{ document.documentElement.classList.remove("cx-busy","cx-busy-open"); document.querySelectorAll("video[data-cxp]").forEach(v=>{ delete v.dataset.cxp; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }); };
+  wipe.innerHTML='<canvas class="cx-cv"></canvas><div class="cx-stage"><i class="cx-sc"><img alt="" decoding="async"><span class="cx-sct"><b></b><em></em><strong></strong></span></i><span class="cx-lab"></span><b class="cx-name"></b></div>'; box.appendChild(wipe);
+  /* paint = the original slash, traced to vector shapes with in-between frames (img/slash.json): drawn on a canvas, sharp at any size, smooth at 60fps */
+  const cv=wipe.querySelector(".cx-cv"), cx=cv.getContext("2d");
+  let SL=null, strip=null;
+  const loadStrip=()=>{ if(strip) return strip; strip=fetch("img/slash.json").then(r=>r.json()).then(j=>{
+      const mk=fr=>{ const p=new Path2D(); fr.forEach(f=>{ let x=f[0],y=f[1]; p.moveTo(x,y); for(let i=2;i<f.length;i+=2){ x+=f[i]; y+=f[i+1]; p.lineTo(x,y); } p.closePath(); }); return p; };
+      SL={w:j.w,h:j.h,in:j.in.map(mk),out:j.out.map(mk)}; return SL; }).catch(()=>null); return strip; };
+  let pg=null;
+  function sizeCv(r){ const dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
+    const sc=Math.max(r.width/SL.w,r.height/SL.h); pg={dpr,sc,W:r.width,dx:(r.width-SL.w*sc)/2,dy:r.height-SL.h*sc}; cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); }
+  function drawFrame(p,color,ox){ const {dpr,sc,dx,dy}=pg; cx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(dx+ox),dpr*dy); cx.fillStyle=color; cx.fill(p,"evenodd"); }
+  const DUR={in:420,out:625}, LAG={in:5,out:4}, endFor=d=>DUR[d];
+  /* violet trails one original frame behind the mint, shifted left, as before */
+  function drawAt(dir,el){ const fr=SL[dir], n=fr.length, k=Math.min(n-1,Math.round(Math.max(0,Math.min(1,el/DUR[dir]))*(n-1)));
+    cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height);
+    drawFrame(fr[Math.max(0,k-LAG[dir])],"#5200ff",-pg.W*.04); drawFrame(fr[k],"#3cffd0",0); }
+  function paint(dir){ return new Promise(res=>{ const end=endFor(dir); let t0=null;
+      const step=t=>{ if(t0===null) t0=t; const el=t-t0; drawAt(dir,Math.min(el,end));
+        if(el<end) requestAnimationFrame(step); else { if(dir==="out") clearP(); res(); } };
+      requestAnimationFrame(step); }); }
+  window.__cxPaint={sizeCv,drawAt,endFor};
+  const clearP=()=>{ if(pg){ cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); } };
   let stripImg=null; loadStrip().then(im=>{ stripImg=im; });
+  const unbusy=()=>{ document.documentElement.classList.remove("cx-busy","cx-busy-open"); document.querySelectorAll("video[data-cxp]").forEach(v=>{ delete v.dataset.cxp; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }); };
+
   function stage(i,push){
     const open=!box.hidden&&box.classList.contains("in");
     if(reduce||(open&&i===cur)||(!open&&!stripImg)){ show(i,push); return; }
@@ -3715,7 +3738,7 @@ if(!reduce && "IntersectionObserver" in window){
       if(!open){ last=document.activeElement; clearTimeout(tOut); box.classList.add("cold"); box.hidden=false; document.documentElement.classList.add("cx-open"); try{ lenis&&lenis.stop(); }catch(e){} }
       const r=open?sheet.getBoundingClientRect():(()=>{ const w=Math.min(innerWidth,880), h=innerHeight-56; return {left:(innerWidth-w)/2,top:56,width:w,height:h}; })();
       Object.assign(wipe.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
-      { const sc=Math.max(r.width/FW,r.height/FH), dw=FW*sc, dh=FH*sc; geo={w:r.width,dw,dh,dx:(r.width-dw)/2,dy:r.height-dh}; [pv,pm].forEach(el=>{ el.style.webkitMaskSize=el.style.maskSize=`${dw.toFixed(1)}px ${(dh*NF).toFixed(1)}px`; }); clearP(); }
+      sizeCv(r);
       /* next case from an open window: keep the page and the dimmed backdrop as they are behind it */
       document.documentElement.classList.add("cx-busy"); if(open) document.documentElement.classList.add("cx-busy-open"); document.querySelectorAll("video").forEach(v=>{ if(!v.paused){ v.dataset.cxp=1; v.pause(); } });
       const guard=setTimeout(()=>{ clearP(); wipe.classList.remove("on","shake"); wipe.querySelector(".cx-stage").classList.remove("on"); unbusy(); box.classList.remove("cold"); if(!arts[i].classList.contains("on")) show(i,push); busy=false; },6000);
@@ -3723,11 +3746,10 @@ if(!reduce && "IntersectionObserver" in window){
       { const sc=st.querySelector(".cx-sc"); sc.hidden=!cd.img; if(cd.img){ sc.querySelector("img").src=cd.img; const t=sc.querySelector(".cx-sct"); t.querySelector("b").textContent=cd.v||""; t.querySelector("em").textContent=cd.l||""; t.querySelector("strong").textContent=cd.card||""; sc.className="cx-sc "+(cd.r||""); } }
       st.querySelector(".cx-lab").textContent="Case "+String(i+1).padStart(2,"0"); st.querySelector(".cx-name").textContent=cd.card||"";
       wipe.classList.add("on");
-      const inF=[0,1,2,3,4,5], outF=Array.from({length:NOUT},(_,n)=>NIN+n);
-      const hold=()=>{ st.classList.add("on"); wipe.classList.remove("shake"); void wipe.offsetWidth; setTimeout(()=>wipe.classList.add("shake"),180); return new Promise(r2=>setTimeout(r2,1500)); };
-      const lead=play(im,inF,12).then(()=>{ if(open) show(i,push); else { box.classList.remove("cold"); show(i,push); } });
+            const hold=()=>{ st.classList.add("on"); wipe.classList.remove("shake"); void wipe.offsetWidth; setTimeout(()=>wipe.classList.add("shake"),180); return new Promise(r2=>setTimeout(r2,1500)); };
+      const lead=paint("in").then(()=>{ if(open) show(i,push); else { box.classList.remove("cold"); show(i,push); } });
       lead.then(hold)
-      .then(()=>{ st.classList.remove("on"); return play(im,outF,24); })
+      .then(()=>{ st.classList.remove("on"); return paint("out"); })
       .then(()=>{ clearTimeout(guard); clearP(); wipe.classList.remove("on","shake"); box.classList.remove("cold"); unbusy(); busy=false; },()=>{ clearTimeout(guard); clearP(); unbusy(); wipe.classList.remove("on","shake"); box.classList.remove("cold"); if(!arts[i].classList.contains("on")) show(i,push); busy=false; });
     });
   }
@@ -3821,7 +3843,7 @@ if(!reduce && "IntersectionObserver" in window){
     last=document.activeElement; clearTimeout(tOut); growKey=null; box.classList.add("cold"); box.hidden=false; document.documentElement.classList.add("cx-open"); try{ lenis&&lenis.stop(); }catch(e){}
     const w=Math.min(innerWidth,880), hh=innerHeight-56, r={left:(innerWidth-w)/2,top:56,width:w,height:hh};
     Object.assign(wipe.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
-    { const sc=Math.max(r.width/FW,r.height/FH), dw=FW*sc, dh=FH*sc; geo={w:r.width,dw,dh,dx:(r.width-dw)/2,dy:r.height-dh}; [pv,pm].forEach(el=>{ el.style.webkitMaskSize=el.style.maskSize=`${dw.toFixed(1)}px ${(dh*NF).toFixed(1)}px`; }); clearP(); }
+    sizeCv(r);
     const kr=k.getBoundingClientRect(), st=wipe.querySelector(".cx-stage"); st.classList.remove("on");
     { const ox=kr.left+kr.width/2-r.left, oy=kr.top+kr.height/2-r.top, far=Math.max(Math.hypot(ox,oy),Math.hypot(r.width-ox,oy),Math.hypot(ox,r.height-oy),Math.hypot(r.width-ox,r.height-oy));
       wipe.style.transition="none"; wipe.style.borderRadius="0"; wipe.style.clipPath=`circle(${(kr.width*.45).toFixed(1)}px at ${ox.toFixed(1)}px ${oy.toFixed(1)}px)`;
@@ -3832,9 +3854,8 @@ if(!reduce && "IntersectionObserver" in window){
     const busyT=setTimeout(()=>{ document.documentElement.classList.add("cx-busy"); document.querySelectorAll("video").forEach(v=>{ if(!v.paused){ v.dataset.cxp=1; v.pause(); } }); },480);
     const done=()=>{ clearTimeout(busyT); clearP(); wipe.classList.remove("on","shake"); Object.assign(wipe.style,{transition:"",clipPath:"",borderRadius:""}); box.classList.remove("cold","fadein"); unbusy(); busy=false; };
     const guard=setTimeout(()=>{ done(); if(!arts[i].classList.contains("on")||box.hidden) show(i); },4000);
-    const inF=[0,1,2,3,4,5], outF=Array.from({length:NOUT},(_,n)=>NIN+n);
-    play(im,inF,10).then(()=>{ box.classList.remove("cold"); show(i); wipe.classList.remove("shake"); void wipe.offsetWidth; wipe.classList.add("shake"); return new Promise(r2=>setTimeout(r2,260)); })
-      .then(()=>play(im,outF,24)).then(()=>{ clearTimeout(guard); done(); },()=>{ clearTimeout(guard); done(); });
+        paint("in").then(()=>{ box.classList.remove("cold"); show(i); wipe.classList.remove("shake"); void wipe.offsetWidth; wipe.classList.add("shake"); return new Promise(r2=>setTimeout(r2,260)); })
+      .then(()=>paint("out")).then(()=>{ clearTimeout(guard); done(); },()=>{ clearTimeout(guard); done(); });
   }
   function grow(i,k){
     clearTimeout(tOut); clearTimeout(growT); last=document.activeElement; growKey=k;
