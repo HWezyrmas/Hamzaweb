@@ -3080,8 +3080,8 @@ window.HS_Q=window.HS_Q||[];
 if(/(^|\.)hamzasein\.com$/.test(location.hostname)) posthog.init("phc_CnGtN3yX5HWGXy2brrHrKYe73YXQz4HrQHWgKygJxkxJ",{api_host:"https://eu.i.posthog.com",person_profiles:"identified_only",capture_pageview:true,capture_pageleave:true,session_recording:{maskAllInputs:true},cookieless_mode:"on_reject"});
 window.track=function(name,data){ try{ if(window.posthog&&posthog.capture) posthog.capture(name,data||{}); }catch(e){} try{ if(window.umami&&umami.track) umami.track(name,data); else HS_Q.push([name,data]); }catch(e){} };
 (function(){
-  if(!window.UMAMI_ID) return;
-  const s=document.createElement("script"); s.defer=true; s.src="https://cloud.umami.is/script.js"; s.dataset.websiteId=UMAMI_ID;
+  if(!window.UMAMI_ID||!/(^|\.)hamzasein\.com$/.test(location.hostname)) return;  /* live domain only, like PostHog: previews and local tests stay out of the numbers */
+  const s=document.createElement("script"); s.defer=true; s.src="https://cloud.umami.is/script.js"; s.dataset.websiteId=UMAMI_ID; s.dataset.domains="hamzasein.com,www.hamzasein.com";
   s.onload=()=>{ const flush=()=>{ if(window.umami&&umami.track){ HS_Q.splice(0).forEach(([n,d])=>umami.track(n,d)); } else setTimeout(flush,300); }; flush(); };
   document.head.appendChild(s);
 })();
