@@ -1991,7 +1991,7 @@ html .hero .h-near-l img{animation:droneHover 6.5s ease-in-out infinite;-webkit-
 .hero.hd-on .hd .hd-pc{opacity:.5}
 .hd .hd-rib{left:-6%;top:34%;width:112%;transition-delay:.35s}
 .hero.hd-on .hd .hd-rib{opacity:.8}
-.hd .hd-tow{right:11%;bottom:auto;top:calc(var(--vh0,100svh) - 200px + 8.7vw - min(66vh,620px));height:min(66vh,620px);width:auto;transition-delay:.45s}
+.hd .hd-tow{right:11%;bottom:auto;top:calc(var(--vh0,100svh)*.85 - min(66vh,620px));height:calc(min(66vh,620px) + var(--vh0,100svh)*.15 - 200px + 8.7vw);width:auto;transition-delay:.45s}
 .hd .hd-dish{right:-2%;bottom:auto;top:calc(var(--vh0,100svh) - 200px + 8.7vw - clamp(320px,32vw,560px)*.749);width:clamp(320px,32vw,560px);transition-delay:.6s}
 .hd .hd-hill{left:-2%;bottom:auto;top:calc(var(--vh0,100svh) - 200px);width:104%;transition-delay:.75s}
 /* the ground continues under the hills to the bottom of the hero, so the dunes never end in mid air */
@@ -2003,7 +2003,7 @@ html .hero .h-near-l img{animation:droneHover 6.5s ease-in-out infinite;-webkit-
   .hd .hd-pb{display:none}
   .hd .hd-pc{right:-8%;top:30%;width:120px}
   .hd .hd-rib{left:-30%;top:26%;width:170%}
-  .hd .hd-tow{right:-6%;bottom:auto;top:calc(var(--vh0,100svh) - 10.2vw - var(--vh0,100svh)*.5);height:calc(var(--vh0,100svh)*.5)}
+  .hd .hd-tow{right:-4%;bottom:auto;top:calc(var(--vh0,100svh)*.25);height:calc(var(--vh0,100svh)*.75 - 10.2vw)}
   .hd .hd-dish{right:-28%;bottom:auto;top:calc(var(--vh0,100svh) - 10.2vw - 78vw*.749);width:78vw}
   .hd .hd-hill{left:-60%;width:260%;bottom:auto;top:calc(var(--vh0,100svh) - 30vw)}
   .hd .hd-ground{top:calc(var(--vh0,100svh) - 30vw + 39vw)}
@@ -4866,6 +4866,20 @@ window.__pre=(function(){ const cache=new Map();
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&vis&&!raf) raf=requestAnimationFrame(loop); });
   raf=requestAnimationFrame(loop);
 })();
+</script>
+<script>/* equal section rhythm: same gap from a section's last line to the next heading, at any width. Layout positions only (offsetTop), so reveal transforms and scroll never affect it */
+(()=>{const T=170,P=[['what','career'],['career','builds'],['builds','talk']];
+const top=el=>{let y=0;for(let e=el;e;e=e.offsetParent)y+=e.offsetTop;return y};
+const shift=el=>{let y=0;for(let e=el;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(cs.translate&&cs.translate!=='none'){const p=cs.translate.split(' ');if(p[1])y+=parseFloat(p[1])||0}if(cs.transform&&cs.transform!=='none'){const m=new DOMMatrix(cs.transform);if(Math.abs(m.a-1)<.001&&Math.abs(m.d-1)<.001)y+=m.f}}return y};
+const lastLine=s=>{let m=0;const w=document.createTreeWalker(s,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.textContent.trim())continue;const el=n.parentElement;if(el.closest('[aria-hidden=true],.cvp'))continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;let fx=0;for(let e=el;e&&e!==s;e=e.parentElement){const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky'){fx=1;break}}if(fx)continue;const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();if(b.height)m=Math.max(m,b.bottom+scrollY-shift(el))}return m};
+const fit=()=>{for(const[a,b]of P){const A=document.getElementById(a),B=document.getElementById(b),h=B&&B.querySelector('h2');if(!A||!h)continue;
+B.style.removeProperty('margin-top');B.style.removeProperty('padding-top');
+const d=Math.round(T-(top(h)-lastLine(A)));if(Math.abs(d)<2)continue;
+const cs=getComputedStyle(B);if(d<0)B.style.setProperty('margin-top',(parseFloat(cs.marginTop)+d)+'px','important');else B.style.setProperty('padding-top',(parseFloat(cs.paddingTop)+d)+'px','important')}};
+let t,t2;const go=()=>{clearTimeout(t);clearTimeout(t2);t=setTimeout(fit,150);t2=setTimeout(fit,1900)};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',go);
+if(window.ResizeObserver){const ro=new ResizeObserver(go);P.forEach(([a])=>{const e=document.getElementById(a);e&&ro.observe(e)})}
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;go()}});})();
 </script>
 <div class="cvp" id="cvp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cvpT" hidden>
   <div class="cvp-bg" data-close></div>
