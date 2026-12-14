@@ -1952,6 +1952,18 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* AI lab: each category has its own accent (tab, floor tile, label, stat icons). Buttons stay mint everywhere */
+#asm{--cat:var(--mint);--cat-h:0deg}
+#asm[data-cat="apps"]{--cat:#a98bff;--cat-h:98deg}
+#asm[data-cat="concepts"]{--cat:#f2b33d;--cat-h:-128deg}
+html #asm .asm-tab[aria-pressed="true"]{background:var(--cat);transition:background .35s}
+html #asm .asm-it.on .asm-n{color:var(--cat)} html #asm .asm-it.on .asm-n i{background:var(--cat)}
+html #asm .asm-it.locked .asm-n{color:#8f86c9}
+html #asm .asm-tile{filter:hue-rotate(var(--cat-h));transition:filter .5s ease}
+html #asm .asm-stats svg{color:var(--cat);transition:color .35s}
+/* phone: section subtitles sit under their headings, like desktop */
+@media (max-width:760px){html .shead{flex-direction:column;align-items:flex-start;gap:8px}html .shead span{line-height:1.4}}
+
 /* declutter: skill badge shows icons only */ .skb-t{display:none!important}.skb{gap:13px!important;padding:6px 10px!important}
 
 /* perspective floor: contours of light rolling toward the viewer from a vanishing point behind the headline */
@@ -3433,7 +3445,7 @@ HudNav(document.getElementById("secnav"));
     rail.style.transform=`translate3d(${CX-p.x-OBJ/2}px,0,0)`;
     const tile=rail.querySelector(".asm-tile"); tile.style.transform=`translate3d(${(p.x-OBJ*.15).toFixed(1)}px,${(p.y+OBJ*.47).toFixed(1)}px,0)`; if(tile.dataset.at!==String(i)){ tile.dataset.at=i; tile.classList.remove("land"); void tile.offsetWidth; tile.classList.add("land"); }
     rail.querySelectorAll(".asm-it").forEach((el,k)=>{ el.classList.toggle("on",k===i); el.setAttribute("aria-selected",k===i); });
-    const ty=m.type; if(ty!==filter||force){ filter=ty; tabs.forEach(t=>{ const on=t.dataset.k===ty; t.setAttribute("aria-pressed",on); if(on&&tabsEl.scrollWidth>tabsEl.clientWidth) tabsEl.scrollTo({left:t.offsetLeft-tabsEl.clientWidth/2+t.offsetWidth/2,behavior:reduce?"auto":"smooth"}); }); }
+    const ty=m.type; const asmEl=document.getElementById("asm"); if(asmEl) asmEl.dataset.cat=ty; if(ty!==filter||force){ filter=ty; tabs.forEach(t=>{ const on=t.dataset.k===ty; t.setAttribute("aria-pressed",on); if(on&&tabsEl.scrollWidth>tabsEl.clientWidth) tabsEl.scrollTo({left:t.offsetLeft-tabsEl.clientWidth/2+t.offsetWidth/2,behavior:reduce?"auto":"smooth"}); }); }
     prog.style.width=(100/list.length)+"%"; prog.style.left=(i*100/list.length)+"%"; labNav();
     /* same item and not a tap: only re-place things. iOS fires pointercancel whenever a vertical scroll starts on the scene, and rebuilding here replayed the entrance and blanked the panel */
     if(!user&&shown===i){ acts.style.left=(CX)+"px"; return; } shown=i;
