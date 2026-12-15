@@ -1952,6 +1952,8 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* company greeting fits small phones */ @media (max-width:374px){html[data-co] .h-open{font-size:11px;letter-spacing:0}}
+
 /* AI lab: each category has its own accent (tab, floor tile, label, stat icons). Buttons stay mint everywhere */
 #asm{--cat:var(--mint);--cat-h:0deg}
 #asm[data-cat="apps"]{--cat:#a98bff;--cat-h:98deg}
@@ -4893,6 +4895,14 @@ let t,t2;const go=()=>{clearTimeout(t);clearTimeout(t2);t=setTimeout(fit,150);t2
 (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',go);
 if(window.ResizeObserver){const ro=new ResizeObserver(go);P.forEach(([a])=>{const e=document.getElementById(a);e&&ro.observe(e)})}
 let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;go()}});})();
+</script>
+<script>/* company greeting: ?utm_source=<key> from a tailored link. Only names in this list are shown, never raw text from the URL */
+(()=>{const CO={revolut:"Revolut"};
+let k="";try{const q=new URLSearchParams(location.search);k=(q.get("utm_source")||q.get("for")||"").toLowerCase();if(CO[k])sessionStorage.setItem("hsCo",k);else k=sessionStorage.getItem("hsCo")||"";}catch(e){}
+/* preview copies outside the real domain cannot receive the link tags, so they show the Revolut greeting as a demo */ if(!k&&!/(^|\.)hamzasein\.com$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname))k="revolut";
+const name=CO[k];if(!name)return;
+const go=()=>{const el=document.querySelector(".h-open");if(!el)return;const t=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t)t.textContent="hi "+name+", open to Head of Product roles";document.documentElement.dataset.co=k;};
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();})();
 </script>
 <div class="cvp" id="cvp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cvpT" hidden>
   <div class="cvp-bg" data-close></div>
