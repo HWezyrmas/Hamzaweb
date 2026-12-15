@@ -1952,6 +1952,11 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* new drone: propellers are large discs, so it needs a bigger box to read at the old size; toned to sit in the scene */
+html body .hero .h-near-l{width:min(24vw,410px);top:53%}
+html body .hero .h-near-l img{filter:brightness(.9) saturate(.88) drop-shadow(0 18px 30px rgba(82,0,255,.35))}
+@media (max-width:760px){html body .hero .h-near-l{left:-12vw;width:44vw;top:calc(var(--vh0,100svh) - 34vw)}html.vfix body .hero .h-near-l{top:calc(var(--vh0) - 34vw)!important}}
+
 /* company greeting fits small phones */ @media (max-width:374px){html[data-co] .h-open{font-size:11px;letter-spacing:0}}
 
 /* AI lab: each category has its own accent (tab, floor tile, label, stat icons). Buttons stay mint everywhere */
@@ -2922,7 +2927,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     <canvas class="h-cv" id="hCv" aria-hidden="true"></canvas>
     <canvas class="glass-cv" id="hGlass" aria-hidden="true"></canvas>
     <canvas class="h-net" id="hNet" aria-hidden="true"></canvas>
-    <div class="h-near h-near-l" aria-hidden="true"><img src="img/hd/drone.webp" alt=""></div>
+    <div class="h-near h-near-l" aria-hidden="true"><img src="img/hd/drone2.webp" alt=""></div>
     <div class="h-near h-near-r" aria-hidden="true"><img src="img/hd/cell.webp" alt=""></div>
     <div class="h-top">
       <a class="h-id" href="#hero" aria-label="Hamza Sein, product leader"><span class="h-logo" id="hLogo" aria-hidden="true"><i class="h-halo"></i></span><span class="h-name"><b id="hNm">Hamza Sein</b><small id="hRl">Product leader</small></span></a>
