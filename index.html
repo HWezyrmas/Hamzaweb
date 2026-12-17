@@ -1952,6 +1952,9 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* tomorrow headline: desktop size */
+@media (min-width:761px){html body .hero .h-title{font-size:clamp(40px,5.1vw,78px)!important;line-height:1.02!important;letter-spacing:-.02em!important}html body .hero .h-title span{padding-bottom:.06em}}
+
 /* the badge: ~24em wide, all sizes in em so it scales as one piece */
 /* name strip (matches CV footer strip) */
 html body .hst{--ink:#0a0620;display:inline-flex;align-items:stretch;height:30px;border:1.5px solid #e9e4ff;border-radius:9px 2px 2px 2px;overflow:hidden;vertical-align:middle;flex:none}
@@ -3323,54 +3326,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
       </div>
     </div>
   </section>
-  <section class="tw" id="tower" aria-label="Games">
-    <div class="arc-wrap"><div class="arc-clip">
-    <div class="arc" id="arc">
-      <span class="cns-tag arc-tag" aria-hidden="true">[ARCADE]</span>
-      <span class="arc-live" aria-hidden="true"><i></i>2 games online</span>
-      <div class="cns-p arc-p">
-        <i class="arc-scan" aria-hidden="true"></i>
-        <div class="cns-main">
-          <h2 class="cns-t arc-t">Off the clock<span>v1.0</span></h2>
-          <p class="cns-d arc-d">Two tiny games for a short break. Pick one and beat your best.</p>
-          <div class="arc-b">
-            <button class="arc-g" type="button" data-g="tower"><span class="arc-ic ic-t" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="ic-ant" d="M20 3v7M16 6.5h8"/><rect class="ic-b3" x="13" y="11" width="14" height="7" rx="1.2"/><rect class="ic-b2" x="11" y="19.5" width="18" height="7" rx="1.2"/><rect class="ic-b1" x="9" y="28" width="22" height="7" rx="1.2"/></svg></span><span class="arc-gl"><b>Stack a tower</b><em>HI <i data-hi="tower">0</i> floors</em></span><span class="arc-go" aria-hidden="true">&#9654;</span></button>
-            <button class="arc-g" type="button" data-g="drone"><span class="arc-ic ic-d" aria-hidden="true"><svg viewBox="0 0 40 40"><g class="ic-bob"><path class="ic-r1" d="M4 13h12"/><path class="ic-r2" d="M24 13h12"/><path d="M10 13v3M30 13v3M10 16h20l-3 6H13z"/><rect class="ic-pk" x="16" y="25" width="8" height="7" rx="1"/><path d="M18 22v3M22 22v3"/></g></svg></span><span class="arc-gl"><b>Fly a drone</b><em>HI <i data-hi="drone">0</i> deliveries</em></span><span class="arc-go" aria-hidden="true">&#9654;</span></button>
-          </div>
-          <svg class="cns-brk" viewBox="0 0 12 12" aria-hidden="true"><path d="M0 4V0h4M8 0h4v4M12 8v4H8M4 12H0V8M4.5 4.5l3 3M7.5 4.5l-3 3" fill="none" stroke="#07041a" stroke-width="1.2"/></svg>
-        </div>
-        <div class="cns-side" aria-hidden="true">
-          <svg class="cns-chev" viewBox="0 0 34 40"><path d="M17 0 34 13v8L17 8 0 21v-8Z"/><path d="M17 19 34 32v8L17 27 0 40v-8Z"/></svg>
-          <span class="cns-pro">PROTOCOL: COFFEE.BREAK.01</span>
-        </div>
-      </div>
-      <i class="cns-hz" aria-hidden="true"></i>
-    </div>
-    </div></div>
-    <div class="tw-body" id="twBody">
-      <div class="tw-clip">
-        <div class="tw-in">
-          <div class="tw-copy">
-            <span class="tw-kick"><i></i>Now playing</span>
-            <h3 id="twT">Stack the tower</h3>
-            <p id="twP"></p>
-            <dl class="tw-sc" id="twSc"><div class="tw-tile"><dt id="twLab">Floors</dt><dd id="twNow">0</dd></div><div class="tw-tile tw-best"><dt>Your best</dt><dd id="twBest">0</dd></div></dl>
-            <div class="tw-acts"><button type="button" class="tw-act" id="twSwap">Switch game</button><button type="button" class="tw-act tw-ghost" id="twMin">Close</button></div>
-          </div>
-          <div class="tw-stage" id="twStage"><i class="tw-cn c1"></i><i class="tw-cn c2"></i><i class="tw-cn c3"></i><i class="tw-cn c4"></i>
-        <canvas id="twCv" tabindex="0" role="img" aria-label="Stack the tower game. Press Space or tap to drop a floor." hidden></canvas>
-        <canvas id="drCv" tabindex="0" role="img" aria-label="Drone delivery game. Hold Space or press and hold to fly." hidden></canvas>
-        <div class="tw-load" id="twLoad" hidden aria-live="polite">
-          <p class="tw-lh" id="twLh">// preparing</p>
-          <div class="tw-route"><svg class="tw-rsvg" id="twRsvg" aria-hidden="true"><path class="tw-rbase" id="twRbase"/><path class="tw-rdone" id="twRdone"/><g id="twRnodes"></g><g class="tw-mdr" id="twMdr"><g class="tw-mdr-b"><path d="M-6-6L6 6M6-6L-6 6"/><rect x="-3.2" y="-4" width="6.4" height="8" rx="2"/></g><g class="tw-rot"><circle cx="-6" cy="-6" r="3.6"/><path d="M-8.6-6h5.2"/></g><g class="tw-rot"><circle cx="6" cy="-6" r="3.6"/><path d="M3.4-6h5.2"/></g><g class="tw-rot"><circle cx="-6" cy="6" r="3.6"/><path d="M-8.6 6h5.2"/></g><g class="tw-rot"><circle cx="6" cy="6" r="3.6"/><path d="M3.4 6h5.2"/></g></g></svg><ol id="twSteps"></ol></div>
-        </div>
-            <button type="button" class="tw-sw" id="twSw" hidden></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-<div class="cvp msgp" id="msgp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="msgpT" hidden>
+  <div class="cvp msgp" id="msgp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="msgpT" hidden>
   <div class="cvp-bg" data-close></div>
   <div class="cvp-card">
     <button type="button" class="cvp-x" data-close aria-label="Close">&#215;</button>
@@ -5182,14 +5138,14 @@ const go=id=>{close();const t=document.getElementById(id);if(t)setTimeout(()=>t.
 const DIRS={"what-i-do":"what","career":"career","ai-lab":"builds","lets-build":"talk","tower":"tower"};
 let opened=false,hist=[],hi=0,busy=false;
 const C={
- help:()=>say('<span class="h">Commands</span>\n  whoami          who is this\n  ls              list sections\n  cd &lt;section&gt;    jump to a section\n  ping hamza      check if I reply\n  sudo hire hamza you know what this does\n  contact         send me a message\n  play            stack the tower\n  coffee          refuel\n  uptime, date, clear, exit'),
+ help:()=>say('<span class="h">Commands</span>\n  whoami          who is this\n  ls              list sections\n  cd &lt;section&gt;    jump to a section\n  ping hamza      check if I reply\n  sudo hire hamza you know what this does\n  contact         send me a message\n  coffee          refuel\n  uptime, date, clear, exit'),
  whoami:()=>say('Hamza Sein. Product leader, nine years in telecom across Umniah, Zain and e&amp;.\nI turn complex network tech into products customers pay for.\nTwice first to market in Jordan. Currently into 5G, drones and AI agents.'),
  ls:()=>say(Object.keys(DIRS).map(d=>'<span class="p">'+d+'/</span>').join("   ")),
  cd:a=>{const k=(a[0]||"").replace(/\/$/,"");if(!k||k==="~"){say("already home.","d");return}if(DIRS[k]){say('<span class="d">cd '+k+'</span>');go(DIRS[k])}else say("cd: no such section: "+esc(k)+'. Try <span class="p">ls</span>',"e")},
  ping:async a=>{if((a[0]||"").toLowerCase()!=="hamza"){say("ping: try ping hamza","d");return}say("PING hamza (hamzasein.com): 56 data bytes");for(let i=1;i<=4;i++){await wait(420);say('64 bytes from hamzasein.com: icmp_seq='+i+' ttl=64 time='+(9+i*.01).toFixed(2)+'y',"d")}await wait(300);say("4 packets sent, 4 received, 0% packet loss\nI read every message.")},
  sudo:async a=>{const s=a.join(" ").toLowerCase();if(s!=="hire hamza"){say("sudo: nice try. Only one sudo command works here.","e");return}const l=say("[sudo] password for recruiter: ");for(let i=0;i<8;i++){await wait(70);l.textContent+="*"}await wait(380);say('<span class="p">Access granted.</span> Opening my CV...');track("terminal_hire");await wait(700);close();const b=document.querySelector("[data-cvpick]");b&&b.click()},
  contact:async()=>{say("Opening the message form...");await wait(500);close();const b=document.querySelector("[data-msg]");b&&b.click()},
- play:()=>{say("Loading tower...");setTimeout(()=>{go("tower");setTimeout(()=>{const c=document.getElementById("twCv");c&&c.focus({preventScroll:true})},900)},300)},
+ play:()=>{say("Nothing to play here yet. Back to work.")},
  coffee:async()=>{const A=["   ( (","    ) )"],B=["    ) )","   ( ("],cup=["  ........","  |      |]","  \\      /","   `----'"];const d=say("");for(let i=0;i<10;i++){d.textContent=(i%2?B:A).concat(cup).join("\n");await wait(240)}d.textContent=A.concat(cup).join("\n")+"\n  coffee ready. back to work."},
  uptime:()=>say("up 9 years, 0 outages, load average: 5G, cloud, AI"),
  date:()=>say(new Date().toDateString()),
@@ -5206,7 +5162,7 @@ const run=async raw=>{const line=raw.trim();say('<span class="p">guest@hs:~$</sp
  track("terminal_cmd",{cmd:c});busy=true;try{await f(args)}finally{busy=false}};
 form.addEventListener("submit",e=>{e.preventDefault();if(busy)return;const v=inp.value;inp.value="";run(v)});
 inp.addEventListener("keydown",e=>{if(e.key==="ArrowUp"){if(hi>0){hi--;inp.value=hist[hi]}e.preventDefault()}else if(e.key==="ArrowDown"){if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=""}e.preventDefault()}else if(e.key==="Tab"){const v=inp.value.toLowerCase();const m=Object.keys(C).filter(k=>k.length>2&&k.startsWith(v));if(v&&m.length===1)inp.value=m[0]+" ";e.preventDefault()}else if(e.key==="Escape"){close()}});
-const chips=el.querySelector("#trmChips");["help","whoami","ping hamza","sudo hire hamza","coffee","play","ls"].forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",()=>{if(!busy)run(t)});chips.appendChild(b)});
+const chips=el.querySelector("#trmChips");["help","whoami","ping hamza","sudo hire hamza","coffee","ls"].forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",()=>{if(!busy)run(t)});chips.appendChild(b)});
 const isPhone=()=>matchMedia("(max-width:760px)").matches;
 function open(src){if(el.classList.contains("on"))return;el.classList.add("on");if(!opened){opened=true;say('<span class="h">hamzasein.com</span> <span class="d">terminal v1.0</span>\nYou found the terminal. Type <span class="p">help</span> to look around.')}if(!isPhone())setTimeout(()=>inp.focus({preventScroll:true}),60);track("terminal_open",{via:src})}
 function close(){el.classList.remove("on");inp.blur()}
@@ -5218,74 +5174,8 @@ document.addEventListener("pointerdown",e=>{if(el.classList.contains("on")&&!el.
 const ho=document.querySelector(".h-open");if(ho){ho.setAttribute("title","psst. press ~ or tap here");ho.addEventListener("click",()=>open("cursor"))}
 })();
 </script>
-<script>/* games: nothing loads until a game is picked. Then the route loader runs while the game script and its sprites download */
-(()=>{const stage=document.getElementById("twStage");if(!stage)return;
-const $=id=>document.getElementById(id);const body=$("twBody"),arcB=document.querySelectorAll(".arc-g"),sec=document.getElementById("tower"),load=$("twLoad"),sw=$("twSw"),stepsEl=$("twSteps");
-const V="8";const SP=n=>"games/sprites/"+n+".webp";
-const G={tower:{src:"games/tower.js",assets:["floor-l","floor-m","floor-r","base","crown","bg-tower"].map(SP),cv:"twCv",t:"Stack the tower",p:"Every network starts with one tower. Tap to drop each floor. Whatever overhangs gets cut, so the tower gets thinner as you climb.",l:"Floors",h:"Tap, click or press Space",k:"hsTowerBest",lh:"// loading stack the tower",
-  steps:[[0,"Pouring the foundation"],[1,"Raising the steel"],[1,"Wiring the antennas"],[0,"Testing the signal"],[1,"Ready to stack"]]},
- drone:{src:"games/drone.js",assets:["drone-side","sky","ring-back","ring-front","burst","bld1","bld2","bld3","bld4","bld5","bld6","bld7","bld8"].map(SP),cv:"drCv",t:"Drone delivery",p:"Hold to climb, let go to drop. Fly the package through the signal rings and keep clear of the rooftops.",l:"Deliveries",h:"Hold the mouse, your finger or Space",k:"hsDroneBest",lh:"// loading drone delivery",
-  steps:[[0,"Charging batteries"],[1,"Spinning up the rotors"],[1,"Loading the package"],[0,"Clearing the airspace"],[1,"Cleared for takeoff"]]}};
-const loaded={},loading={};let cur=null;
-const track=(e,p)=>{try{window.posthog&&posthog.capture(e,p||{})}catch(x){}};
-function fetchGame(g,onStep){if(loading[g])return loading[g];const c=G[g];let done=0;const total=1+c.assets.length;const tick=()=>{done++;onStep&&onStep(done/total)};
- const js=new Promise((res,rej)=>{const s=document.createElement("script");s.src=c.src+"?v="+V;s.async=true;s.onload=()=>{tick();res()};s.onerror=rej;document.body.appendChild(s)});
- const imgs=c.assets.map(u=>new Promise(res=>{const i=new Image();i.onload=i.onerror=()=>{tick();res()};i.src=u}));
- return loading[g]=Promise.all(imgs).then(()=>js).then(()=>{loaded[g]=true})}
-let quiet=false;function copy(g){quiet=true;setTimeout(()=>quiet=false,50);const c=G[g];$("twT").textContent=c.t;$("twP").textContent=c.p+" "+c.h+".";$("twLab").textContent=c.l;$("twSwap").textContent=g==="tower"?"Fly a drone":"Stack a tower";
- let b=0;try{b=+localStorage.getItem(c.k)||0}catch(e){}$("twBest").textContent=b;$("twNow").textContent=0}
-function show(g){const cv=$(G[g].cv);if(cv.__show)cv.__show();
-try{cv.focus({preventScroll:true})}catch(e){}}
-function open(g){if(cur===g)return;const prev=cur;cur=g;
- if(prev){const pc=$(G[prev].cv);if(prev==="drone"&&pc.__hide)pc.__hide();pc.hidden=true}
- sw.hidden=true;copy(g);expand(g);const cv=$(G[g].cv);cv.hidden=false;track("game_open",{game:g});
- if(loaded[g]){show(g);return}
- route(g)}
-function route(g){const c=G[g];stepsEl.innerHTML="";$("twLh").textContent=c.lh;load.hidden=false;load.classList.remove("out");
- const lis=c.steps.map(([lv,tx])=>{const li=document.createElement("li");li.textContent=tx;li.style.paddingLeft=(30+lv*18)+"px";stepsEl.appendChild(li);return li});
- const svg=$("twRsvg"),base=$("twRbase"),dn=$("twRdone"),nodes=$("twRnodes"),mdr=$("twMdr");nodes.innerHTML="";
- const pts=lis.map((li,i)=>({x:9+c.steps[i][0]*18,y:li.offsetTop+li.offsetHeight/2}));
- let d=`M${pts[0].x} ${pts[0].y-16}L${pts[0].x} ${pts[0].y}`;const segL=[16];
- for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(a.x===b.x){d+=`L${b.x} ${b.y}`;segL.push(b.y-a.y)}else{const ey=b.y-15;d+=`L${a.x} ${ey}L${b.x} ${b.y}`;segL.push((ey-a.y)+Math.hypot(b.x-a.x,b.y-ey))}}
- base.setAttribute("d",d);dn.setAttribute("d",d);const L=base.getTotalLength();dn.style.strokeDasharray=`0 ${L+10}`;
- const nodeLen=[];let acc=0;segL.forEach(v=>{acc+=v;nodeLen.push(acc)});
- const circ=pts.map(p=>{const k=document.createElementNS("http://www.w3.org/2000/svg","circle");k.setAttribute("cx",p.x);k.setAttribute("cy",p.y);k.setAttribute("r",3.6);k.setAttribute("class","tw-node");nodes.appendChild(k);return k});
- let frac=0,ok=false,failed=false,fin=0;const n=pts.length;
- fetchGame(g,f=>{frac=f}).then(()=>{ok=true}).catch(()=>{failed=true});
- const rnd=(a,b)=>a+Math.random()*(b-a);
- const ease=t=>{const c1=1.1,c2=c1*1.525;return t<.5?(Math.pow(2*t,2)*((c2+1)*2*t-c2))/2:(Math.pow(2*t-2,2)*((c2+1)*(t*2-2)+c2)+2)/2};
- let pos=-1,from=-1,to=-1,mv0=0,dur=0,moving=false,until=performance.now()+rnd(150,280),bobT=0;
- const lenAt=p=>{if(p<0)return 16*(1+p);const i0=Math.min(n-1,Math.floor(p)),f=p-i0;return nodeLen[i0]+(i0<n-1?(nodeLen[i0+1]-nodeLen[i0])*f:0)};
- const place=(len,wob)=>{const p=base.getPointAtLength(Math.max(0,len)),q=base.getPointAtLength(Math.min(L,len+2));const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI-90+(wob||0);mdr.setAttribute("transform",`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${a.toFixed(1)})`);dn.style.strokeDasharray=`${Math.max(0,len)} ${L+10}`};
- const frame=now=>{if(cur!==g)return;
-  if(failed){$("twLh").textContent="// connection dropped. tap to retry";load.onclick=()=>{load.onclick=null;delete loading[g];cur=null;open(g)};return}
-  const cap=ok?n-1:Math.max(pos,Math.min(n-1.6,frac*(n-1)+.4));
-  if(moving){const t=Math.min(1,(now-mv0)/dur);pos=from+(to-from)*ease(t);if(t>=1){moving=false;pos=to;const r=Math.random();until=now+(r<.1?rnd(500,750):r<.55?rnd(70,170):rnd(190,360))}}
-  else if(now>=until&&pos<cap-.02){from=pos;let step=Math.random()<.45?Math.floor(pos+1)-pos:rnd(.8,1.7);if(step<.2)step+=1;to=Math.min(cap,pos+step);dur=rnd(230,340)+(to-from)*rnd(170,270);mv0=now;moving=true}
-  const hover=!moving;const wob=hover?Math.sin(now/90)*3.5:0;
-  place(lenAt(pos)+(hover?Math.sin(now/160)*.6:0),wob);
-  circ.forEach((k,i)=>k.classList.toggle("on",pos>=i-.03));lis.forEach((li,i)=>{li.classList.toggle("twd",pos>=i+.5);li.classList.toggle("twc",pos>=i-.03&&pos<i+.5||(i===n-1&&pos>=n-1.03))});
-  if(ok&&!moving&&pos>=n-1.02){if(!fin)fin=now;if(now-fin>260){load.classList.add("out");setTimeout(()=>{if(cur===g){load.hidden=true;show(g)}},360);return}}
-  requestAnimationFrame(frame)};
- place(0);inView(stage,()=>{until=performance.now()+rnd(150,280);requestAnimationFrame(frame)})}
-function inView(el,cb){let done=false;const go=()=>{if(done)return;done=true;io.disconnect();clearTimeout(tm);cb()};const io=new IntersectionObserver(es=>{const e=es[0];if(e.intersectionRatio>=.85||(e.isIntersecting&&e.intersectionRect.height>=innerHeight*.8))go()},{threshold:[0,.5,.85,1]});io.observe(el);const tm=setTimeout(go,4000)}
-arcB.forEach(b=>b.addEventListener("click",()=>open(b.dataset.g)));
-function expand(g){const was=body.classList.contains("open");sec.classList.remove("closing");sec.classList.add("playing");body.classList.add("open");
- const stg=document.getElementById("twStage");const dock=innerWidth<=760?40:0;
- const target=()=>{const r=stg.getBoundingClientRect();return Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+r.top+r.height/2-innerHeight/2+dock))};
- const L=window.__lenis;if(L&&L.scrollTo){setTimeout(()=>L.scrollTo(target(),{duration:1}),was?0:720);return}
- const y0=scrollY,t0=performance.now(),dur=950;const f=n=>{const k=Math.min(1,(n-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;const t=target();if(Math.abs(t-y0)<20&&k===0)return;scrollTo(0,y0+(t-y0)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-$("twMin").addEventListener("click",()=>{if(cur){const pc=$(G[cur].cv);if(cur==="drone"&&pc.__hide)pc.__hide();pc.hidden=true}cur=null;load.hidden=true;body.classList.remove("open");sec.classList.remove("playing");sec.classList.add("closing");his();
- const a=document.getElementById("arc");const r=a.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6){const t=scrollY+r.top-innerHeight*.3;const L=window.__lenis;if(L&&L.scrollTo)L.scrollTo(t,{duration:.9});else scrollTo({top:t,behavior:"smooth"})}track("game_close")});
-$("twSwap").addEventListener("click",()=>open(cur==="tower"?"drone":"tower"));
-function his(){document.querySelectorAll("[data-hi]").forEach(el=>{try{el.textContent=+localStorage.getItem(G[el.dataset.hi].k)||0}catch(e){}})}his();
-const bump=el=>{let last=el.textContent;new MutationObserver(()=>{if(el.textContent===last)return;if(quiet){last=el.textContent;return}const up=+el.textContent>+last;last=el.textContent;if(!up)return;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");if(el.id==="twBest"&&cur){const t=el.closest(".tw-tile");t.classList.remove("nb");void t.offsetWidth;t.classList.add("nb")}}).observe(el,{childList:true,characterData:true,subtree:true})};bump($("twNow"));bump($("twBest"));
-})();
-</script>
-<script>/* games: block long-press selection and context menu inside the stage */
-(()=>{const st=document.getElementById("twStage");if(!st)return;["contextmenu","selectstart","dragstart"].forEach(ev=>st.addEventListener(ev,e=>e.preventDefault()));
-})();
-</script>
+
+
 <div class="cvp" id="cvp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cvpT" hidden>
   <div class="cvp-bg" data-close></div>
   <div class="cvp-card">
