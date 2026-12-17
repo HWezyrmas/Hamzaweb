@@ -1823,7 +1823,7 @@ html .hero .h-title span{will-change:transform,opacity;transform-origin:50% 60%}
 .hero .h-energy{display:none}
 /* old hero video blended over the generated plate: screen mode keeps the plate's floor and the hardware visible through it */
 html .hero .h-ignite{opacity:.45!important;mix-blend-mode:screen}
-.h-net{opacity:0}.h-net.on{opacity:.55}
+.h-net{opacity:0}.h-net.on{opacity:.4}
 .h-near{position:absolute;pointer-events:none;will-change:transform}
 .h-near img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .h-near{z-index:3;opacity:0;transition:opacity 1.6s ease .6s}
@@ -1952,6 +1952,11 @@ html .hero .h-cta,html .hero .h-logos{justify-content:center}
 .cvp-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .cvp-b .h-btn{font-size:14px;padding:9px 14px}
 html.cvp-lock{overflow:hidden}
+/* hero on phones: content, then a short art band with the drone, dish and equipment box */
+@media (max-width:760px){html .hero.hero.hero{min-height:0!important;height:auto!important;padding-bottom:50vw}html .hero.hero .h-more{display:none!important}
+html body .hero.hero.hero.hero .h-near-l{top:auto!important;bottom:22vw!important;left:3vw!important;right:auto!important;width:46vw!important;opacity:1!important}
+html body .hero.hero.hero.hero .hd-dish{right:-10%!important}}
+
 /* tomorrow headline: desktop size */
 @media (min-width:761px){html body .hero .h-title{font-size:clamp(40px,5.1vw,78px)!important;line-height:1.02!important;letter-spacing:-.02em!important}html body .hero .h-title span{padding-bottom:.06em}}
 
@@ -4390,12 +4395,12 @@ document.addEventListener("click",e=>{
   /* ---- network: nodes in a long box in front of the camera, each linked to its nearest neighbours ---- */
   let draw=null;
   if(gl){
-    const N=small?620:1400, D=90, nodes=[];
+    const N=small?380:800, D=90, nodes=[];
     let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
     for(let i=0;i<N;i++){ const z=Math.pow(rnd(),1.35)*D, spread=5+z*.5; nodes.push([(rnd()*2-1)*spread*1.5,(rnd()*2-1)*spread*.9,-z-2, rnd()<.18?2:(rnd()<.5?1:0)]); }
     const link=[]; for(let i=0;i<N;i++){ const a=nodes[i]; const near=[];
       for(let j=0;j<N;j++){ if(j===i) continue; const b=nodes[j], d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2; if(d<64) near.push([d,j]); }
-      near.sort((x,y)=>x[0]-y[0]).slice(0,3).forEach(([,j])=>{ if(j>i) link.push(i,j); }); }
+      near.sort((x,y)=>x[0]-y[0]).slice(0,2).forEach(([,j])=>{ if(j>i) link.push(i,j); }); }
     const col=[[.235,1,.816],[.42,.2,1],[.93,.93,1]];
     const P=new Float32Array(N*4), L=new Float32Array(link.length*4);
     nodes.forEach((n,i)=>{ P.set([n[0],n[1],n[2],n[3]],i*4); });
@@ -4430,8 +4435,8 @@ document.addEventListener("click",e=>{
         const pj=[f/asp,0,0,0, 0,f,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0];
         const m=new Float32Array(16); for(let c=0;c<4;c++) for(let rr=0;rr<4;rr++){ let v=0; for(let k=0;k<4;k++) v+=pj[k*4+rr]*r[c*4+k]; m[c*4+rr]=v; }
         gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniformMatrix4fv(uM,false,m); gl.uniform1f(uPx,dpr*(small?1.1:1.3));
-        gl.bindBuffer(gl.ARRAY_BUFFER,bL); gl.vertexAttribPointer(aLoc,4,gl.FLOAT,false,0,0); gl.uniform1f(uPt,0); gl.uniform1f(uAl,.5); gl.drawArrays(gl.LINES,0,link.length);
-        gl.bindBuffer(gl.ARRAY_BUFFER,bP); gl.vertexAttribPointer(aLoc,4,gl.FLOAT,false,0,0); gl.uniform1f(uPt,1); gl.uniform1f(uAl,.95); gl.drawArrays(gl.POINTS,0,N);
+        gl.bindBuffer(gl.ARRAY_BUFFER,bL); gl.vertexAttribPointer(aLoc,4,gl.FLOAT,false,0,0); gl.uniform1f(uPt,0); gl.uniform1f(uAl,.32); gl.drawArrays(gl.LINES,0,link.length);
+        gl.bindBuffer(gl.ARRAY_BUFFER,bP); gl.vertexAttribPointer(aLoc,4,gl.FLOAT,false,0,0); gl.uniform1f(uPt,1); gl.uniform1f(uAl,.7); gl.drawArrays(gl.POINTS,0,N);
       };
     }
   }
@@ -5176,6 +5181,10 @@ const ho=document.querySelector(".h-open");if(ho){ho.setAttribute("title","psst.
 </script>
 
 
+<script>/* hero on phones: art layers are placed from --vh0; point it at the hero's real height so the band sits at its bottom */
+(()=>{const h=document.getElementById("hero");if(!h||!window.ResizeObserver)return;const mq=matchMedia("(max-width:760px)");
+const set=()=>{if(mq.matches)h.style.setProperty("--vh0",h.offsetHeight+"px");else h.style.removeProperty("--vh0")};
+new ResizeObserver(set).observe(h);set();})();</script>
 <div class="cvp" id="cvp" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cvpT" hidden>
   <div class="cvp-bg" data-close></div>
   <div class="cvp-card">
