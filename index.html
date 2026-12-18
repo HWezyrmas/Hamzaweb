@@ -2852,6 +2852,8 @@ html #story .sec>:last-child{margin-bottom:0}
 html #story .gks{margin-top:var(--s-head)}
 
 #builds{position:relative;isolation:isolate;color:#fff;padding-top:1px;margin-top:40px;padding-bottom:clamp(40px,6vw,72px)}
+/* Android Chrome scroll anchoring read each experiment swap as content moving above the reader and nudged the page down; the lab opts out */
+#builds{overflow-anchor:none}
 #builds>.deck-neb{inset:auto;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;z-index:-2;background:#06031a}
 #builds>.deck-neb .neb-gl{position:absolute;inset:0;width:100%;height:100%}
 #builds::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;background:linear-gradient(180deg,#06031a 0%,rgba(6,3,26,.35) 14%,rgba(6,3,26,.55) 60%,#06031a 100%)}
