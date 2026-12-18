@@ -212,7 +212,7 @@ window.__render=render;window.__CUES=CUES;window.__END=END;
 
 /* ===== site intro player: fills the screen, plays once, fades away ===== */
 const view=$("#view"),root=document.documentElement;
-function fit(){const k=Math.min(innerWidth/840,innerHeight/820);stage.style.transform=`scale(${k})`}
+function fit(){const k=Math.min(innerWidth/930,innerHeight/910);stage.style.transform=`scale(${k})`}
 addEventListener("resize",fit);fit();
 const _render=render;render=function(t){_render(t);const sh=SHOTS.find(s=>t>=s[0]&&t<s[1])||SHOTS[SHOTS.length-1];view.className=sh[2];
   blackout.style.opacity=0;view.style.opacity=t>=14450?1-cl((t-14450)/450):1};
