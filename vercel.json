@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/tomorrow", "destination": "https://tomorrow-headline-brown.vercel.app/tomorrow" },
+    { "source": "/tomorrow/:path*", "destination": "https://tomorrow-headline-brown.vercel.app/tomorrow/:path*" }
+  ]
+}
