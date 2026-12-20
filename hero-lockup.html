@@ -3178,6 +3178,54 @@ html body .hero .h-logo{display:none!important}
 
 /* the claim opens the little terminal, like the old blinking line did */
 html body .hero h1.hl{pointer-events:auto;cursor:pointer}
+/* the new full stamp (same as the magazine sign-off) in the footer */
+.bdg{--pc:#eee8da;--pk:#0e0d0c;--pa:#ff6a1f;width:24em;color:var(--pc);font-family:var(--f-body);display:flex;flex-direction:column;gap:.45em;line-height:1}
+.bdg.light{--pc:#16130f;--pk:#f7f3ea;--pa:#f0561a}
+.bdg-top{display:grid;grid-template-columns:auto 1fr auto;border:1.5px solid var(--pc);border-radius:.8em .15em .15em .15em;overflow:hidden;min-height:2.9em}
+.bdg-top .ic{display:flex;align-items:center;justify-content:center;width:2.9em}
+.bdg-top .ic svg{width:1.6em;height:1.6em}
+.bdg-top .nm{background:var(--pc);color:var(--pk);font:700 1.62em/1 "Tomorrow",var(--f-body);display:flex;align-items:center;padding:.1em .38em;white-space:nowrap}
+.bdg-top .tg{display:flex;align-items:center;font:600 .62em/1.15 var(--f-body);letter-spacing:.14em;padding:0 .9em;border-left:1.5px solid var(--pc)}
+.bdg-grid{border-left:1.5px solid var(--pc);border-right:1.5px solid var(--pc);padding:.25em .7em;margin:0 .05em}
+.bdg-grid>div{display:grid;grid-template-columns:repeat(4,1fr)}
+.bdg-grid span{padding:.25em .55em;border-left:1px dashed var(--pc)}
+.bdg-grid span:first-child{border-left:0;padding-left:0}
+.bdg-grid .k{font:600 .6em var(--f-body);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px dashed var(--pc)}
+.bdg-grid .v{font:400 .56em var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.bdg-bot{display:flex;align-items:center;gap:.65em;border:1.5px solid var(--pc);border-radius:.15em .15em 1em .15em;padding:.4em .55em;min-height:2.8em}
+.bdg-bot .b-cd{background:var(--pa);color:#151515;font:700 1.15em/1 "Tomorrow",var(--f-body);padding:.22em .32em;letter-spacing:-.02em;white-space:nowrap}
+.bdg-bot .b-ray{display:flex;height:1.9em;width:3.4em;transform:skewX(-28deg);margin:0 .2em}
+.bdg-bot .b-ray i{flex:1}
+.bdg-bot .b-ray i:nth-child(1){background:#5200ff}
+.bdg-bot .b-ray i:nth-child(2){background:#9b3cff}
+.bdg-bot .b-ray i:nth-child(3){background:#e2338f}
+.bdg-bot .b-ray i:nth-child(4){background:#ff6a1f}
+.bdg-bot .b-ray i:nth-child(5){background:#f2b33d}
+.bdg-bot .b-tx{flex:1;font:600 .6em/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.bdg-bot .b-tw{display:flex;align-items:center;justify-content:center;width:2.2em;height:2.2em;border:1.5px solid var(--pc);border-radius:50%}
+.bdg-bot .b-tw svg{width:1.6em;height:1.6em}
+.bdg{--hbg:transparent;--hfg:var(--pc)}
+.bdg.light{--hbg:var(--pc);--hfg:var(--pk)}
+.bdg-top{min-height:3.6em}
+.bdg-top .ic{width:3.1em;background:var(--hbg);padding:0;overflow:hidden}
+.bdg-top .b-head{display:block;width:100%;height:100%;background:var(--hfg);-webkit-mask:url(img/head-mask.svg) 50% 30%/118% auto no-repeat;mask:url(img/head-mask.svg) 50% 30%/118% auto no-repeat}
+.bdg-bot .b-mk{height:2em;width:auto;color:var(--pa);flex:none}
+.bdg-bot .b-gl{height:2em;width:2em;color:var(--pa);flex:none}
+.bdg-bot .b-ray{height:1.6em;width:2.6em}
+.bdg{--pc:#e9e4ff;--nb:#3cffd0;--nt:#0a0620;--mk:#3cffd0;--hbg:#0a0620;--hfg:#3cffd0}
+.bdg.light{--pc:#0a0620;--nb:#0a0620;--nt:#3cffd0;--mk:#5200ff;--hbg:#0a0620;--hfg:#3cffd0}
+.bdg-top .nm{background:var(--nb);color:var(--nt)}
+.bdg-bot .b-mk,html body .bdg-bot .b-gl{color:var(--mk)}
+.bdg-bot .b-ray i:nth-child(1){background:#5200ff}
+.bdg-bot .b-ray i:nth-child(2){background:#7b5cff}
+.bdg-bot .b-ray i:nth-child(3){background:#a99bff}
+.bdg-bot .b-ray i:nth-child(4){background:#3cffd0}
+.bdg-bot .b-ray i:nth-child(5){background:#f2b33d}
+.bdg-top .b-head{-webkit-mask-size:86% auto;mask-size:86% auto;-webkit-mask-position:50% 62%;mask-position:50% 62%}
+.bdg-line{display:flex;justify-content:space-between;align-items:center;gap:.4em;padding:.2em .1em;color:var(--mk);font:700 .575em/1 var(--f-body);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.bdg-line i{font-style:normal;letter-spacing:.12em;opacity:.85}
+.xf-cred .bdg{font-size:13px;flex:none}
+@media(max-width:760px){.xf-cred .bdg{font-size:min(13px,calc((100vw - 48px)/26))}}
 </style>
 </head>
 <body class="light">
@@ -3414,7 +3462,7 @@ html body .hero h1.hl{pointer-events:auto;cursor:pointer}
     </div>
     <div class="xf-bot">
       <nav class="xf-links" aria-label="Elsewhere"><a href="https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="cv-ats.html" data-cvpick>My CV &#8599;</a><a href="#privacy" data-consent>Privacy</a></nav>
-      <div class="xf-cred"><span class="hst" role="img" aria-label="Hamza Sein"><i class="hst-hd" aria-hidden="true"></i><b aria-hidden="true">HAMZA SEIN</b><span class="sray" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg class="hst-mk" viewBox="0 0 134 56" fill="currentColor" aria-hidden="true"><path d="M0 9a9 9 0 0 1 9-9h11v56H9a9 9 0 0 1-9-9z"/><path d="M31 0h10a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9H31z"/><rect x="19" y="22" width="13" height="12"/><path d="M56 10a10 10 0 0 1 10-10h28v14H70v8h-14z"/><rect x="56" y="21" width="38" height="14"/><path d="M80 35h14v11a10 10 0 0 1-10 10H56V42h24z"/><g><rect x="112.0" y="0" width="20.0" height="3"/><rect x="107.8" y="6" width="24.2" height="3"/><rect x="103.6" y="12" width="28.4" height="3"/><rect x="102.0" y="18" width="30.0" height="3"/><rect x="102.0" y="24" width="30.0" height="3"/><rect x="102.0" y="30" width="30.0" height="3"/><rect x="102.0" y="36" width="30.0" height="3"/><rect x="102.0" y="42" width="30.0" height="3"/><rect x="102.0" y="48" width="30.0" height="3"/><rect x="102.0" y="54" width="30.0" height="3"/></g></svg></span><svg class="xf-box" viewBox="0 0 180 44" aria-hidden="true"><path d="M2 18 32 2h146l-30 16Z M2 18v24h146V18 M148 42l30-16V2 M2 42 178 2" fill="none" stroke="currentColor" stroke-width="1"/></svg><p>HS c/o [Hamza Sein]<br>Spec by me, code by Claude</p></div>
+      <div class="xf-cred"><div class="bdg" role="img" aria-label="Hamza Sein, product. Real-time networks, AI agents, senior product manager."><div class="bdg-top"><span class="ic"><i class="b-head"></i></span><b class="nm">HAMZA SEIN</b><span class="tg">PRODUCT<br>DEPT.</span></div><div class="bdg-line"><span>Real-time networks</span><i>&gt;&gt;&gt;</i><span>AI agents</span><i>&gt;&gt;&gt;</i><span>Senior Product Manager</span></div><div class="bdg-bot"><svg class="b-mk" viewBox="0 0 134 56" fill="currentColor" aria-hidden="true"><path d="M0 9a9 9 0 0 1 9-9h11v56H9a9 9 0 0 1-9-9z"/><path d="M31 0h10a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9H31z"/><rect x="19" y="22" width="13" height="12"/><path d="M56 10a10 10 0 0 1 10-10h28v14H70v8h-14z"/><rect x="56" y="21" width="38" height="14"/><path d="M80 35h14v11a10 10 0 0 1-10 10H56V42h24z"/><g><rect x="112.0" y="0" width="20.0" height="3"/><rect x="107.8" y="6" width="24.2" height="3"/><rect x="103.6" y="12" width="28.4" height="3"/><rect x="102.0" y="18" width="30.0" height="3"/><rect x="102.0" y="24" width="30.0" height="3"/><rect x="102.0" y="30" width="30.0" height="3"/><rect x="102.0" y="36" width="30.0" height="3"/><rect x="102.0" y="42" width="30.0" height="3"/><rect x="102.0" y="48" width="30.0" height="3"/><rect x="102.0" y="54" width="30.0" height="3"/></g></svg><span class="b-ray"><i></i><i></i><i></i><i></i><i></i></span><span class="b-tx">Telecom to AI<br>Since 2017</span><svg class="b-gl" viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 8a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v26H0zM28 7a10 10 0 1 0 0 20a10 10 0 1 0 0-20z"/><rect x="17" y="38" width="22" height="18" rx="2"/></svg></div></div><svg class="xf-box" viewBox="0 0 180 44" aria-hidden="true"><path d="M2 18 32 2h146l-30 16Z M2 18v24h146V18 M148 42l30-16V2 M2 42 178 2" fill="none" stroke="currentColor" stroke-width="1"/></svg><p>HS c/o [Hamza Sein]<br>Spec by me, code by Claude</p></div>
     </div>
   </footer>
   <script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".xf-mo").forEach(m=>m.remove());</script>
