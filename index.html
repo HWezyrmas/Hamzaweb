@@ -4844,12 +4844,15 @@ const HS={targetY:()=>null};
   let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&sessionStorage.getItem("hsIntroSeen")==="1"; sessionStorage.setItem("hsIntroSeen","1"); }catch(e){}
   document.documentElement.classList.add("intro-lock");
   const finish=(arrive)=>{ done(); if(arrive) startCurrent(); };
-  if(seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
+  if(RM||seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
   let ended=false;
   const end=(how)=>{ if(ended) return; ended=true; removeEventListener("message",onMsg);
     if(how==="skip"){ intro.style.transition="none"; if(window.track) track("Skipped logo intro"); }
-    if(how==="handoff") intro.style.transition="none"; else intro.classList.add("out");
-    setTimeout(()=>{ const f=intro.querySelector(".intro-film"); if(f) f.remove(); finish(true); }, (how==="skip"||how==="handoff")?0:600); };
+    const film=intro.querySelector(".intro-film");
+    /* handoff: the hero starts now; the film (clear except for the head, sitting where the strip's head is) stays on top a beat longer so the strip's head can take its place */
+    if(how==="handoff"&&film){ finish(true); intro.classList.remove("gone"); intro.style.transition="none"; intro.style.opacity="1"; const sk=document.getElementById("introSkip"); if(sk) sk.style.display="none"; setTimeout(()=>{ film.remove(); intro.classList.add("gone"); },420); return; }
+    if(how==="skip") intro.style.transition="none"; else intro.classList.add("out");
+    setTimeout(()=>{ const f=intro.querySelector(".intro-film"); if(f) f.remove(); finish(true); }, how==="skip"?0:600); };
   /* the film's last beat is a spark flying to where the hero's star pops in; its black fades to clear first, then the hero takes over from that exact spot */
   const onMsg=e=>{ if(e.origin!==location.origin||!e.data) return;
     if(e.data.type==="hs-intro-reveal"){ intro.style.background="transparent"; const f=intro.querySelector(".intro-film"); if(f) f.style.background="transparent"; }
@@ -4858,7 +4861,7 @@ const HS={targetY:()=>null};
   const film=document.createElement("iframe"); film.className="intro-film"; film.src="intro/index.html?embed"; film.title="Intro"; film.setAttribute("allow","autoplay");
   intro.insertBefore(film,stage);
   document.getElementById("introSkip").addEventListener("click",()=>end("skip"));
-  setTimeout(()=>end("done"),9500);
+  setTimeout(()=>end("done"),6000);
 })();
 
 route(); onScroll();
