@@ -710,8 +710,7 @@ body.shake main{animation:shake .5s linear 2}
 }
 
 /* ===== HS mark: intro build, reveal, current ===== */
-.hsi{position:fixed;inset:0;z-index:1000;background:#000;display:grid;place-items:center;transition:opacity .6s ease}
-.intro-film{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.hsi{position:fixed;inset:0;z-index:1000;background:#06031a radial-gradient(50% 45% at 50% 50%,rgba(82,0,255,.28),transparent 70%);display:grid;place-items:center;transition:opacity .6s ease}
 .hsi.out{opacity:0}
 .hsi.gone{opacity:0;pointer-events:none}
 .intro-stage{position:fixed;left:50%;top:50%;z-index:1001;width:min(62vw,420px);aspect-ratio:1/1.05;transform:translate(-50%,-50%);transform-origin:0 0}
@@ -720,7 +719,7 @@ body.shake main{animation:shake .5s linear 2}
 .intro-flash{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,#fff 0,#3cffd0 30%,rgba(82,0,255,.35) 60%,transparent 72%);opacity:0;pointer-events:none}
 .intro-flash.go{animation:flashOut .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes flashOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(130)}}
-.intro-skip{position:fixed;z-index:1003;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.intro-skip{position:fixed;right:18px;bottom:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
 .hsi.out .intro-skip{display:none}
 html.intro-lock,html.intro-lock body,html.ddm-lock,html.ddm-lock body{overflow:hidden}
 .h-logo{display:inline-block;flex:none;height:var(--lh);width:calc(var(--lh)*var(--la,.9));position:relative;isolation:isolate}
@@ -3131,7 +3130,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 <script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
 (function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth; const R=document.documentElement, pin=()=>{ R.style.setProperty("--vh0",innerHeight+"px"); R.classList.add("vfix"); }; pin();
   addEventListener("resize",e=>{ if(innerWidth===w){ e.stopImmediatePropagation(); try{ if(typeof lenis!=="undefined"&&lenis) lenis.resize(); }catch(_){} return; } w=innerWidth; pin(); },true); })();</script>
-<script>try{if(/(^|\.)hamzasein\.com$/.test(location.hostname)&&sessionStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
+<script>try{if(/(^|\.)hamzasein\.com$/.test(location.hostname)&&localStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
 <style>html.intro-seen #intro{opacity:0!important;pointer-events:none}</style>
 <style>html{background:#06031a}</style>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hl-go")}catch(e){}</script>
@@ -3957,7 +3956,7 @@ if(!reduce && "IntersectionObserver" in window){
     setTimeout(()=>document.getElementById("ddmPlay").focus({preventScroll:true}),400); };
   /* open once the logo animation has landed */
   if(window.__introDone||!document.getElementById("intro")) setTimeout(show,300);
-  else { addEventListener("hsintrodone",()=>setTimeout(show,500),{once:true}); setTimeout(show,20000); }
+  else { addEventListener("hsintrodone",()=>setTimeout(show,500),{once:true}); setTimeout(show,9000); }
   document.getElementById("ddmX").addEventListener("click",close);
   document.getElementById("ddmMore").addEventListener("click",()=>{ track("Pop-up: explore my work"); close(); });
   m.addEventListener("click",e=>{ if(e.target===m) close(); });
@@ -4840,21 +4839,49 @@ const HS={targetY:()=>null};
   const id=slot.closest("a")||slot;
   void turn; void id;
 
-  /* ---- intro: the title sequence film (intro/index.html), once per visit; the header badge arrives as it fades ---- */
-  let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&sessionStorage.getItem("hsIntroSeen")==="1"; sessionStorage.setItem("hsIntroSeen","1"); }catch(e){}
+  /* ---- intro: the badge frame draws itself, the portrait prints in line by line under a mint scan,
+         the name types in underneath, then the badge flies into the header slot ---- */
+  let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&localStorage.getItem("hsIntroSeen")==="1"; localStorage.setItem("hsIntroSeen","1"); }catch(e){}
   document.documentElement.classList.add("intro-lock");
   const finish=(arrive)=>{ done(); if(arrive) startCurrent(); };
-  if(seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
-  let ended=false;
-  const end=(how)=>{ if(ended) return; ended=true; removeEventListener("message",onMsg);
-    if(how==="skip"){ intro.style.transition="none"; if(window.track) track("Skipped logo intro"); }
-    intro.classList.add("out"); setTimeout(()=>{ const f=intro.querySelector(".intro-film"); if(f) f.remove(); finish(true); }, how==="skip"?0:600); };
-  const onMsg=e=>{ if(e.origin===location.origin&&e.data&&e.data.type==="hs-intro-done") end("done"); };
-  addEventListener("message",onMsg);
-  const film=document.createElement("iframe"); film.className="intro-film"; film.src="intro/index.html?embed"; film.title="Intro"; film.setAttribute("allow","autoplay");
-  intro.insertBefore(film,stage);
-  document.getElementById("introSkip").addEventListener("click",()=>end("skip"));
-  setTimeout(()=>end("done"),19000);
+  if(RM||seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
+  stage.innerHTML='<div class="bi"><div class="bi-card"><img class="bi-img" src="img/hs-badge.svg" alt="" width="760" height="910"><i class="bi-scan"></i>'
+    +'<svg class="bi-frame" viewBox="0 0 760 910" aria-hidden="true"><rect x="17" y="17" width="726" height="876" rx="110" pathLength="100"/></svg></div>'
+    +'<p class="bi-name" aria-hidden="true"></p></div>';
+  const card=stage.querySelector(".bi-card"), img=stage.querySelector(".bi-img"), scan=stage.querySelector(".bi-scan"), fr=stage.querySelector(".bi-frame rect"), nm=stage.querySelector(".bi-name");
+  const NAME="HAMZA SEIN", FRAME=.55, PRINT=1.35, BANDS=22, TYPE=.5, HOLD=.35;
+  const T1=.15+FRAME, T2=T1+PRINT, T3=T2+TYPE, T4=T3+HOLD;
+  let phase="go", t0=performance.now(), landed=false;
+  img.style.clipPath="inset(0 0 100% 0)";
+  function land(instant){
+    if(landed) return; landed=true;
+    const r=slot.getBoundingClientRect(), c=card.getBoundingClientRect();
+    const fly=card; fly.classList.remove("pop"); document.body.appendChild(fly); scan.remove();
+    img.style.clipPath="none"; fr.parentNode.style.opacity="0";
+    fly.style.cssText=`position:fixed;left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px;z-index:1002;transform-origin:0 0;margin:0;transition:none`;
+    fly.getBoundingClientRect();
+    const sc=r.width/c.width;
+    fly.style.transition=`transform ${instant?0:.7}s cubic-bezier(.65,0,.25,1)`;
+    fly.style.transform=`translate(${(r.left-c.left).toFixed(1)}px,${(r.top-c.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    intro.classList.add("out");
+    setTimeout(()=>{ fly.remove(); finish(instant); }, instant?0:720);
+  }
+  document.getElementById("introSkip").addEventListener("click",()=>{ phase="skip"; if(window.track) track("Skipped logo intro"); });
+  intro.addEventListener("pointerdown",()=>{ if(!landed&&phase!=="skip"){ phase="skip"; if(window.track) track("Skipped logo intro",{how:"tap"}); } });
+  (function f(now){ if(landed) return; requestAnimationFrame(f); const t=(now-t0)/1000;
+    if(phase==="skip"){ intro.style.transition="none"; land(true); return; }
+    /* 1: the frame draws round */
+    fr.style.strokeDashoffset=(100-100*ease(clamp((t-.15)/FRAME))).toFixed(2);
+    /* 2: the portrait prints top to bottom in bands, a mint scan line leading */
+    const k=clamp((t-T1)/PRINT), band=Math.floor(k*BANDS)/BANDS, y=(band*100).toFixed(2);
+    img.style.clipPath=`inset(0 0 ${(100-band*100).toFixed(2)}% 0)`;
+    scan.style.top=y+"%"; scan.style.opacity=(t>T1&&k<1)?1:0;
+    /* 3: the name types in */
+    const n=Math.round(clamp((t-T2)/TYPE)*NAME.length); if(nm.textContent.length!==n) nm.textContent=NAME.slice(0,n)+(n<NAME.length&&n>0?"_":"");
+    /* 4: flash, then fly */
+    if(t>T3&&!flashEl.classList.contains("go")){ flashEl.classList.add("go"); card.classList.add("pop"); nm.classList.add("out"); }
+    if(t>T4) land();
+  })(t0);
 })();
 
 route(); onScroll();
@@ -5136,7 +5163,7 @@ window.__pre=(function(){ const cache=new Map();
   /* first visit: ask once the intro has landed */
   let asked=false; const ask=()=>{ if(asked) return; asked=true; open(false); };
   if(window.__introDone||!document.getElementById("intro")) setTimeout(ask,1200);
-  else { addEventListener("hsintrodone",()=>setTimeout(ask,1200),{once:true}); setTimeout(ask,21000); }
+  else { addEventListener("hsintrodone",()=>setTimeout(ask,1200),{once:true}); setTimeout(ask,10000); }
 })();
 </script>
 
@@ -5145,7 +5172,7 @@ window.__pre=(function(){ const cache=new Map();
 (function(){ const D=document.getElementById("hDepth"), hero=document.getElementById("hero"); if(!D||!hero) return;
   const L=[...D.querySelectorAll("img")].map(el=>({el,s:+el.dataset.s||0,m:+el.dataset.m||0,rib:el.classList.contains("hd-rib")})), RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const show=()=>hero.classList.add("hd-on");
-  if(window.__introDone||!document.getElementById("intro")) requestAnimationFrame(show); else { addEventListener("hsintrodone",show,{once:true}); setTimeout(show,18000); }
+  if(window.__introDone||!document.getElementById("intro")) requestAnimationFrame(show); else { addEventListener("hsintrodone",show,{once:true}); setTimeout(show,6000); }
   if(RM) return;
   const fine=matchMedia("(pointer: fine)").matches; let mx=0,my=0,tx=0,ty=0,vis=true,raf=0;
   if(fine) addEventListener("pointermove",e=>{ tx=e.clientX/innerWidth-.5; ty=e.clientY/innerHeight-.5; },{passive:true});
