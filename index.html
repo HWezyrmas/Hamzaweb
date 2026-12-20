@@ -28,7 +28,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:ital,wght@0,200;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Tomorrow:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter+Tight:ital,wght@0,200;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Tomorrow:wght@700&family=Anton&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a tech-magazine front page about one person. Ultraviolet cover with a giant condensed wordmark behind a cut-out portrait,
    a ticker, an image-led "top stories" grid, a dated story stream, then long-form chapters. Showroom keeps the workbench. Mint is the only accent. */
@@ -710,7 +710,8 @@ body.shake main{animation:shake .5s linear 2}
 }
 
 /* ===== HS mark: intro build, reveal, current ===== */
-.hsi{position:fixed;inset:0;z-index:1000;background:#06031a radial-gradient(50% 45% at 50% 50%,rgba(82,0,255,.28),transparent 70%);display:grid;place-items:center;transition:opacity .6s ease}
+.hsi{position:fixed;inset:0;z-index:1000;background:#000;display:grid;place-items:center;transition:opacity .6s ease}
+.intro-film{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
 .hsi.out{opacity:0}
 .hsi.gone{opacity:0;pointer-events:none}
 .intro-stage{position:fixed;left:50%;top:50%;z-index:1001;width:min(62vw,420px);aspect-ratio:1/1.05;transform:translate(-50%,-50%);transform-origin:0 0}
@@ -719,7 +720,7 @@ body.shake main{animation:shake .5s linear 2}
 .intro-flash{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,#fff 0,#3cffd0 30%,rgba(82,0,255,.35) 60%,transparent 72%);opacity:0;pointer-events:none}
 .intro-flash.go{animation:flashOut .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes flashOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(130)}}
-.intro-skip{position:fixed;right:18px;bottom:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.intro-skip{position:fixed;z-index:1003;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
 .hsi.out .intro-skip{display:none}
 html.intro-lock,html.intro-lock body,html.ddm-lock,html.ddm-lock body{overflow:hidden}
 .h-logo{display:inline-block;flex:none;height:var(--lh);width:calc(var(--lh)*var(--la,.9));position:relative;isolation:isolate}
@@ -3130,9 +3131,104 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 <script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
 (function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth; const R=document.documentElement, pin=()=>{ R.style.setProperty("--vh0",innerHeight+"px"); R.classList.add("vfix"); }; pin();
   addEventListener("resize",e=>{ if(innerWidth===w){ e.stopImmediatePropagation(); try{ if(typeof lenis!=="undefined"&&lenis) lenis.resize(); }catch(_){} return; } w=innerWidth; pin(); },true); })();</script>
-<script>try{if(/(^|\.)hamzasein\.com$/.test(location.hostname)&&localStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
+<script>try{if(/(^|\.)hamzasein\.com$/.test(location.hostname)&&sessionStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
 <style>html.intro-seen #intro{opacity:0!important;pointer-events:none}</style>
 <style>html{background:#06031a}</style>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hl-go")}catch(e){}</script>
+<style id="hl-css">/* PROTOTYPE: the claim as the blog's stacked lockup, the blog's head-turn strip, and a staged load */
+.hl-st{display:inline-flex;align-items:stretch;height:38px;background:#0a0620;border:1px solid rgba(233,228,255,.3);border-radius:8px 2px 2px 2px;overflow:hidden;flex:none;align-self:center}
+.hl-hd{display:block;width:38px;flex:none;background:#3cffd0 url(img/head-turn.webp) 0 0/912px 38px no-repeat}
+.hl-st b{display:flex;align-items:center;color:#f3efff;font:400 17px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.2em;padding:0 9px 0 13px;white-space:nowrap}
+.hl-mk{width:12px;height:12px;align-self:center;margin:0 10px 0 2px;fill:#3cffd0;flex:none}
+.hl-dv{display:block;width:1px;height:16px;align-self:center;background:rgba(233,228,255,.22);flex:none}
+.hl-sl{position:relative;display:block;width:26px;height:26px;align-self:center;margin:0 7px 0 10px;flex:none}.hl-sl~.hl-sl{margin-left:0}.hl-st>.hl-sl:last-child{margin-right:12px}
+.hl-hv{position:absolute;left:0;right:0;height:13px;overflow:hidden}.hl-th{top:0}.hl-bh{top:13px}
+/* each half is its own 13px sliver of the icon, so a half that slides away leaves nothing behind in the window */
+.hl-hv i{position:absolute;left:0;top:0;width:26px;height:13px;background:url(img/strip-icons.webp) 0 0/936px 26px no-repeat}
+.hl-bh i{background-position-y:-13px}
+@media(max-width:520px){.hl-mk,.hl-dv{display:none}.hl-sl{margin-left:6px;margin-right:4px}.hl-sl~.hl-sl{margin-left:0}.hl-st>.hl-sl:last-child{margin-right:10px}.hl-st b{padding-right:6px}}
+
+html body .hero .h-copy{max-width:none!important}
+html body .hero h1.hl{--hl-fs:clamp(54px,min(8.2vw,15.5vh),134px);margin:0;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:none!important;position:relative;white-space:nowrap;font:400 var(--hl-fs)/.86 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.025em;text-transform:uppercase;color:#f3efff;text-shadow:0 2px 6px rgba(6,3,26,.55),0 0 26px rgba(6,3,26,.5)}
+.hl .hl-mark{width:.3em;height:.3em;margin:0 0 .16em;fill:#3cffd0;overflow:visible;transform-origin:50% 50%}
+.hl .hl-l{display:block}
+.hl .hl-1{font-size:.46em;margin-bottom:.1em}
+.hl .hl-3{color:#3cffd0;margin-top:.07em}
+.hl .hl-2 i{font-style:normal;display:inline-block;-webkit-mask:linear-gradient(#000 0 54%,transparent 54%),repeating-linear-gradient(#000 0 .055em,transparent .055em .095em);mask:linear-gradient(#000 0 54%,transparent 54%),repeating-linear-gradient(#000 0 .055em,transparent .055em .095em)}
+.hl .hl-by{display:block;font-size:clamp(11px,.135em,22px);letter-spacing:var(--hl-ls,.3em);margin-right:calc(-1 * var(--hl-ls,.3em));margin-top:1.4em;color:#f3efff;opacity:.88;min-height:1.1em}
+.hl .hl-fx{position:absolute;inset:0;pointer-events:none}
+.hl .hl-ring{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:solid #f3efff;opacity:0}
+.hl .hl-fx b{position:absolute;display:none;background:#f3efff}
+html body .hero .h-lead .h-k{margin-bottom:18px}
+html body .hero .h-proof{margin-top:26px}
+@media(max-width:760px){html body .hero h1.hl{--hl-fs:15.2vw}html body .hero .h-proof{margin-top:22px}}
+
+/* staged load: strip, then the lockup (scripted), then the pitch */
+html.hl-go:not(.hl-fin) .hl .hl-l,html.hl-go:not(.hl-fin) .hl .hl-mark,html.hl-go:not(.hl-fin) .hl .hl-by{visibility:hidden}
+html.hl-go:not(.hl-fin) .hl .hl-mark{fill:#f3efff}
+html.hl-go .hl-st{clip-path:inset(50% 0 50% 0);opacity:0;transition:clip-path .29s steps(6,end),opacity .12s steps(2,end)}
+html.hl-go.hl-a .hl-st{clip-path:inset(0);opacity:1}
+html.hl-go .h-links,html.hl-go .h-k,html.hl-go .h-proof,html.hl-go .h-cta{opacity:0!important;animation:none!important;transform:translateY(8px)}
+html.hl-go.hl-b .h-k,html.hl-go.hl-b .h-proof,html.hl-go.hl-a .h-links{opacity:1!important;transform:none;transition:opacity .33s steps(6,end),transform .33s steps(6,end)}
+html.hl-go.hl-c .h-cta{opacity:1!important;transform:none;transition:opacity .33s steps(6,end),transform .33s steps(6,end)}
+
+.hl-logos{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0;padding:18px clamp(16px,4vw,64px);background:#06031a;font-family:var(--f-display);position:relative;z-index:2}
+.hl-logos span{font-size:12.5px;font-weight:600;color:#8f88c4}
+.hl-logos b{font-size:15px;font-weight:700;color:#ece9fb;opacity:.85;letter-spacing:-.01em}
+/* the strip's turning head is the identity here, so the static portrait badge steps aside */
+html body .hero .h-logo{display:none!important}
+
+/* the claim opens the little terminal, like the old blinking line did */
+html body .hero h1.hl{pointer-events:auto;cursor:pointer}
+/* the new full stamp (same as the magazine sign-off) in the footer */
+.bdg{--pc:#eee8da;--pk:#0e0d0c;--pa:#ff6a1f;width:24em;color:var(--pc);font-family:var(--f-body);display:flex;flex-direction:column;gap:.45em;line-height:1}
+.bdg.light{--pc:#16130f;--pk:#f7f3ea;--pa:#f0561a}
+.bdg-top{display:grid;grid-template-columns:auto 1fr auto;border:1.5px solid var(--pc);border-radius:.8em .15em .15em .15em;overflow:hidden;min-height:2.9em}
+.bdg-top .ic{display:flex;align-items:center;justify-content:center;width:2.9em}
+.bdg-top .ic svg{width:1.6em;height:1.6em}
+.bdg-top .nm{background:var(--pc);color:var(--pk);font:700 1.62em/1 "Tomorrow",var(--f-body);display:flex;align-items:center;padding:.1em .38em;white-space:nowrap}
+.bdg-top .tg{display:flex;align-items:center;font:600 .62em/1.15 var(--f-body);letter-spacing:.14em;padding:0 .9em;border-left:1.5px solid var(--pc)}
+.bdg-grid{border-left:1.5px solid var(--pc);border-right:1.5px solid var(--pc);padding:.25em .7em;margin:0 .05em}
+.bdg-grid>div{display:grid;grid-template-columns:repeat(4,1fr)}
+.bdg-grid span{padding:.25em .55em;border-left:1px dashed var(--pc)}
+.bdg-grid span:first-child{border-left:0;padding-left:0}
+.bdg-grid .k{font:600 .6em var(--f-body);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px dashed var(--pc)}
+.bdg-grid .v{font:400 .56em var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.bdg-bot{display:flex;align-items:center;gap:.65em;border:1.5px solid var(--pc);border-radius:.15em .15em 1em .15em;padding:.4em .55em;min-height:2.8em}
+.bdg-bot .b-cd{background:var(--pa);color:#151515;font:700 1.15em/1 "Tomorrow",var(--f-body);padding:.22em .32em;letter-spacing:-.02em;white-space:nowrap}
+.bdg-bot .b-ray{display:flex;height:1.9em;width:3.4em;transform:skewX(-28deg);margin:0 .2em}
+.bdg-bot .b-ray i{flex:1}
+.bdg-bot .b-ray i:nth-child(1){background:#5200ff}
+.bdg-bot .b-ray i:nth-child(2){background:#9b3cff}
+.bdg-bot .b-ray i:nth-child(3){background:#e2338f}
+.bdg-bot .b-ray i:nth-child(4){background:#ff6a1f}
+.bdg-bot .b-ray i:nth-child(5){background:#f2b33d}
+.bdg-bot .b-tx{flex:1;font:600 .6em/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.bdg-bot .b-tw{display:flex;align-items:center;justify-content:center;width:2.2em;height:2.2em;border:1.5px solid var(--pc);border-radius:50%}
+.bdg-bot .b-tw svg{width:1.6em;height:1.6em}
+.bdg{--hbg:transparent;--hfg:var(--pc)}
+.bdg.light{--hbg:var(--pc);--hfg:var(--pk)}
+.bdg-top{min-height:3.6em}
+.bdg-top .ic{width:3.1em;background:var(--hbg);padding:0;overflow:hidden}
+.bdg-top .b-head{display:block;width:100%;height:100%;background:var(--hfg);-webkit-mask:url(img/head-mask.svg) 50% 30%/118% auto no-repeat;mask:url(img/head-mask.svg) 50% 30%/118% auto no-repeat}
+.bdg-bot .b-mk{height:2em;width:auto;color:var(--pa);flex:none}
+.bdg-bot .b-gl{height:2em;width:2em;color:var(--pa);flex:none}
+.bdg-bot .b-ray{height:1.6em;width:2.6em}
+.bdg{--pc:#e9e4ff;--nb:#3cffd0;--nt:#0a0620;--mk:#3cffd0;--hbg:#0a0620;--hfg:#3cffd0}
+.bdg.light{--pc:#0a0620;--nb:#0a0620;--nt:#3cffd0;--mk:#5200ff;--hbg:#0a0620;--hfg:#3cffd0}
+.bdg-top .nm{background:var(--nb);color:var(--nt)}
+.bdg-bot .b-mk,html body .bdg-bot .b-gl{color:var(--mk)}
+.bdg-bot .b-ray i:nth-child(1){background:#5200ff}
+.bdg-bot .b-ray i:nth-child(2){background:#7b5cff}
+.bdg-bot .b-ray i:nth-child(3){background:#a99bff}
+.bdg-bot .b-ray i:nth-child(4){background:#3cffd0}
+.bdg-bot .b-ray i:nth-child(5){background:#f2b33d}
+.bdg-top .b-head{-webkit-mask-size:86% auto;mask-size:86% auto;-webkit-mask-position:50% 62%;mask-position:50% 62%}
+.bdg-line{display:flex;justify-content:space-between;align-items:center;gap:.4em;padding:.2em .1em;color:var(--mk);font:700 .575em/1 var(--f-body);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.bdg-line i{font-style:normal;letter-spacing:.12em;opacity:.85}
+.xf-cred .bdg{font-size:13px;flex:none}
+@media(max-width:760px){.xf-cred .bdg{font-size:min(13px,calc((100vw - 48px)/26))}}
+</style>
 </head>
 <body class="light">
 <div class="hsi" id="intro" aria-hidden="true"><div class="intro-stage" id="introStage"></div><div class="intro-flash" id="introFlash"></div><button type="button" class="intro-skip" id="introSkip">Skip</button></div>
@@ -3151,15 +3247,14 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     <div class="h-near h-near-l" aria-hidden="true"><img src="img/hd/drone2.webp" alt=""></div>
     <div class="h-near h-near-r" aria-hidden="true"><img src="img/hd/cell.webp" alt=""></div>
     <div class="h-top">
-      <a class="h-id" href="#hero" aria-label="Hamza Sein, product leader"><span class="h-logo" id="hLogo" aria-hidden="true"><i class="h-halo"></i></span><span class="h-name"><b id="hNm">Hamza Sein</b><small id="hRl">Product leader</small></span></a>
-      <span class="h-links"><span class="skb" id="skb" role="img" aria-label="Skill set: 5G products, Zero to one, Go to market, Cloud gaming, Carrier billing, Payments, Analytics, Latency, Team lead, AI prototyping"><span class="skb-t" aria-hidden="true"><span>Product <i>|</i> Telecom</span><span>5G <i>&bull;</i> 0 to 1 <i>&bull;</i> GTM</span><span>Payments <i>&bull;</i> Data <i>&bull;</i> AI</span></span><span class="skb-r" aria-hidden="true"><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><circle pathLength="1" cx="16" cy="12" r="2.2"/><path pathLength="1" d="M16 14.2V28M11 28H21"/><path pathLength="1" d="M10.6 6.6a7.6 7.6 0 0 0 0 10.8M21.4 6.6a7.6 7.6 0 0 1 0 10.8"/><path pathLength="1" d="M6.4 2.6a13.2 13.2 0 0 0 0 18.8M25.6 2.6a13.2 13.2 0 0 1 0 18.8"/></svg><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M3 12.5H19V7L28 16L19 25V19.5H3Z"/></svg><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 4H28V28H4Z"/><circle pathLength="1" cx="16" cy="16" r="7"/><path pathLength="1" d="M16 12V20M12 16H20"/></svg><svg class="skb-i" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M9 10H23C26.6 10 28.6 13.6 29.4 18.6C30 23.4 27.4 25.8 25 23.6L21.2 20H10.8L7 23.6C4.6 25.8 2 23.4 2.6 18.6C3.4 13.6 5.4 10 9 10Z"/><path pathLength="1" d="M9 13.4V18.6M6.4 16H11.6"/><circle pathLength="1" cx="22" cy="14.6" r="1.1"/><circle pathLength="1" cx="24.8" cy="17.6" r="1.1"/></svg></span></span></span>
+      <a class="h-id" href="#hero" aria-label="Hamza Sein, product leader"><span class="h-logo" id="hLogo" aria-hidden="true"><i class="h-halo"></i></span><span class="hl-st" role="img" aria-label="Hamza Sein, product leader"><i class="hl-hd" aria-hidden="true"></i><b aria-hidden="true">HAMZA SEIN</b><svg class="hl-mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M49.3 93.8C49.1 93.6 48.5 91.7 48.0 89.6C43.3 69.0 31.0 56.9 10.4 52.8C6.5 52.0 5.0 51.3 5.0 50.4C5.0 49.2 6.1 48.7 9.6 47.9C20.3 45.7 28.6 41.6 34.8 35.4C41.0 29.1 45.2 21.3 47.8 11.2C48.9 6.8 49.6 5.4 50.4 6.2C50.6 6.4 51.2 8.5 51.7 10.8C53.9 21.7 57.4 29.0 63.5 35.2C69.7 41.6 77.5 45.4 89.2 47.8C94.3 48.8 95.0 49.1 95.0 50.2C95.0 51.2 93.5 51.8 88.2 52.9C80.9 54.5 74.3 57.5 68.9 61.6C60.6 67.9 53.9 79.0 51.6 90.2C50.9 93.8 50.5 94.5 49.3 93.8ZM51.1 67.7C52.1 64.8 54.7 60.5 56.9 58.0C59.3 55.3 63.8 52.5 67.7 51.1C68.3 50.9 67.9 50.7 65.8 49.9C62.5 48.5 60.4 47.2 57.7 44.7C55.1 42.1 52.6 38.2 51.2 34.4L50.1 31.5L49.3 33.9C46.8 40.9 41.4 46.8 34.9 49.6L32.1 50.8L34.8 52.1C41.5 55.3 46.7 61.2 49.1 68.2C49.5 69.3 49.9 70.3 50.0 70.3C50.1 70.3 50.6 69.1 51.1 67.7Z"/></svg><i class="hl-dv" aria-hidden="true"></i><span class="hl-sl" aria-hidden="true"><span class="hl-hv hl-th"><i></i><i></i></span><span class="hl-hv hl-bh"><i></i><i></i></span></span><span class="hl-sl" aria-hidden="true"><span class="hl-hv hl-th"><i></i><i></i></span><span class="hl-hv hl-bh"><i></i><i></i></span></span><span class="hl-sl" aria-hidden="true"><span class="hl-hv hl-th"><i></i><i></i></span><span class="hl-hv hl-bh"><i></i><i></i></span></span></span></a>
+      <span class="h-links"></span>
     </div>
     <div class="h-copy" id="hCopy">
 <div class="h-lead"><div class="h-lead-t">
-      <p class="h-k"><span class="h-open"><i aria-hidden="true"></i>open to Head of Product roles</span></p>
-      <h1 class="h-title" id="hTitle" aria-label="I turn complex tech into products that sell."><span><i>I turn complex tech</i></span><span><i>into products</i></span><span><i>that sell.</i></span></h1>
+      <h1 class="hl" id="hTitle" aria-label="I turn complex tech into products that sell."><svg class="hl-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M49.3 93.8C49.1 93.6 48.5 91.7 48.0 89.6C43.3 69.0 31.0 56.9 10.4 52.8C6.5 52.0 5.0 51.3 5.0 50.4C5.0 49.2 6.1 48.7 9.6 47.9C20.3 45.7 28.6 41.6 34.8 35.4C41.0 29.1 45.2 21.3 47.8 11.2C48.9 6.8 49.6 5.4 50.4 6.2C50.6 6.4 51.2 8.5 51.7 10.8C53.9 21.7 57.4 29.0 63.5 35.2C69.7 41.6 77.5 45.4 89.2 47.8C94.3 48.8 95.0 49.1 95.0 50.2C95.0 51.2 93.5 51.8 88.2 52.9C80.9 54.5 74.3 57.5 68.9 61.6C60.6 67.9 53.9 79.0 51.6 90.2C50.9 93.8 50.5 94.5 49.3 93.8ZM51.1 67.7C52.1 64.8 54.7 60.5 56.9 58.0C59.3 55.3 63.8 52.5 67.7 51.1C68.3 50.9 67.9 50.7 65.8 49.9C62.5 48.5 60.4 47.2 57.7 44.7C55.1 42.1 52.6 38.2 51.2 34.4L50.1 31.5L49.3 33.9C46.8 40.9 41.4 46.8 34.9 49.6L32.1 50.8L34.8 52.1C41.5 55.3 46.7 61.2 49.1 68.2C49.5 69.3 49.9 70.3 50.0 70.3C50.1 70.3 50.6 69.1 51.1 67.7Z"/></svg><span class="hl-l hl-1" aria-hidden="true">I turn complex tech</span><span class="hl-l hl-2" aria-hidden="true">INT<i>O</i> PR<i>O</i>DUCTS</span><span class="hl-l hl-3" aria-hidden="true">That sell.</span><span class="hl-by" aria-hidden="true">Twice first to market in Jordan</span><span class="hl-fx" aria-hidden="true"><i class="hl-ring"></i><i class="hl-ring"></i><i class="hl-ring"></i><b></b><b></b><b></b><b></b><b></b><b></b></span></h1>
       </div></div>
-      <p class="h-sub">Nine years in telecom turning 5G and cloud into products customers pay for. <span style="white-space:nowrap">Twice first to market in Jordan.</span></p>
+      
       <ul class="h-proof">
         <li><b>500+</b><span>GeForce NOW subscribers at launch</span></li>
         <li><b>0.7→1.3%</b><span>eShop conversion</span></li>
@@ -3167,10 +3262,10 @@ html #what .st{--ln:rgba(60,255,208,.35)}
       </ul>
       <div class="h-for" id="hFor" hidden><b id="hForK"></b><p id="hForL"></p><a id="hForA" href="#">Start with this case</a></div>
       <div class="h-cta"><a class="h-btn" href="cv-ats.html" data-cvpick>View my CV</a><span class="h-msg"><button type="button" class="h-btn alt h-msg-b" id="hMsgB" aria-haspopup="true" aria-expanded="false" aria-controls="hMsgM">Message me</button><span class="h-msg-m" id="hMsgM" role="menu" hidden><a role="menuitem" href="https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a" target="_blank" rel="noopener" data-ct="hero-linkedin"><kbd aria-hidden="true">A</kbd><span><b>On LinkedIn</b><em>Opens my profile</em></span></a><button type="button" role="menuitem" class="b" id="hMsgHere"><kbd aria-hidden="true">B</kbd><span><b>Right here</b><em>A short form, straight to my inbox</em></span></button></span></span></div>
-      <p class="h-logos"><span>Worked with</span><b>Zain</b><b>Umniah</b><b>e&amp;</b><b>NVIDIA</b><b>Arab Bank</b><b>HyperPay</b></p>
     </div>
     <a class="h-more" href="#what"><span>Scroll down for more</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </header>
+  <p class="hl-logos"><span>Worked with</span><b>Zain</b><b>Umniah</b><b>e&amp;</b><b>NVIDIA</b><b>Arab Bank</b><b>HyperPay</b></p>
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
 
 
@@ -3369,7 +3464,7 @@ html #what .st{--ln:rgba(60,255,208,.35)}
     </div>
     <div class="xf-bot">
       <nav class="xf-links" aria-label="Elsewhere"><a href="https://www.linkedin.com/in/hamza-wazarmas-sein-8108b318a" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="cv-ats.html" data-cvpick>My CV &#8599;</a><a href="#privacy" data-consent>Privacy</a></nav>
-      <div class="xf-cred"><span class="hst" role="img" aria-label="Hamza Sein"><i class="hst-hd" aria-hidden="true"></i><b aria-hidden="true">HAMZA SEIN</b><span class="sray" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><svg class="hst-mk" viewBox="0 0 134 56" fill="currentColor" aria-hidden="true"><path d="M0 9a9 9 0 0 1 9-9h11v56H9a9 9 0 0 1-9-9z"/><path d="M31 0h10a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9H31z"/><rect x="19" y="22" width="13" height="12"/><path d="M56 10a10 10 0 0 1 10-10h28v14H70v8h-14z"/><rect x="56" y="21" width="38" height="14"/><path d="M80 35h14v11a10 10 0 0 1-10 10H56V42h24z"/><g><rect x="112.0" y="0" width="20.0" height="3"/><rect x="107.8" y="6" width="24.2" height="3"/><rect x="103.6" y="12" width="28.4" height="3"/><rect x="102.0" y="18" width="30.0" height="3"/><rect x="102.0" y="24" width="30.0" height="3"/><rect x="102.0" y="30" width="30.0" height="3"/><rect x="102.0" y="36" width="30.0" height="3"/><rect x="102.0" y="42" width="30.0" height="3"/><rect x="102.0" y="48" width="30.0" height="3"/><rect x="102.0" y="54" width="30.0" height="3"/></g></svg></span><svg class="xf-box" viewBox="0 0 180 44" aria-hidden="true"><path d="M2 18 32 2h146l-30 16Z M2 18v24h146V18 M148 42l30-16V2 M2 42 178 2" fill="none" stroke="currentColor" stroke-width="1"/></svg><p>HS c/o [Hamza Sein]<br>Spec by me, code by Claude</p></div>
+      <div class="xf-cred"><div class="bdg" role="img" aria-label="Hamza Sein, product. Real-time networks, AI agents, senior product manager."><div class="bdg-top"><span class="ic"><i class="b-head"></i></span><b class="nm">HAMZA SEIN</b><span class="tg">PRODUCT<br>DEPT.</span></div><div class="bdg-line"><span>Real-time networks</span><i>&gt;&gt;&gt;</i><span>AI agents</span><i>&gt;&gt;&gt;</i><span>Senior Product Manager</span></div><div class="bdg-bot"><svg class="b-mk" viewBox="0 0 134 56" fill="currentColor" aria-hidden="true"><path d="M0 9a9 9 0 0 1 9-9h11v56H9a9 9 0 0 1-9-9z"/><path d="M31 0h10a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9H31z"/><rect x="19" y="22" width="13" height="12"/><path d="M56 10a10 10 0 0 1 10-10h28v14H70v8h-14z"/><rect x="56" y="21" width="38" height="14"/><path d="M80 35h14v11a10 10 0 0 1-10 10H56V42h24z"/><g><rect x="112.0" y="0" width="20.0" height="3"/><rect x="107.8" y="6" width="24.2" height="3"/><rect x="103.6" y="12" width="28.4" height="3"/><rect x="102.0" y="18" width="30.0" height="3"/><rect x="102.0" y="24" width="30.0" height="3"/><rect x="102.0" y="30" width="30.0" height="3"/><rect x="102.0" y="36" width="30.0" height="3"/><rect x="102.0" y="42" width="30.0" height="3"/><rect x="102.0" y="48" width="30.0" height="3"/><rect x="102.0" y="54" width="30.0" height="3"/></g></svg><span class="b-ray"><i></i><i></i><i></i><i></i><i></i></span><span class="b-tx">Telecom to AI<br>Since 2017</span><svg class="b-gl" viewBox="0 0 56 56" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 8a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v26H0zM28 7a10 10 0 1 0 0 20a10 10 0 1 0 0-20z"/><rect x="17" y="38" width="22" height="18" rx="2"/></svg></div></div><svg class="xf-box" viewBox="0 0 180 44" aria-hidden="true"><path d="M2 18 32 2h146l-30 16Z M2 18v24h146V18 M148 42l30-16V2 M2 42 178 2" fill="none" stroke="currentColor" stroke-width="1"/></svg><p>HS c/o [Hamza Sein]<br>Spec by me, code by Claude</p></div>
     </div>
   </footer>
   <script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".xf-mo").forEach(m=>m.remove());</script>
@@ -3862,7 +3957,7 @@ if(!reduce && "IntersectionObserver" in window){
     setTimeout(()=>document.getElementById("ddmPlay").focus({preventScroll:true}),400); };
   /* open once the logo animation has landed */
   if(window.__introDone||!document.getElementById("intro")) setTimeout(show,300);
-  else { addEventListener("hsintrodone",()=>setTimeout(show,500),{once:true}); setTimeout(show,9000); }
+  else { addEventListener("hsintrodone",()=>setTimeout(show,500),{once:true}); setTimeout(show,20000); }
   document.getElementById("ddmX").addEventListener("click",close);
   document.getElementById("ddmMore").addEventListener("click",()=>{ track("Pop-up: explore my work"); close(); });
   m.addEventListener("click",e=>{ if(e.target===m) close(); });
@@ -4745,49 +4840,21 @@ const HS={targetY:()=>null};
   const id=slot.closest("a")||slot;
   void turn; void id;
 
-  /* ---- intro: the badge frame draws itself, the portrait prints in line by line under a mint scan,
-         the name types in underneath, then the badge flies into the header slot ---- */
-  let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&localStorage.getItem("hsIntroSeen")==="1"; localStorage.setItem("hsIntroSeen","1"); }catch(e){}
+  /* ---- intro: the title sequence film (intro/index.html), once per visit; the header badge arrives as it fades ---- */
+  let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&sessionStorage.getItem("hsIntroSeen")==="1"; sessionStorage.setItem("hsIntroSeen","1"); }catch(e){}
   document.documentElement.classList.add("intro-lock");
   const finish=(arrive)=>{ done(); if(arrive) startCurrent(); };
-  if(RM||seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
-  stage.innerHTML='<div class="bi"><div class="bi-card"><img class="bi-img" src="img/hs-badge.svg" alt="" width="760" height="910"><i class="bi-scan"></i>'
-    +'<svg class="bi-frame" viewBox="0 0 760 910" aria-hidden="true"><rect x="17" y="17" width="726" height="876" rx="110" pathLength="100"/></svg></div>'
-    +'<p class="bi-name" aria-hidden="true"></p></div>';
-  const card=stage.querySelector(".bi-card"), img=stage.querySelector(".bi-img"), scan=stage.querySelector(".bi-scan"), fr=stage.querySelector(".bi-frame rect"), nm=stage.querySelector(".bi-name");
-  const NAME="HAMZA SEIN", FRAME=.55, PRINT=1.35, BANDS=22, TYPE=.5, HOLD=.35;
-  const T1=.15+FRAME, T2=T1+PRINT, T3=T2+TYPE, T4=T3+HOLD;
-  let phase="go", t0=performance.now(), landed=false;
-  img.style.clipPath="inset(0 0 100% 0)";
-  function land(instant){
-    if(landed) return; landed=true;
-    const r=slot.getBoundingClientRect(), c=card.getBoundingClientRect();
-    const fly=card; fly.classList.remove("pop"); document.body.appendChild(fly); scan.remove();
-    img.style.clipPath="none"; fr.parentNode.style.opacity="0";
-    fly.style.cssText=`position:fixed;left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px;z-index:1002;transform-origin:0 0;margin:0;transition:none`;
-    fly.getBoundingClientRect();
-    const sc=r.width/c.width;
-    fly.style.transition=`transform ${instant?0:.7}s cubic-bezier(.65,0,.25,1)`;
-    fly.style.transform=`translate(${(r.left-c.left).toFixed(1)}px,${(r.top-c.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
-    intro.classList.add("out");
-    setTimeout(()=>{ fly.remove(); finish(instant); }, instant?0:720);
-  }
-  document.getElementById("introSkip").addEventListener("click",()=>{ phase="skip"; if(window.track) track("Skipped logo intro"); });
-  intro.addEventListener("pointerdown",()=>{ if(!landed&&phase!=="skip"){ phase="skip"; if(window.track) track("Skipped logo intro",{how:"tap"}); } });
-  (function f(now){ if(landed) return; requestAnimationFrame(f); const t=(now-t0)/1000;
-    if(phase==="skip"){ intro.style.transition="none"; land(true); return; }
-    /* 1: the frame draws round */
-    fr.style.strokeDashoffset=(100-100*ease(clamp((t-.15)/FRAME))).toFixed(2);
-    /* 2: the portrait prints top to bottom in bands, a mint scan line leading */
-    const k=clamp((t-T1)/PRINT), band=Math.floor(k*BANDS)/BANDS, y=(band*100).toFixed(2);
-    img.style.clipPath=`inset(0 0 ${(100-band*100).toFixed(2)}% 0)`;
-    scan.style.top=y+"%"; scan.style.opacity=(t>T1&&k<1)?1:0;
-    /* 3: the name types in */
-    const n=Math.round(clamp((t-T2)/TYPE)*NAME.length); if(nm.textContent.length!==n) nm.textContent=NAME.slice(0,n)+(n<NAME.length&&n>0?"_":"");
-    /* 4: flash, then fly */
-    if(t>T3&&!flashEl.classList.contains("go")){ flashEl.classList.add("go"); card.classList.add("pop"); nm.classList.add("out"); }
-    if(t>T4) land();
-  })(t0);
+  if(seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
+  let ended=false;
+  const end=(how)=>{ if(ended) return; ended=true; removeEventListener("message",onMsg);
+    if(how==="skip"){ intro.style.transition="none"; if(window.track) track("Skipped logo intro"); }
+    intro.classList.add("out"); setTimeout(()=>{ const f=intro.querySelector(".intro-film"); if(f) f.remove(); finish(true); }, how==="skip"?0:600); };
+  const onMsg=e=>{ if(e.origin===location.origin&&e.data&&e.data.type==="hs-intro-done") end("done"); };
+  addEventListener("message",onMsg);
+  const film=document.createElement("iframe"); film.className="intro-film"; film.src="intro/index.html?embed"; film.title="Intro"; film.setAttribute("allow","autoplay");
+  intro.insertBefore(film,stage);
+  document.getElementById("introSkip").addEventListener("click",()=>end("skip"));
+  setTimeout(()=>end("done"),19000);
 })();
 
 route(); onScroll();
@@ -5069,7 +5136,7 @@ window.__pre=(function(){ const cache=new Map();
   /* first visit: ask once the intro has landed */
   let asked=false; const ask=()=>{ if(asked) return; asked=true; open(false); };
   if(window.__introDone||!document.getElementById("intro")) setTimeout(ask,1200);
-  else { addEventListener("hsintrodone",()=>setTimeout(ask,1200),{once:true}); setTimeout(ask,10000); }
+  else { addEventListener("hsintrodone",()=>setTimeout(ask,1200),{once:true}); setTimeout(ask,21000); }
 })();
 </script>
 
@@ -5078,7 +5145,7 @@ window.__pre=(function(){ const cache=new Map();
 (function(){ const D=document.getElementById("hDepth"), hero=document.getElementById("hero"); if(!D||!hero) return;
   const L=[...D.querySelectorAll("img")].map(el=>({el,s:+el.dataset.s||0,m:+el.dataset.m||0,rib:el.classList.contains("hd-rib")})), RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const show=()=>hero.classList.add("hd-on");
-  if(window.__introDone||!document.getElementById("intro")) requestAnimationFrame(show); else { addEventListener("hsintrodone",show,{once:true}); setTimeout(show,6000); }
+  if(window.__introDone||!document.getElementById("intro")) requestAnimationFrame(show); else { addEventListener("hsintrodone",show,{once:true}); setTimeout(show,18000); }
   if(RM) return;
   const fine=matchMedia("(pointer: fine)").matches; let mx=0,my=0,tx=0,ty=0,vis=true,raf=0;
   if(fine) addEventListener("pointermove",e=>{ tx=e.clientX/innerWidth-.5; ty=e.clientY/innerHeight-.5; },{passive:true});
@@ -5270,5 +5337,77 @@ addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();</script>
     if(sec.getBoundingClientRect().top>innerHeight) done=false; },{passive:true});
 })();</script>
 
+<script id="hl-js">/* PROTOTYPE: hero lockup. Steps at 24 frames a second, like the blog masthead. Reduced motion gets the finished lockup. */
+(()=>{const h=document.documentElement,H=document.getElementById("hTitle");if(!H||!H.classList.contains("hl"))return;
+const mark=H.querySelector(".hl-mark"),L=[...H.querySelectorAll(".hl-l")],by=H.querySelector(".hl-by"),rings=[...H.querySelectorAll(".hl-ring")],bars=[...H.querySelectorAll(".hl-fx b")];
+const NAME=by.textContent.trim(),GL="•×+#/4370";
+const TYPE=[];for(let i=1,k=0;i<=NAME.length;i+=3,k++){const s=NAME.slice(0,i);TYPE.push([k*40,i<NAME.length?s+GL[k%GL.length]:s])}TYPE.push([TYPE.length*40,NAME]);
+function fit(){const w=H.querySelector(".hl-2").getBoundingClientRect().width,keep=by.textContent;by.style.letterSpacing="0px";by.textContent=NAME;
+  const nat=by.getBoundingClientRect().width,ls=Math.max(1,(w-nat)/(NAME.length-1));by.textContent=keep;H.style.setProperty("--hl-ls",ls+"px");by.style.letterSpacing=""}
+const BARS=[[.22,.28,1.5,260,400],[-.05,.1,1.1,280,420],[.02,.05,.8,320,460],[.12,.06,1.7,350,480],[-.12,.04,.9,380,500],[.3,.03,2.2,420,520]];
+const LINES=[420,560,700],T_BY=1250,T_MINT=1760,END=2000;
+const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,p)=>a+(b-a)*p,eOut=p=>1-Math.pow(1-p,3),eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eBack=p=>{const c=1.5;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const STAGES=[["hl-a",0],["hl-b",2000],["hl-c",2250]],CHROME_END=2900;
+const done=()=>{window.__hlDone=true;dispatchEvent(new Event("hlDone"))};
+const finish=()=>{h.classList.add("hl-fin");[mark,by,...L].forEach(e=>e.removeAttribute("style"));by.textContent=NAME;rings.forEach(r=>r.removeAttribute("style"));bars.forEach(b=>b.removeAttribute("style"))};
+addEventListener("resize",()=>requestAnimationFrame(fit));document.fonts.ready.then(fit);
+if(!h.classList.contains("hl-go")){by.textContent=NAME;done();return}
+by.textContent="";
+const introReady=()=>(window.__introDone||!document.getElementById("intro"))?Promise.resolve():new Promise(r=>{addEventListener("hsintrodone",()=>setTimeout(r,250),{once:true});setTimeout(r,20000)});
+const run=()=>{fit();
+  const hb=H.getBoundingClientRect(),mb=mark.getBoundingClientRect(),cx=hb.width*.5,cy=hb.height*.46,
+    mx=mb.left-hb.left+mb.width/2,my=mb.top-hb.top+mb.height/2,dx=cx-mx,dy=cy-my,big=Math.max(innerWidth,innerHeight);
+  [mark,by,...L].forEach(e=>e.style.visibility="visible");L.forEach(e=>e.style.clipPath="inset(-10% 50% -10% 50%)");
+  STAGES.forEach(([c,at])=>setTimeout(()=>h.classList.add(c),at));
+  setTimeout(done,CHROME_END);
+  const t0=performance.now(),FR=1000/24;let last=-1;
+  (function f(now){const t=Math.floor((now-t0)/FR)*FR;if(t===last){requestAnimationFrame(f);return}last=t;
+    const pop=lerp(1.5,1,eBack(cl(t/170))),mv=eIO(cl((t-380)/220)),mint=t>=T_MINT;
+    mark.style.transform=`translate(${dx*(1-mv)}px,${dy*(1-mv)}px) scale(${mint?lerp(1.25,1,eOut(cl((t-T_MINT)/200))):pop})`;
+    mark.style.fill=mint?"":"#f3efff";
+    rings.forEach((r,k)=>{const p=cl((t-k*55)/320);if(p<=0||p>=1){r.style.opacity=0;return}
+      r.style.left=cx+"px";r.style.top=cy+"px";r.style.transform=`scale(${(0.3+eOut(p)*big/180)})`;r.style.borderWidth=(((1-p)*14+1.5)/(0.3+eOut(p)*big/180))+"px";r.style.opacity=1-p});
+    bars.forEach((b,i)=>{const [y,hh,w,a,z]=BARS[i],on=t>=a&&t<z;b.style.display=on?"block":"none";if(!on)return;const p=Math.floor(cl((t-a)/(z-a))*4)/4,W=hb.width*1.6;
+      b.style.left=(cx+(p*.6-.5)*w*W*.5)+"px";b.style.top=(cy+y*hb.height*.6)+"px";b.style.width=(w*W*.35*(1-p*.4))+"px";b.style.height=Math.max(3,hh*hb.height*.22)+"px"});
+    L.forEach((e,i)=>{const p=eOut(cl((t-LINES[i])/240)),x=50*(1-p);e.style.clipPath=`inset(-10% ${x}% -10% ${x}%)`;e.style.letterSpacing=lerp(.14,.025,eOut(cl((t-LINES[i])/700)))+"em"});
+    let s="";for(const [tt,v] of TYPE)if(t>=T_BY+tt)s=v;if(by.textContent!==s)by.textContent=s;
+    if(t<END)requestAnimationFrame(f);else finish()})(t0)};
+introReady().then(()=>document.fonts.ready).then(()=>requestAnimationFrame(run));
+})();
+
+/* strip: the head turns slowly and rests; three icon windows shuffle in short bursts, out of step with each other */
+(()=>{const el=document.querySelector(".hl-st .hl-hd");if(!el)return;const h=document.documentElement;
+const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STEP=260,REST=3800,N=24;let f=0,tm=0;
+const show=i=>{el.style.backgroundPositionX=(-i*el.offsetWidth)+"px"};
+function tick(){clearTimeout(tm);if(still()){f=0;show(0);tm=setTimeout(tick,1000);return}
+  if(document.hidden){tm=setTimeout(tick,1000);return}
+  f=(f+1)%N;show(f);tm=setTimeout(tick,f===0?REST:STEP)}
+const IC=36,DUR=170,used=new Set();
+const eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,cl=x=>Math.max(0,Math.min(1,x));
+const reels=[...document.querySelectorAll(".hl-st .hl-sl")].map((sl,n)=>{const SZ=sl.offsetWidth||26;
+  const [tP,tN]=[...sl.querySelectorAll(".hl-th i")],[bP,bN]=[...sl.querySelectorAll(".hl-bh i")];
+  const pos=(e,k)=>e.style.backgroundPositionX=(-k*SZ)+"px";
+  let cur=n*12,prev=cur,dir=1,ts=-1,burst=0,tm2=0;used.add(cur);
+  function paint(now){const t=now-ts,qt=eIO(cl(t/DUR)),qb=eIO(cl((t-DUR*.35)/DUR)),d=SZ/2;
+    tP.style.transform=`translateY(${qt*d*dir}px)`;tN.style.transform=`translateY(${(qt-1)*d*dir}px)`;
+    bP.style.transform=`translateY(${-qb*d*dir}px)`;bN.style.transform=`translateY(${(1-qb)*d*dir}px)`;
+    if(qb<1)requestAnimationFrame(paint)}
+  function swap(){prev=cur;let k;do{k=Math.floor(Math.random()*IC)}while(used.has(k));used.delete(prev);used.add(k);cur=k;dir=Math.random()<.5?1:-1;
+    pos(tP,prev);pos(bP,prev);pos(tN,cur);pos(bN,cur);ts=performance.now();requestAnimationFrame(paint)}
+  function shuffle(){clearTimeout(tm2);if(still()||document.hidden){tm2=setTimeout(shuffle,1000);return}
+    swap();burst++;if(burst<3)tm2=setTimeout(shuffle,200);else{burst=0;tm2=setTimeout(shuffle,2600+Math.random()*900)}}
+  [tP,bP].forEach(e=>pos(e,cur));[tN,bN].forEach(e=>{pos(e,cur);e.style.transform="translateY(-100px)"});
+  return {start:()=>{tm2=setTimeout(shuffle,900+n*700)}}});
+show(0);const go=()=>{tm=setTimeout(tick,2400);reels.forEach(r=>r.start())};
+if(window.__hlDone||!h.classList.contains("hl-go"))go();else addEventListener("hlDone",go,{once:true});})();
+
+/* clicking the claim opens the hidden terminal (same one the ~ key opens) */
+(()=>{const H=document.getElementById("hTitle"),T=()=>document.getElementById("trm");if(!H||!H.classList.contains("hl"))return;
+H.setAttribute("title","psst. press ~ or tap here");let wasOn=false;
+addEventListener("pointerdown",()=>{const t=T();wasOn=!!(t&&t.classList.contains("on"))},true);
+H.addEventListener("click",()=>{if(wasOn)return;document.dispatchEvent(new KeyboardEvent("keydown",{key:"~",bubbles:true}))})})();
+</script>
 </body>
 </html>
