@@ -3200,14 +3200,11 @@ html .cases .cxn-pv b{display:block;font:800 17px/1.05 var(--f-mast);letter-spac
 @media (prefers-reduced-motion:reduce){html .cases .cxn-b,html .cases .cxn-m{transition:none}html .cases .cxn-list.on,html .cases .cxn-pv.on{animation:none}}
 
 /* case category tags */
-html body .cs-over .cs-tags,html body .cxw-t .cs-tags{display:flex;flex-wrap:wrap;gap:16px 18px;padding:0 14px 8px 0}
-html body .tg{--tc:#3cffd0;position:relative;display:inline-block;font-style:normal}
-html body .tg b{display:flex;align-items:center;height:36px;padding:0 16px;font:800 16px/1 var(--f-mast);letter-spacing:.08em;text-transform:uppercase;color:#0a0620;background:var(--tc);border-radius:5px;clip-path:polygon(0 0,100% 0,100% 34%,calc(100% - 9px) 34%,calc(100% - 9px) 47%,100% 47%,100% 100%,0 100%)}
-html body .tg::before,html body .tg::after{content:"";position:absolute;background:var(--tc);height:3px;pointer-events:none}
-html body .tg::before{right:-11px;top:41%;width:8px}
-html body .tg::after{left:12px;bottom:-6px;width:15px;opacity:.85}
+html body .cs-over .cs-tags,html body .cxw-t .cs-tags{display:flex;flex-wrap:wrap;gap:10px 12px}
+html body .tg{--tc:#3cffd0;display:inline-block;font-style:normal}
+html body .tg b{display:flex;align-items:center;height:30px;padding:0 14px;font:800 15px/1 var(--f-mast);letter-spacing:.08em;text-transform:uppercase;color:#0a0620;background:var(--tc);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 html body .tg-np{--tc:#3cffd0}html body .tg-gm{--tc:#ff4fd8}html body .tg-pay{--tc:#4da3ff}html body .tg-gr{--tc:#ff9a3d}html body .tg-pr{--tc:#ffd84a}html body .tg-nw{--tc:#b6f542}html body .tg-da{--tc:#29d9ff}html body .tg-ec{--tc:#ff5a5a}html body .tg-pa{--tc:#ffa6c9}html body .tg-b2{--tc:#9a8cff}html body .tg-ai{--tc:#e2a0ff}
-@media (max-width:640px){html body .tg b{height:34px;padding:0 14px;font-size:15px}}
+@media (max-width:640px){html body .tg b{height:28px;padding:0 12px;font-size:14px}}
 </style>
 <script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
 (function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth; const R=document.documentElement, pin=()=>{ R.style.setProperty("--vh0",innerHeight+"px"); R.classList.add("vfix"); }; pin();
