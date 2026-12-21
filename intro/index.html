@@ -51,7 +51,9 @@ const T_BAR=300,D_BAR=1800,T_TURN=[[300,900],[1350,900]],T_OK=2100,T_FLY=2450,D_
 function frameAt(t){for(const [a,d] of T_TURN){if(t>=a&&t<a+d){const p=(t-a)/d;return Math.round(eIO(p)*23)}}return 0}
 let cur=-1,faded=false;
 /* two icon windows either side of the head: they scroll (stepped, 24 fps) while the page connects and settle on whole icons */
-const RL=[$("#rl0"),$("#rl1")],NI=14,SEQ=[[3,11,27,6,19,33,2,24,14,8,30,17,22,5],[29,9,16,34,1,21,12,26,7,31,15,4,23,10]],STOP=[1500,1950],GO=300;
+const RL=[$("#rl0"),$("#rl1")],NI=14,STOP=[1500,1950],GO=300;
+/* a fresh shuffle of the 36 icons every visit; nothing repeats across the two windows, so each lands on a different icon */
+const SEQ=(()=>{const a=Array.from({length:36},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return [a.slice(0,NI),a.slice(NI,NI*2)]})();
 RL.forEach((r,j)=>{const b=r.firstChild;b.innerHTML=SEQ[j].map(k=>`<i style="background-position:${k*100/35}% 0"></i>`).join("")});
 function reels(t){RL.forEach((r,j)=>{const sz=r.clientWidth;if(!sz)return;const q=Math.floor(t/41.667)*41.667;const kq=cl((q-GO)/(STOP[j]-GO));const y=eOut(kq)*(NI-1)*sz;r.firstChild.style.transform=`translateY(${-Math.round(y)}px)`})}
 function target(){try{const e=parent.document.querySelector(".hl-st .hl-hd");const r=e.getBoundingClientRect();if(r.width)return r}catch(e){}return null}
