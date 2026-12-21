@@ -3163,6 +3163,41 @@ html #what .gk-p.in .st-q.cc a.gk-cc::after{clip-path:polygon(10px 0,100% 0,100%
 html #what .gk-p .st-q.cc a.gk-cc>i{clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);box-shadow:inset 0 -3px 0 rgba(255,255,255,.14)}
 html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc>i{box-shadow:inset 0 -3px 0 rgba(42,10,153,.22)}
 
+
+/* case navigator: the blog's issue strip as 3D keycaps (previous, all cases, next) */
+html .cases .cx-nav{position:relative;flex:none;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 14px calc(15px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(12,7,32,0),#0c0720 42%)}
+html .cases .cxn-b,html .cases .cxn-m{position:relative;display:block;border:0;background:none;padding:0;margin:0 0 6px;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.22,1,.36,1),filter .12s cubic-bezier(.22,1,.36,1)}
+html .cases .cxn-b{flex:none;width:58px;height:48px;filter:drop-shadow(0 5px 0 #0b7f69)}
+html .cases .cxn-m{flex:1;min-width:0;height:48px;filter:drop-shadow(0 5px 0 #1a0a5c)}
+html .cases .cxn-b i,html .cases .cxn-m i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+html .cases .cxn-b i{background:linear-gradient(180deg,#5dffe0,#2fe9c4 55%,#1fd2ad);color:#00140f;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.22)}
+html .cases .cxn-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:square}
+html .cases .cxn-m i{flex-direction:column;gap:4px;background:linear-gradient(180deg,#201467,#150b45);box-shadow:inset 0 0 0 1px rgba(60,255,208,.45),inset 0 2px 0 rgba(255,255,255,.12),inset 0 -4px 0 rgba(0,0,0,.25)}
+html .cases .cxn-m b{font:800 17px/1 var(--f-mast);letter-spacing:.1em;color:#3cffd0}
+html .cases .cxn-m span{max-width:100%;padding:0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1 var(--f-display);color:#e2dcff}
+@media (hover:hover){html .cases .cxn-b:hover,html .cases .cxn-m:hover{transform:translateY(-2px)}}
+html .cases .cxn-b:active{transform:translateY(4px);filter:drop-shadow(0 1px 0 #0b7f69)}
+html .cases .cxn-m:active{transform:translateY(4px);filter:drop-shadow(0 1px 0 #1a0a5c)}
+html .cases .cxn-b[aria-disabled="true"]{opacity:.32;pointer-events:none;filter:none;transform:translateY(4px)}
+html .cases .cxn-b:focus-visible,html .cases .cxn-m:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html .cases .cxn-list{position:absolute;left:14px;right:14px;bottom:calc(100% - 6px);display:none;max-height:min(56vh,420px);overflow-y:auto;background:#120a38;box-shadow:inset 0 0 0 1px rgba(60,255,208,.5);padding:6px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+html .cases .cxn-list.on{display:block;animation:cxnUp .18s steps(5,end)}
+@keyframes cxnUp{from{opacity:0;transform:translateY(10px)}}
+html .cases .cxn-r{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:0;background:none;color:#efeaff;text-align:left;cursor:pointer}
+html .cases .cxn-r img{width:50px;height:50px;object-fit:cover;flex:none;background:#1b0f55}
+html .cases .cxn-r em{display:block;font:600 10px/1 var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#3cffd0;margin-bottom:5px}
+html .cases .cxn-r b{display:block;font:800 18px/1.05 var(--f-mast);letter-spacing:.06em;text-transform:uppercase}
+html .cases .cxn-r small{display:block;font:500 12px/1.25 var(--f-display);color:#b9b0e8;margin-top:3px}
+html .cases .cxn-r.on{background:rgba(60,255,208,.13);box-shadow:inset 3px 0 0 #3cffd0}
+@media (hover:hover){html .cases .cxn-r:hover{background:rgba(60,255,208,.2)}}
+html .cases .cxn-r:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+html .cases .cxn-pv{position:absolute;right:14px;bottom:calc(100% - 4px);display:none;align-items:center;gap:10px;width:236px;padding:8px;background:#120a38;box-shadow:inset 0 0 0 1px rgba(60,255,208,.5);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);pointer-events:none}
+html .cases .cxn-pv.l{right:auto;left:14px}
+html .cases .cxn-pv.on{display:flex;animation:cxnUp .16s steps(4,end)}
+html .cases .cxn-pv img{width:46px;height:46px;object-fit:cover;flex:none;background:#1b0f55}
+html .cases .cxn-pv em{display:block;font:600 10px/1 var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#3cffd0;margin-bottom:5px}
+html .cases .cxn-pv b{display:block;font:800 17px/1.05 var(--f-mast);letter-spacing:.06em;text-transform:uppercase;color:#efeaff}
+@media (prefers-reduced-motion:reduce){html .cases .cxn-b,html .cases .cxn-m{transition:none}html .cases .cxn-list.on,html .cases .cxn-pv.on{animation:none}}
 </style>
 <script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
 (function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth; const R=document.documentElement, pin=()=>{ R.style.setProperty("--vh0",innerHeight+"px"); R.classList.add("vfix"); }; pin();
@@ -3333,7 +3368,7 @@ html body .hero h1.hl{pointer-events:auto;cursor:pointer}
   <section class="cases" id="cases" role="dialog" aria-modal="true" aria-label="Case study" hidden>
   <div class="cx-scrim" id="cxScrim"></div>
   <div class="cx-sheet" id="cxSheet">
-    <div class="cx-bar"><i class="cx-grab" aria-hidden="true"></i><span class="cx-pos" id="cxPos"></span><span class="cx-act"><button type="button" class="cx-next" id="cxNext">Next case</button><button type="button" class="cx-close" id="cxClose" aria-label="Close case study">×</button></span></div>
+    <div class="cx-bar"><i class="cx-grab" aria-hidden="true"></i><span class="cx-pos" id="cxPos"></span><span class="cx-act"><button type="button" class="cx-close" id="cxClose" aria-label="Close case study">×</button></span></div>
     <div class="hb" id="cxHud" aria-hidden="true">
       <span class="hb-w l"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 4H110L134 30H200" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/><circle cx="2" cy="4" r="2.2" fill="currentColor"/></svg><span><b></b><b></b><b></b><b></b></span></span>
       <div class="hb-c">
@@ -4155,8 +4190,9 @@ if(!reduce && "IntersectionObserver" in window){
   let pg=null;
   function sizeCv(r){ const dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
     const sc=Math.max(r.width/SL.w,r.height/SL.h); pg={dpr,sc,W:r.width,dx:(r.width-SL.w*sc)/2,dy:r.height-SL.h*sc}; cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); }
-  function drawFrame(p,color,ox){ const {dpr,sc,dx,dy}=pg; cx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(dx+ox),dpr*dy); cx.fillStyle=color; cx.fill(p,"evenodd"); }
-  const DUR={in:420,out:625}, LAG={in:5,out:4}, endFor=d=>DUR[d];
+  let flip=false; /* going back mirrors the wipe */
+  function drawFrame(p,color,ox){ const {dpr,sc,dx,dy,W}=pg; if(flip) cx.setTransform(-dpr*sc,0,0,dpr*sc,dpr*(W-dx-ox),dpr*dy); else cx.setTransform(dpr*sc,0,0,dpr*sc,dpr*(dx+ox),dpr*dy); cx.fillStyle=color; cx.fill(p,"evenodd"); }
+  const FWD_FLIP=true, DUR={in:420,out:625}, LAG={in:5,out:4}, endFor=d=>DUR[d];
   /* violet trails one original frame behind the mint, shifted left, as before */
   function drawAt(dir,el){ const fr=SL[dir], n=fr.length, k=Math.min(n-1,Math.round(Math.max(0,Math.min(1,el/DUR[dir]))*(n-1)));
     cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height);
@@ -4168,12 +4204,13 @@ if(!reduce && "IntersectionObserver" in window){
   window.__cxPaint={sizeCv,drawAt,endFor};
   const clearP=()=>{ if(pg){ cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height); } };
   let stripImg=null; loadStrip().then(im=>{ stripImg=im; });
-  const unbusy=()=>{ document.documentElement.classList.remove("cx-busy","cx-busy-open"); document.querySelectorAll("video[data-cxp]").forEach(v=>{ delete v.dataset.cxp; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }); };
+  const unbusy=()=>{ flip=false; document.documentElement.classList.remove("cx-busy","cx-busy-open"); document.querySelectorAll("video[data-cxp]").forEach(v=>{ delete v.dataset.cxp; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }); };
 
-  function stage(i,push){
+  function stage(i,push,dir){
     const open=!box.hidden&&box.classList.contains("in");
     if(reduce||(open&&i===cur)||(!open&&!stripImg)){ show(i,push); return; }
     if(busy) return; busy=true;
+    if(dir) flip=(dir>0)===FWD_FLIP;
     loadStrip().then(im=>{
       if(!im){ show(i,push); busy=false; return; }
       if(!open){ last=document.activeElement; clearTimeout(tOut); box.classList.add("cold"); box.hidden=false; document.documentElement.classList.add("cx-open"); try{ lenis&&lenis.stop(); }catch(e){} }
@@ -4195,7 +4232,7 @@ if(!reduce && "IntersectionObserver" in window){
     });
   }
   function show(i,push){
-    cur=i; arts.forEach((a,k)=>a.classList.toggle("on",k===i));
+    cur=i; arts.forEach((a,k)=>a.classList.toggle("on",k===i)); try{ renderNav(i); }catch(e){}
     pos.textContent=`Case ${String(i+1).padStart(2,"0")} of ${String(arts.length).padStart(2,"0")}`;
     { const cd=arts[i].dataset, k=arts[i].querySelector(".cs-k");
       document.getElementById("hbK").textContent="Case "+String(i+1).padStart(2,"0");
@@ -4317,7 +4354,42 @@ if(!reduce && "IntersectionObserver" in window){
   sheet.addEventListener("touchend",end); sheet.addEventListener("touchcancel",end);
   bar.addEventListener("mousedown",e=>{ if(e.target.closest("button")) return; start(e.clientY,true); const mm=ev=>move(ev.clientY,ev), mu=()=>{ end(); removeEventListener("mousemove",mm); removeEventListener("mouseup",mu); }; addEventListener("mousemove",mm); addEventListener("mouseup",mu); });
 
-  document.getElementById("cxNext").addEventListener("click",()=>stage((cur+1)%arts.length));
+  /* case navigator: the blog's issue strip (previous, all cases, next), same wipe, mirrored when going back */
+  const nav=document.createElement("div"); nav.className="cx-nav"; nav.setAttribute("role","group"); nav.setAttribute("aria-label","Cases");
+  const AR=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+  nav.innerHTML='<button type="button" class="cxn-b" data-d="-1" aria-label="Previous case"><i>'+AR("M15 5l-7 7 7 7")+'</i></button><button type="button" class="cxn-m" aria-haspopup="true" aria-expanded="false" aria-label="All cases"><i><b></b><span></span></i></button><button type="button" class="cxn-b" data-d="1" aria-label="Next case"><i>'+AR("M9 5l7 7-7 7")+'</i></button><div class="cxn-pv" aria-hidden="true"><img alt=""><span><em></em><b></b></span></div><div class="cxn-list" role="menu" aria-label="All cases"></div>';
+  sheet.appendChild(nav);
+  const nP=nav.querySelector('[data-d="-1"]'), nN=nav.querySelector('[data-d="1"]'), nM=nav.querySelector(".cxn-m"), pv=nav.querySelector(".cxn-pv"), list=nav.querySelector(".cxn-list");
+  const two=n=>String(n).padStart(2,"0"), nm=i=>arts[i].dataset.card||"";
+  list.innerHTML=arts.map((a,i)=>'<button type="button" class="cxn-r" role="menuitem" data-i="'+i+'"><img alt="" loading="lazy" src="'+(a.dataset.img||"")+'"><span><em>Case '+two(i+1)+'</em><b>'+nm(i)+'</b><small>'+((a.querySelector(".cs-k")||{}).textContent||"")+'</small></span></button>').join("");
+  function renderNav(i){ nM.querySelector("b").textContent=two(i+1)+" / "+two(arts.length); nM.querySelector("span").textContent=nm(i);
+    [[nP,i<=0],[nN,i>=arts.length-1]].forEach(([b,off])=>{ b.setAttribute("aria-disabled",off?"true":"false"); b.tabIndex=off?-1:0; });
+    list.querySelectorAll(".cxn-r").forEach((r,k)=>r.classList.toggle("on",k===i)); }
+  function jump(i){ if(busy||i===cur||i<0||i>=arts.length) return; closeList(); hidePv(); stage(i,undefined,i>cur?1:-1); }
+  function closeList(){ list.classList.remove("on"); nM.setAttribute("aria-expanded","false"); }
+  nM.addEventListener("click",()=>{ hidePv(); const on=!list.classList.contains("on"); list.classList.toggle("on",on); nM.setAttribute("aria-expanded",on?"true":"false"); if(on){ const r=list.querySelector(".cxn-r.on"); if(r) r.scrollIntoView({block:"nearest"}); } });
+  list.addEventListener("click",e=>{ const r=e.target.closest(".cxn-r"); if(r) jump(+r.dataset.i); });
+  addEventListener("pointerdown",e=>{ if(list.classList.contains("on")&&!nav.contains(e.target)) closeList(); },true);
+  /* a peek at the case an arrow leads to: hover on desktop, press and hold on a phone */
+  let pvT=0, held=false;
+  function showPv(b){ const j=cur+(+b.dataset.d); if(j<0||j>=arts.length||busy||list.classList.contains("on")) return;
+    pv.querySelector("img").src=arts[j].dataset.img||""; pv.querySelector("em").textContent="Case "+two(j+1); pv.querySelector("b").textContent=nm(j);
+    pv.classList.toggle("l",+b.dataset.d<0); pv.classList.add("on"); }
+  function hidePv(){ clearTimeout(pvT); pv.classList.remove("on"); }
+  [nP,nN].forEach(b=>{
+    b.addEventListener("click",()=>{ if(held){ held=false; return; } jump(cur+(+b.dataset.d)); });
+    b.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse"){ clearTimeout(pvT); pvT=setTimeout(()=>showPv(b),280); } });
+    b.addEventListener("pointerleave",hidePv);
+    b.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse") return; held=false; clearTimeout(pvT); pvT=setTimeout(()=>{ held=true; showPv(b); },450); });
+    ["pointerup","pointercancel"].forEach(t=>b.addEventListener(t,e=>{ if(e.pointerType==="mouse") return; clearTimeout(pvT); if(held) setTimeout(hidePv,900); else hidePv(); }));
+    b.addEventListener("contextmenu",e=>e.preventDefault());
+  });
+  /* keys and swipes use the same jump */
+  addEventListener("keydown",e=>{ if(e.key==="Escape"&&list.classList.contains("on")){ closeList(); nM.focus(); e.stopImmediatePropagation(); } },true);
+  addEventListener("keydown",e=>{ if((e.key!=="ArrowRight"&&e.key!=="ArrowLeft")||box.hidden||!box.classList.contains("in")||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||"")) return; jump(cur+(e.key==="ArrowRight"?1:-1)); });
+  { let sx=0, sy=0, st=0, ok=false; const sc2=sheet.querySelector(".cx-scroll");
+    sc2.addEventListener("touchstart",e=>{ const t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now(); ok=e.touches.length===1; },{passive:true});
+    sc2.addEventListener("touchend",e=>{ if(!ok) return; ok=false; const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy; if(Date.now()-st<650&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8) jump(cur+(dx<0?1:-1)); },{passive:true}); }
   addEventListener("keydown",e=>{ if(e.key==="Escape"&&!box.hidden) close(); });
   addEventListener("popstate",()=>{ if(skipPop>0){ skipPop--; return; } if(!box.hidden&&box.classList.contains("in")){ pushed=false; close(true); return; } const h=location.hash.slice(1), i=arts.findIndex(x=>x.id===h); if(i>=0) show(i,false); else close(true); });
   const h0=location.hash.slice(1), i0=arts.findIndex(x=>x.id===h0); if(i0>=0) setTimeout(()=>show(i0,false),400);
