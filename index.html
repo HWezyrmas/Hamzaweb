@@ -3127,6 +3127,27 @@ html #what .st{--ln:rgba(60,255,208,.35)}
 .reel.nudge{animation:reelNudge .95s cubic-bezier(.3,0,.2,1)}
 @keyframes reelNudge{0%{transform:translateX(0)}22%{transform:translateX(-46px)}42%{transform:translateX(6px)}58%{transform:translateX(-22px)}76%{transform:translateX(3px)}100%{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.reel.nudge{animation:none}}
+
+/* What I do: the case link reads as a real button (solid fill, label, one shine when its tab opens) and the next key dips once to show keys can be pressed */
+html #what .gk-p .st-q.cc a.gk-cc{flex:0 1 430px;gap:14px;padding:9px 12px 9px 9px;color:#00140f;background:var(--mint);box-shadow:0 5px 0 rgba(0,0,0,.5),0 0 26px rgba(60,255,208,.35)}
+html #what .gk-p .st-q.cc a.gk-cc .gk-cc-t b{color:#00140f}
+html #what .gk-p .st-q.cc a.gk-cc .gk-cc-r{color:#0a3a2e}
+html #what .gk-p .st-q.cc a.gk-cc:hover{background:#7dffe6;box-shadow:0 7px 0 rgba(0,0,0,.5),0 0 32px rgba(60,255,208,.55)}
+html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc{background:#5200ff;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.5),0 0 26px rgba(82,0,255,.5)}
+html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc:hover{background:#6a2dff;box-shadow:0 7px 0 rgba(0,0,0,.5),0 0 32px rgba(110,70,255,.7)}
+html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc .gk-cc-t b{color:#fff}
+html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc .gk-cc-r{color:#d6caff}
+html #what .gk-p .st-q.cc a.gk-cc>i{display:grid;place-items:center;height:30px;padding:0 11px;font-size:0;background:#00140f;color:var(--mint);animation:none}
+html #what .gk-p .st-q.cc a.gk-cc>i::before{content:"Read the case \25B8";font:700 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+html #what .gk-p .st-q.cc a.gk-cc:has(.lab)>i::before{content:"Enter \25B8"}
+html #what .gk-p .st-q.cc a.gk-cc+a.gk-cc>i{background:#fff;color:#2a0a99}
+html #what .gk-p.in .st-q.cc a.gk-cc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%);transform:translateX(-130%);animation:gkShine .9s cubic-bezier(.4,0,.2,1) .45s 1 both}
+@keyframes gkShine{to{transform:translateX(130%)}}
+@keyframes gkDip{0%,100%{transform:none}38%{transform:translateY(8px) scale(.94)}}
+html #what .gk.hint img{animation:gkDip .75s cubic-bezier(.3,0,.2,1) .2s 2}
+html #what .gk.hint[data-cta]::after{opacity:1}
+@media (max-width:560px){html #what .gk-p .st-q.cc a.gk-cc>i::before{content:"Read \25B8"}html #what .gk-p .st-q.cc a.gk-cc:has(.lab)>i::before{content:"Enter \25B8"}html #what .gk-p .st-q.cc a.gk-cc{gap:10px;flex:none}}
+@media (prefers-reduced-motion:reduce){html #what .gk.hint img,html #what .gk-p.in .st-q.cc a.gk-cc::after{animation:none}}
 </style>
 <script>/* phones: the browser bar showing or hiding fires resize on every scroll; only pass resizes on when the width really changes */
 (function(){ if(!matchMedia("(pointer:coarse)").matches) return; let w=innerWidth; const R=document.documentElement, pin=()=>{ R.style.setProperty("--vh0",innerHeight+"px"); R.classList.add("vfix"); }; pin();
@@ -5414,6 +5435,14 @@ if(window.__hlDone||!h.classList.contains("hl-go"))go();else addEventListener("h
 H.setAttribute("title","psst. press ~ or tap here");let wasOn=false;
 addEventListener("pointerdown",()=>{const t=T();wasOn=!!(t&&t.classList.contains("on"))},true);
 H.addEventListener("click",()=>{if(wasOn)return;document.dispatchEvent(new KeyboardEvent("keydown",{key:"~",bubbles:true}))})})();
+</script>
+<script>
+/* What I do: when the section first scrolls into view, the next key dips twice (once), unless the visitor has already touched the keys */
+(function(){const g=document.getElementById("gkeys");if(!g||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+let used=false;["pointerdown","keydown"].forEach(t=>g.addEventListener(t,()=>{used=true},true));
+const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+setTimeout(()=>{if(used)return;const on=g.querySelector(".gk.on"),k=on&&on.nextElementSibling;if(!k||!k.classList.contains("gk"))return;k.classList.add("hint");setTimeout(()=>k.classList.remove("hint"),1900)},900)},{threshold:.6});
+io.observe(g)})();
 </script>
 </body>
 </html>
