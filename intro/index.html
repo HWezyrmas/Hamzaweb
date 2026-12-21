@@ -11,7 +11,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #view{position:fixed;inset:0;display:grid;place-items:center;background:#07041a;color:#e9e4ff;font-family:var(--mono)}
 #view::after{opacity:var(--sl,1);content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
 #col{position:relative;width:min(420px,calc(100vw - 48px));display:flex;flex-direction:column;gap:14px;z-index:1}
-#hd{position:relative;width:var(--hs);height:var(--hs);margin:0 0 6px;flex:none;transform-origin:0 0;will-change:transform}
+#row{display:flex;align-items:center;justify-content:center;gap:calc(var(--hs)*.16);margin:0 0 6px}
+#hd{position:relative;width:var(--hs);height:var(--hs);flex:none;transform-origin:0 0;will-change:transform}
+.rl{opacity:0;position:relative;display:block;width:calc(var(--hs)*.46);height:calc(var(--hs)*.46);overflow:hidden;flex:none}
+.rl b{position:absolute;left:0;top:0;width:100%;display:block;will-change:transform}
+.rl i{display:block;width:100%;aspect-ratio:1;background:url(../img/strip-icons.webp) 0 0/3600% 100% no-repeat}
 #hd svg{width:100%;height:100%;display:block;overflow:visible}
 #fl{position:fixed;z-index:3;pointer-events:none;transform-origin:0 0;display:none}
 #fl svg{width:100%;height:100%;display:block;overflow:visible}
@@ -26,7 +30,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="view"><div id="col"><div id="hd"><svg viewBox="0 0 100 100"></svg></div><div id="con"><p class="nm">Hamza Sein</p><ol id="log" role="status" aria-live="polite"></ol><div class="bar" role="progressbar" aria-label="Loading"><i></i></div></div></div></div>
+<div id="view"><div id="col"><div id="row"><span class="rl" id="rl0" aria-hidden="true"><b></b></span><div id="hd"><svg viewBox="0 0 100 100"></svg></div><span class="rl" id="rl1" aria-hidden="true"><b></b></span></div><div id="con"><p class="nm">Hamza Sein</p><ol id="log" role="status" aria-live="polite"></ol><div class="bar" role="progressbar" aria-label="Loading"><i></i></div></div></div></div>
 <div id="fl"><svg viewBox="0 0 100 100"></svg></div>
 <audio id="aud" src="sound.mp3" preload="auto"></audio>
 <script>
@@ -40,12 +44,20 @@ const $=s=>document.querySelector(s),view=$("#view"),hd=$("#hd"),fl=$("#fl"),con
 const q=new URLSearchParams(location.search),EMBED=q.has("embed");
 /* one head frame, outline white; the sheet draws frames off-centre so each is shifted back */
 const HTML=[];for(let i=0;i<24;i++){const [ox,oy]=AVOFF[i];HTML.push(`<g transform="translate(${-ox} ${-oy})">`+AV["f"+String(i).padStart(2,"0")].map(([k,d])=>`<path fill="${k==="cur"?"#fff":ACC[k]}" fill-rule="evenodd" d="${d}"/>`).join("")+"</g>")}
-function size(){const s=Math.round(cl(Math.min(innerHeight*.3,innerWidth*.52),140,250));document.documentElement.style.setProperty("--hs",s+"px");return s}
+function size(){const s=Math.round(cl(Math.min(innerHeight*.23,innerWidth*.35),100,176));document.documentElement.style.setProperty("--hs",s+"px");return s}
 /* timeline (ms) */
 const LINES=[[300,"Establishing connection..."],[750,"Routing through the network..."],[1200,"Retrieving product history..."],[1650,"Assembling the page..."],[2100,"Connection established."]];
 const T_BAR=300,D_BAR=1800,T_TURN=[[300,900],[1350,900]],T_OK=2100,T_FLY=2450,D_FLY=520,T_FADE=2650,D_FADE=380,TOTAL=T_FADE+D_FADE+40;
 function frameAt(t){for(const [a,d] of T_TURN){if(t>=a&&t<a+d){const p=(t-a)/d;return Math.round(eIO(p)*23)}}return 0}
 let cur=-1,faded=false;
+/* two icon windows either side of the head: they scroll (stepped, 24 fps) while the page connects and settle on whole icons */
+const RL=[$("#rl0"),$("#rl1")],NI=14,STOP=[1650,2050],GO=700,SHOW=[520,660];
+/* a fresh shuffle of the 36 icons every visit; nothing repeats across the two windows, so each lands on a different icon */
+const SEQ=(()=>{const a=Array.from({length:36},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return [a.slice(0,NI),a.slice(NI,NI*2)]})();
+RL.forEach((r,j)=>{const b=r.firstChild;b.innerHTML=SEQ[j].map(k=>`<i style="background-position:${k*100/35}% 0"></i>`).join("")});
+/* order: head pops in, the left window draws in top to bottom in four steps, then the right, then both start to scroll */
+function showReels(t){RL.forEach((r,j)=>{const p=cl((t-SHOW[j])/160),q=Math.ceil(p*4)/4;r.style.opacity=t>=SHOW[j]?1:0;r.style.clipPath=q>=1?"none":`inset(0 0 ${(1-q)*100}% 0)`})}
+function reels(t){RL.forEach((r,j)=>{const sz=r.clientWidth;if(!sz)return;const q=Math.floor(t/41.667)*41.667;const kq=cl((q-GO)/(STOP[j]-GO));const y=eOut(kq)*(NI-1)*sz;r.firstChild.style.transform=`translateY(${-Math.round(y)}px)`})}
 function target(){try{const e=parent.document.querySelector(".hl-st .hl-hd");const r=e.getBoundingClientRect();if(r.width)return r}catch(e){}return null}
 let TG=null,H0=null;
 function render(t){t=cl(t,0,TOTAL+100);
@@ -53,11 +65,12 @@ function render(t){t=cl(t,0,TOTAL+100);
   /* head pops in */
   const pop=t<300?0:lerp(.7,1,eBack(cl((t-300)/160)));
   if(f!==cur){hd.firstChild.innerHTML=HTML[f];fl.firstChild.innerHTML=HTML[f];cur=f}
+  reels(t);
   /* log lines and the segmented bar, as on the blog */
   let n=0;for(const [a] of LINES)if(t>=a)n++;
   if(log.children.length!==n){log.innerHTML=LINES.slice(0,n).map((l,i)=>`<li${i===LINES.length-1?' class="ok"':''}>${l[1]}</li>`).join("")}
   const k=cl((t-T_BAR)/D_BAR),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;barI.style.width=(e*100)+"%";bar.setAttribute("aria-valuenow",Math.round(e*100));
-  if(t<T_FLY){hd.style.display="";hd.style.opacity=t<300?0:1;hd.style.transform=`scale(${pop})`;fl.style.display="none";hd.style.transformOrigin="50% 50%";con.style.opacity=1;view.style.background="#07041a";return}
+  if(t<T_FLY){hd.style.display="";hd.style.opacity=t<300?0:1;hd.style.transform=`scale(${pop})`;fl.style.display="none";hd.style.transformOrigin="50% 50%";con.style.opacity=1;showReels(t);view.style.background="#07041a";return}
   /* fly: the head leaves the column and settles where the hero's strip head is */
   if(!TG){TG=target();H0=hd.getBoundingClientRect()}
   const R=TG||{left:innerWidth/2-20,top:innerHeight*.12,width:38,height:38};
@@ -65,7 +78,7 @@ function render(t){t=cl(t,0,TOTAL+100);
   fl.style.display="block";hd.style.visibility="hidden";
   const x=lerp(H0.left,R.left,m),y=lerp(H0.top,R.top,m),w=lerp(H0.width,R.width,m);
   fl.style.left=x+"px";fl.style.top=y+"px";fl.style.width=w+"px";fl.style.height=w+"px";fl.style.transform="none";
-  con.style.opacity=1-cl((t-T_FLY)/220);
+  con.style.opacity=1-cl((t-T_FLY)/220);RL.forEach(r=>{r.style.clipPath="none";r.style.opacity=1-cl((t-T_FLY)/220)});
   const fd=cl((t-T_FADE)/D_FADE);
   if(fd>0&&!faded){faded=true;try{parent.postMessage({type:"hs-intro-reveal"},location.origin)}catch(e){}}
   view.style.background=`rgba(7,4,26,${1-fd})`;
