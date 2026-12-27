@@ -16,3 +16,13 @@ html.sx-on body .shead::before{content:"";position:absolute;left:0;right:0;top:-
   clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);
   transform-origin:var(--sxo,left) center;transform:scaleX(var(--sx,0));pointer-events:none;z-index:2}
 html.sx-on body .shead h2{opacity:var(--sh,1);translate:calc((1 - var(--sh,1)) * -28px) 0}
+
+/* Parallax: a ghost outline of each section's name sits behind its heading and drifts slower than the page. */
+html.sx-on body .shead::after{content:attr(data-ghost);position:absolute;right:0;top:-.34em;z-index:0;pointer-events:none;
+  font:900 clamp(72px,17vw,210px)/1 var(--f-mast,"Big Shoulders Display",Impact,sans-serif);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1.5px rgba(60,255,208,.16);
+  transform:translate3d(0,var(--py,0px),0);will-change:transform}
+html.sx-on body .shead>*{position:relative;z-index:1}
+@media (max-width:760px){
+  html.sx-on body .shead::after{font-size:13vw;top:-.72em;-webkit-text-stroke-width:1.2px;-webkit-text-stroke-color:rgba(60,255,208,.14)}
+}

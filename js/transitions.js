@@ -4,6 +4,7 @@
   var heads=[].slice.call(document.querySelectorAll('.shead'));
   if(!heads.length) return;
   document.documentElement.classList.add('sx-on');
+  heads.forEach(function(h){var t=h.querySelector('h2');if(t)h.setAttribute('data-ghost',t.textContent.trim())});
   var q=false;
   var c=function(v){return v<0?0:v>1?1:v};
   function run(){
@@ -11,6 +12,7 @@
     var vh=innerHeight;
     heads.forEach(function(h){
       var r=h.getBoundingClientRect();
+      if(r.top>-300&&r.top<vh+300) h.style.setProperty('--py',((vh*.5-r.top)*.3).toFixed(1)+'px');
       if(r.bottom<-40||r.top>vh+40) {
         if(r.top<0){h.style.setProperty('--sx',0);h.style.setProperty('--sh',1)}
         return;
