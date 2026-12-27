@@ -1,0 +1,28 @@
+/* Page transitions: same-site navigations (home, CV pages, and the blog once linked) use a diagonal slash wipe.
+   Section transitions: each section heading rule is struck by a mint slash as the section scrolls in. */
+@view-transition{navigation:auto}
+::view-transition{background:#0a0620}
+::view-transition-old(root){animation:vtDim .55s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vtSlash .62s cubic-bezier(.65,0,.2,1) both}
+@keyframes vtDim{to{transform:scale(.97);filter:brightness(.55)}}
+@keyframes vtSlash{
+  from{clip-path:polygon(0 0,0 0,-14vw 100%,-14vw 100%)}
+  to{clip-path:polygon(0 0,116vw 0,102vw 100%,-14vw 100%)}
+}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+  html body .shead{position:relative}
+  html body .shead::before{content:"";position:absolute;left:0;right:0;top:-4px;height:4px;background:#3cffd0;
+    transform-origin:left center;transform:scaleX(0);pointer-events:none;
+    animation:shSlash linear both;animation-timeline:view();animation-range:cover 0% cover 24%}
+  html body .shead h2{animation:shRise linear both;animation-timeline:view();animation-range:cover 6% cover 28%}
+  @keyframes shSlash{
+    0%{transform:scaleX(0);transform-origin:left center}
+    55%{transform:scaleX(1);transform-origin:left center}
+    56%{transform-origin:right center}
+    100%{transform:scaleX(0);transform-origin:right center}
+  }
+  @keyframes shRise{from{opacity:0;translate:-22px 0}to{opacity:1;translate:0 0}}
+}}
