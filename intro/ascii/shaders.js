@@ -180,7 +180,7 @@ void main() {
   vec2 posed, uv, lean;
   float eyelid;
   pose(p, posed, uv, lean, eyelid);
-  float inFront = smoothstep(.70, .78, back.near);                  // the drone and antenna pass in front of him
+  float inFront = smoothstep(.89, .93, back.near);                  // only the antenna passes in front of him; the drone flies behind
   float body = cutout(uv) * step(-.02, posed.y) * (1. - inFront);
   body *= smoothstep(0., .10, 1. - uv.x - .08 * noise(p * .05 + time * .4)) * smoothstep(0., .05, uv.x - .03 * noise(p * .05));
 
