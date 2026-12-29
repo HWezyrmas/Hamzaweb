@@ -13,9 +13,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #col{position:relative;width:min(420px,calc(100vw - 48px));display:flex;flex-direction:column;gap:14px;z-index:1}
 #row{display:flex;align-items:center;justify-content:center;gap:calc(var(--hs)*.16);margin:0 0 6px}
 #hd{position:relative;width:var(--hs);height:var(--hs);flex:none;transform-origin:0 0;will-change:transform}
-.rl{opacity:0;position:relative;display:block;width:calc(var(--hs)*.46);height:calc(var(--hs)*.46);overflow:hidden;flex:none}
+.rl{opacity:0;position:relative;display:block;width:var(--cell);height:var(--cell);overflow:hidden;flex:none}
 .rl b{position:absolute;left:0;top:0;width:100%;display:block;will-change:transform}
-.rl i{display:block;width:100%;aspect-ratio:1;background:url(../img/strip-icons.webp) 0 0/3600% 100% no-repeat}
+.rl i{display:block;width:var(--cell);height:var(--cell);background:url(../img/strip-icons-hd.webp) 0 0/3600% 100% no-repeat}
 #hd svg{width:100%;height:100%;display:block;overflow:visible}
 #fl{position:fixed;z-index:3;pointer-events:none;transform-origin:0 0;display:none}
 #fl svg{width:100%;height:100%;display:block;overflow:visible}
@@ -44,7 +44,7 @@ const $=s=>document.querySelector(s),view=$("#view"),hd=$("#hd"),fl=$("#fl"),con
 const q=new URLSearchParams(location.search),EMBED=q.has("embed");
 /* one head frame, outline white; the sheet draws frames off-centre so each is shifted back */
 const HTML=[];for(let i=0;i<24;i++){const [ox,oy]=AVOFF[i];HTML.push(`<g transform="translate(${-ox} ${-oy})">`+AV["f"+String(i).padStart(2,"0")].map(([k,d])=>`<path fill="${k==="cur"?"#fff":ACC[k]}" fill-rule="evenodd" d="${d}"/>`).join("")+"</g>")}
-function size(){const s=Math.round(cl(Math.min(innerHeight*.23,innerWidth*.35),100,176));document.documentElement.style.setProperty("--hs",s+"px");return s}
+function size(){const s=Math.round(cl(Math.min(innerHeight*.23,innerWidth*.35),100,176));document.documentElement.style.setProperty("--hs",s+"px");document.documentElement.style.setProperty("--cell",Math.round(s*.46)+"px");return s}
 /* timeline (ms) */
 const LINES=[[300,"Establishing connection..."],[750,"Routing through the network..."],[1200,"Retrieving product history..."],[1650,"Assembling the page..."],[2100,"Connection established."]];
 const T_BAR=300,D_BAR=1800,T_TURN=[[300,900],[1350,900]],T_OK=2100,T_FLY=2450,D_FLY=520,T_FADE=2650,D_FADE=380,TOTAL=T_FADE+D_FADE+40;
