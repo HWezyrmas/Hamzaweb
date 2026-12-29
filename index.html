@@ -3211,6 +3211,9 @@ html body .tg-np{--tc:#3cffd0}html body .tg-gm{--tc:#ff4fd8}html body .tg-pay{--
   addEventListener("resize",e=>{ if(innerWidth===w){ e.stopImmediatePropagation(); try{ if(typeof lenis!=="undefined"&&lenis) lenis.resize(); }catch(_){} return; } w=innerWidth; pin(); },true); })();</script>
 <script>try{if(/(^|\.)hamzasein\.com$/.test(location.hostname)&&sessionStorage.getItem("hsIntroSeen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
 <style>html.intro-seen #intro{opacity:0!important;pointer-events:none}</style>
+<link rel="stylesheet" href="intro/ascii/film.css">
+<script>/* the intro film, fetched early, and only for visitors who will see it */
+if(!document.documentElement.classList.contains("intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)["portrait","shaders","film"].forEach(n=>{const l=document.createElement("link");l.rel="preload";l.as="script";l.href="intro/ascii/"+n+".js";document.head.appendChild(l)});</script>
 <style>html{background:#06031a}</style>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hl-go")}catch(e){}</script>
 <style id="hl-css">/* PROTOTYPE: the claim as the blog's stacked lockup, the blog's head-turn strip, and a staged load */
@@ -3311,7 +3314,7 @@ html body .hero h1.hl{pointer-events:auto;cursor:pointer}
 <script src="js/transitions.js" defer></script>
 </head>
 <body class="light">
-<div class="hsi" id="intro" aria-hidden="true"><div class="intro-stage" id="introStage"></div><div class="intro-flash" id="introFlash"></div><button type="button" class="intro-skip" id="introSkip">Skip</button></div>
+<div id="intro"><canvas id="introCanvas" aria-hidden="true"></canvas><div id="introMeter" aria-hidden="true"><span id="introPercent">0%</span><i id="introBar"></i></div><button type="button" id="introSkip">Skip</button></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <canvas id="spark" aria-hidden="true"></canvas>
 <main id="story">
@@ -4884,8 +4887,8 @@ const HS={targetY:()=>null};
 
 /* ================= HS mark: voxel SVG, built in steps, impossible join, endless current (no three.js) ================= */
 (function(){
-  const intro=document.getElementById("intro"), stage=document.getElementById("introStage"), flashEl=document.getElementById("introFlash"), slot=document.getElementById("hLogo");
-  const done=()=>{ window.__introDone=true; dispatchEvent(new Event("hsintrodone")); intro.classList.add("gone"); document.documentElement.classList.remove("intro-lock"); if(typeof lenis!=="undefined"&&lenis) lenis.scrollTo(0,{immediate:true}); scrollTo(0,0); };
+  const intro=document.getElementById("intro"), slot=document.getElementById("hLogo");
+  const done=()=>{ window.__introDone=true; dispatchEvent(new Event("hsintrodone")); document.documentElement.classList.remove("intro-lock"); if(typeof lenis!=="undefined"&&lenis) lenis.scrollTo(0,{immediate:true}); scrollTo(0,0); };
   const NS="http://www.w3.org/2000/svg";
   /* geometry in logo space (X right-down, Y left-down, Z up); drawn with x=X, y=Z (up), z=Y */
   const ox=7,a=8;
@@ -4956,28 +4959,17 @@ const HS={targetY:()=>null};
   const id=slot.closest("a")||slot;
   void turn; void id;
 
-  /* ---- intro: the title sequence film (intro/index.html), once per visit; the header badge arrives as it fades ---- */
+  /* ---- intro: the portrait in characters (intro/ascii/), once per visit. The hero starts as the film begins to clear.
+     The previous intro is still in intro/index.html ---- */
   let seenIntro=false; try{ seenIntro=/(^|\.)hamzasein\.com$/.test(location.hostname)&&sessionStorage.getItem("hsIntroSeen")==="1"; sessionStorage.setItem("hsIntroSeen","1"); }catch(e){}
   document.documentElement.classList.add("intro-lock");
-  const finish=(arrive)=>{ done(); if(arrive) startCurrent(); };
-  if(RM||seenIntro){ intro.style.transition="none"; intro.classList.add("out"); finish(true); return; }
-  let ended=false;
-  const end=(how)=>{ if(ended) return; ended=true; removeEventListener("message",onMsg);
-    if(how==="skip"){ intro.style.transition="none"; if(window.track) track("Skipped logo intro"); }
-    const film=intro.querySelector(".intro-film");
-    /* handoff: the hero starts now; the film (clear except for the head, sitting where the strip's head is) stays on top a beat longer so the strip's head can take its place */
-    if(how==="handoff"&&film){ finish(true); intro.classList.remove("gone"); intro.style.transition="none"; intro.style.opacity="1"; const sk=document.getElementById("introSkip"); if(sk) sk.style.display="none"; setTimeout(()=>{ film.remove(); intro.classList.add("gone"); },420); return; }
-    if(how==="skip") intro.style.transition="none"; else intro.classList.add("out");
-    setTimeout(()=>{ const f=intro.querySelector(".intro-film"); if(f) f.remove(); finish(true); }, how==="skip"?0:600); };
-  /* the film's last beat is a spark flying to where the hero's star pops in; its black fades to clear first, then the hero takes over from that exact spot */
-  const onMsg=e=>{ if(e.origin!==location.origin||!e.data) return;
-    if(e.data.type==="hs-intro-reveal"){ intro.style.background="transparent"; const f=intro.querySelector(".intro-film"); if(f) f.style.background="transparent"; }
-    else if(e.data.type==="hs-intro-done") end("handoff"); };
-  addEventListener("message",onMsg);
-  const film=document.createElement("iframe"); film.className="intro-film"; film.src="intro/index.html?embed"; film.title="Intro"; film.setAttribute("allow","autoplay");
-  intro.insertBefore(film,stage);
-  document.getElementById("introSkip").addEventListener("click",()=>end("skip"));
-  setTimeout(()=>end("done"),6000);
+  let landed=false; const land=()=>{ if(landed) return; landed=true; done(); startCurrent(); };
+  let left=false; const leave=()=>{ left=true; land(); intro.classList.add("gone"); };
+  if(RM||seenIntro){ leave(); return; }
+  const add=n=>new Promise((ok,no)=>{ const s=document.createElement("script"); s.src="intro/ascii/"+n+".js"; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+  const late=setTimeout(leave,5000);   /* the film never arrived: show the page */
+  document.getElementById("introSkip").addEventListener("click",()=>{ if(window.track) track("Skipped logo intro"); if(window.HamzaIntro) HamzaIntro.skip(); leave(); });
+  Promise.all([add("portrait"),add("shaders")]).then(()=>add("film")).then(()=>{ clearTimeout(late); if(!left) HamzaIntro.play({reveal:land,end:leave}); }).catch(leave);
 })();
 
 route(); onScroll();

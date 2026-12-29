@@ -1,0 +1,18 @@
+/* The intro sits on top of the page and goes away when it is done. */
+#intro { position: fixed; inset: 0; z-index: 1000; background: #06051a; color: #f3f0ff; overflow: hidden; touch-action: none; }
+.intro-playing #intro { background: none; }     /* from here on, the canvas decides what shows through */
+.intro-playing .hero .hd > *, .intro-playing .hero .hd-tun { transition: none !important; }
+#intro.gone { visibility: hidden; pointer-events: none; }
+#introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#introMeter { position: absolute; left: 16px; right: 16px; pointer-events: none; transition: opacity .3s;
+  font: 800 26px/1 "Big Shoulders Display", Impact, sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 0 12px #06051a, 0 0 4px #06051a; }
+#introPercent { position: absolute; right: 0; bottom: 14px; }
+@media (min-width: 900px) { #introPercent { right: auto; left: calc(100% + 10px); bottom: -10px; } }
+#introBar { display: block; height: 6px; background: #4dffc3; transform: scaleX(0); transform-origin: 0 50%; }
+
+#introSkip { height: 44px; padding: 0 16px; border: 1px solid #6f5cff; background: #0d0930; color: #f3f0ff; cursor: pointer;
+  font: 600 15px "Bricolage Grotesque", system-ui, sans-serif; clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
+#introSkip:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+#introSkip { position: absolute; top: 16px; right: 16px; transition: opacity .3s; }
+.intro-diving #introMeter, .intro-diving #introSkip { opacity: 0; pointer-events: none; }
