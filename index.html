@@ -5245,7 +5245,11 @@ window.__pre=(function(){ const cache=new Map();
       if(inZone&&(n-last>180||n>cap)){ removeEventListener("scroll",on); fn(); } else requestAnimationFrame(chk); })(); };
   const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); start(); } },{rootMargin:"0px 0px -12% 0px"});
   io.observe(L);
-  ["pointerdown","keydown"].forEach(ev=>L.addEventListener(ev,()=>{ if(!ended){ io.disconnect(); end(); } },{capture:true,once:true}));
+  /* a mouse press, a tap on a control or a key skips the show; a thumb that lands on the lab to keep scrolling does not (touch fires pointerdown before the scroll takes over) */
+  const skip=()=>{ if(!ended){ io.disconnect(); end(); } };
+  L.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"||e.pointerType==="pen") skip(); },{capture:true});
+  L.addEventListener("click",skip,{capture:true});
+  L.addEventListener("keydown",skip,{capture:true});
 })();
 </script>
 <script>
