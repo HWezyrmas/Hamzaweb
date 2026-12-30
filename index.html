@@ -2262,6 +2262,7 @@ html .hero .h-near-l img{animation:droneHover 6.5s ease-in-out infinite;-webkit-
 #asm.decoding .asm-dec{display:block}
 #asm.decoding .asm-spec{opacity:0;transition:opacity .35s steps(4)}
 #asm.decoding.late .asm-spec{opacity:1}
+#asm.decoding .asm-tile{opacity:0}
 to{top:100%;opacity:0}}
 /* company logos in the career timeline: one mono colour so they sit with the site, brighter when the stop is lit or hovered */
 .path .clogo{display:flex;align-items:flex-end;height:34px;margin-top:12px;color:#8f86c4;transition:color .3s;font-style:normal}
@@ -5173,13 +5174,12 @@ window.__pre=(function(){ const cache=new Map();
     const mk=()=>{ const c=document.createElement("canvas"); c.width=w; c.height=h; return c; };
     const bg=mk(), ob=mk(), bx=bg.getContext("2d"), ox=ob.getContext("2d",{willReadFrequently:true});
     const sr=sc.getBoundingClientRect(), rel=e=>{ const r=e.getBoundingClientRect(); return [r.left-sr.left,r.top-sr.top,r.width,r.height]; };
-    /* the room: dark, the spotlight, the floor picture, the pad under the picked experiment, the shade on the left */
+    /* the room: dark, the spotlight, the floor picture, the shade on the left (the pad and beam land after the decode, so they are not in it) */
     bx.fillStyle="#0a0620"; bx.fillRect(0,0,w,h);
     let g=bx.createRadialGradient(w*.58,0,0,w*.58,0,w*.45); g.addColorStop(0,"rgba(185,165,255,.30)"); g.addColorStop(1,"rgba(120,90,255,0)"); bx.fillStyle=g; bx.fillRect(0,0,w,h);
     const fl=sc.querySelector(".asm-floor"), fi=new Image(); fi.src="img/lab-floor.webp";
     const go=()=>{ if(ended) return;
       try{ bx.drawImage(fi,(w-2000)*.58,(h-900)*.62,2000,900); }catch(e){}
-      const tile=sc.querySelector(".asm-tile"); if(tile){ const t=rel(tile); bx.fillStyle="rgba(60,255,208,.85)"; bx.beginPath(); bx.moveTo(t[0]+t[2]/2,t[1]); bx.lineTo(t[0]+t[2],t[1]+t[3]/2); bx.lineTo(t[0]+t[2]/2,t[1]+t[3]); bx.lineTo(t[0],t[1]+t[3]/2); bx.fill(); }
       g=bx.createLinearGradient(0,0,w,0); g.addColorStop(0,"rgba(10,6,32,.96)"); g.addColorStop(.26,"rgba(10,6,32,.82)"); g.addColorStop(.46,"rgba(10,6,32,0)"); bx.fillStyle=g; bx.fillRect(0,0,w,h);
       /* the experiments, each in its own layer */
       const rects=[]; sc.querySelectorAll(".asm-it .obj img").forEach(im=>{ const r=rel(im); if(r[0]+r[2]<0||r[0]>w||!r[2]) return; ox.globalAlpha=+getComputedStyle(im.closest(".asm-it")).opacity||1; try{ ox.drawImage(im,...r); rects.push(r); }catch(e){} }); ox.globalAlpha=1;
@@ -5213,7 +5213,7 @@ window.__pre=(function(){ const cache=new Map();
         if(now-last<FRAME){ requestAnimationFrame(draw); return; } last=now;
         if(!started){ started=true; t0=now; L.classList.remove("boot","fold"); L.classList.add("decoding"); }
         const p=Math.min(1,(now-t0)/DUR), f=p*(1+W+.12), step=Math.floor(now/FRAME);
-        if(p>.55) L.classList.add("late");
+        if(p>.55&&!L.classList.contains("late")) L.classList.add("late");
         c.clearRect(0,0,w,h);
         for(let y=0;y<rows;y++){ const near=y/rows;
           for(let x=0;x<cols;x++){
