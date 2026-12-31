@@ -2195,8 +2195,8 @@ html #asm .asm-stats svg{color:var(--cat);transition:color .35s}
 
 /* perspective floor: contours of light rolling toward the viewer from a vanishing point behind the headline */
 .hd .hd-tun{position:absolute;left:50%;top:16%;height:84%;width:auto;aspect-ratio:300/276;transform:translateX(-50%);opacity:0;transition:opacity 1.8s ease .4s;pointer-events:none}
-.hero.hd-on .hd .hd-tun.on{opacity:.95}
-@media (max-width:760px){.hd .hd-tun{top:30%;height:calc(var(--vh0,100svh)*.7)}.hero.hd-on .hd .hd-tun.on{opacity:.8}}
+.hero.hd-on .hd .hd-tun.on{opacity:.42}
+@media (max-width:760px){.hd .hd-tun{top:30%;height:calc(var(--vh0,100svh)*.7)}.hero.hd-on .hd .hd-tun.on{opacity:.36}}
 /* rising rays: light breaking up from behind the hills, under the beam coming down */
 html .hero .hd .hd-fx.hd-rays{position:absolute;z-index:auto;left:50%;top:auto;bottom:3%;width:120vw;height:clamp(240px,42vh,420px);aspect-ratio:auto;transform:translateX(-50%);object-fit:fill;mix-blend-mode:screen;filter:none;-webkit-mask-image:radial-gradient(ellipse 50% 70% at 50% 75%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 70% at 50% 75%,#000 50%,transparent 100%);opacity:0;transition:opacity 1.6s ease .9s}
 html .hero.hd-on .hd .hd-fx.hd-rays{opacity:.55!important}
