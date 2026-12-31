@@ -5377,14 +5377,14 @@ window.__pre=(function(){ const cache=new Map();
   size(); addEventListener("resize",size);
   const R=Math.random, M=[], eo=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3); let next=0;
   /* kinds: a fast thin streak, a big slow fireball, an ordinary one, a pair, a small cluster; each is launched from the same flash */
-  const KIND={streak:{TC:2.7,rs:.55,ls:1.55,arcs:0,imp:.7},fire:{TC:5.2,rs:1.45,ls:.8,arcs:1,imp:1.6},norm:{TC:4.17,rs:1,ls:1,arcs:1,imp:1}};
+  const KIND={streak:{TC:2.7,rs:.55,ls:1.55,arcs:0,imp:.7,lt:.4},fire:{TC:5.2,rs:1.45,ls:.8,arcs:1,imp:1.6,lt:1.2},norm:{TC:4.17,rs:1,ls:1,arcs:1,imp:1,lt:.95}};
   const spawn=now=>{ const side=R()<.5?-1:1, py=H*(PH?.06+R()*.06:.08+R()*.17), a=side*(PH?14+R()*12:18+R()*16)*Math.PI/180,
           tx=W*(PH?.16+R()*.68:.12+R()*.76), px=Math.min(W*.95,Math.max(W*.05,tx-Math.tan(a)*(H*.8-py)));   /* aimed so it comes down onto the ridge somewhere on screen */                                  /* falls down and outward, like everything in the scene leans out of the tunnel */
     const r=R(), kind=PH?(r<.4?"streak":r<.7?"fire":"norm"):(r<.26?"streak":r<.46?"fire":r<.68?"norm":r<.86?"twin":"cluster");
     const mk=(aa,dl,rs,nf,arcs,kd)=>{ const st=[],du=[],sp=[]; for(let i=0;i<NS;i++) st.push({o:R()*2-1,sp:R()*2-1,len:.45+R()*.55,w:.5+R()*1.3,a:.35+R()*.65});
       for(let i=0;i<ND;i++) du.push({q:.04+Math.pow(R(),.8)*.96,o:R()*2-1,s:.5+R()*1.3,ph:R()*6.28});
       for(let i=0;i<16;i++) sp.push({a:R()*6.2832,r:(PH?50:80)+R()*(PH?60:110),d:R()*.25});
-      const K=KIND[kd]; M.push({px:px,py:py,sx:Math.sin(aa),sy:Math.cos(aa),st:now,st_:st,du:du,sp:sp,TC:K.TC*(nf?.95:1),rs:K.rs*rs,ls:K.ls,arcs:arcs&&K.arcs,imp:K.imp*rs,dl:dl,nf:nf,tr:[],hit:null,gone:false,db:null}); };
+      const K=KIND[kd]; M.push({px:px,py:py,sx:Math.sin(aa),sy:Math.cos(aa),st:now,st_:st,du:du,sp:sp,TC:K.TC*(nf?.95:1),lt:K.lt,rs:K.rs*rs,ls:K.ls,arcs:arcs&&K.arcs,imp:K.imp*rs,dl:dl,nf:nf,tr:[],hit:null,gone:false,db:null}); };
     if(kind==="twin"){ mk(a,0,1,false,true,"norm"); mk(a+side*.1,.38,.6,true,true,"norm"); }
     else if(kind==="cluster"){ mk(a,0,.72,false,true,"norm"); mk(a-side*.09,.16,.4,true,false,"norm"); mk(a+side*.15,.3,.34,true,false,"norm"); }
     else mk(a,0,1,false,true,kind); };
@@ -5455,24 +5455,36 @@ window.__pre=(function(){ const cache=new Map();
     if(on&&now>next&&M.filter(m=>!m.nf).length<MAX){ spawn(now); next=now+(PH?7000:5200)+R()*(PH?3500:3500); }
     ctx.setTransform(k,0,0,k,0,0); ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation="lighter"; ctx.lineCap="round";
     if(sgx){ sgx.setTransform(k,0,0,k,0,0); sgx.clearRect(0,0,W,H); sgx.globalCompositeOperation="lighter"; }
-    const sc=PH?.62:1, Ls=[], hrr=HILL&&HILL.el.getBoundingClientRect(), crr=cv.getBoundingClientRect(), GY=hrr?hrr.top-crr.top+hrr.height*.2:H*.88;   /* the ridge line: comets come down behind it */
+    const TWR=document.querySelector(".hd-tow"), twr=TWR&&TWR.getBoundingClientRect(), sc=PH?.62:1, Ls=[], hrr=HILL&&HILL.el.getBoundingClientRect(), crr=cv.getBoundingClientRect(), TX=twr?twr.left-crr.left+twr.width*.5:W*.8, TY=twr?twr.top-crr.top+twr.height*.03:H*.3, GY=hrr?hrr.top-crr.top+hrr.height*.2:H*.88;   /* the ridge line: comets come down behind it */
     for(let i=M.length-1;i>=0;i--){ const m=M[i], tl=(now-m.st)/1000, X=m.px, Y=m.py;
       /* ---- flash: charge, burst, shockwave, rays, glow over the sky ---- */
       if(tl<2.6&&!m.nf){
-        const ga=tl<LT?.1*Math.pow(tl/LT,2):.3*Math.exp(-(tl-LT)*2.2);                   /* soft glow over the sky, never a strobe */
+        const ga=tl<m.lt?.1*Math.pow(tl/m.lt,2):.3*Math.exp(-(tl-m.lt)*2.2);                   /* soft glow over the sky, never a strobe */
         if(ga>.01) Ls.push({x:X,y:Y,r:Math.max(W,H)*(PH?.8:.6),c:"150,215,255",a:Math.min(1,ga*2.6)});
         if(ga>.004){ const sg=(sgx||ctx).createRadialGradient(X,Y,0,X,Y,Math.max(W,H)*(PH?.8:.55)); sg.addColorStop(0,`rgba(150,215,255,${ga})`); sg.addColorStop(.35,`rgba(130,100,255,${ga*.45})`); sg.addColorStop(1,"rgba(80,60,255,0)"); (sgx||ctx).fillStyle=sg; (sgx||ctx).fillRect(0,0,W,H); }
-        if(tl<LT) for(const q of m.sp){ const p=Math.min(1,Math.max(0,(tl-q.d)/(LT-q.d))), rr=q.r*sc*(1-p*p), al=Math.sin(p*3.1416)*.95;   /* sparks pulled into the point */
+        if(tl<m.lt) for(const q of m.sp){ const p=Math.min(1,Math.max(0,(tl-q.d)/(m.lt-q.d))), rr=q.r*sc*(1-p*p), al=Math.sin(p*3.1416)*.95;   /* sparks pulled into the point */
           if(p>0&&p<1){ const px=X+Math.cos(q.a)*rr, py=Y+Math.sin(q.a)*rr, tx=X+Math.cos(q.a)*(rr+14*sc), ty=Y+Math.sin(q.a)*(rr+14*sc);
             const gl=ctx.createLinearGradient(px,py,tx,ty); gl.addColorStop(0,`rgba(235,252,255,${al})`); gl.addColorStop(1,"rgba(120,200,255,0)"); ctx.strokeStyle=gl; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(tx,ty); ctx.stroke(); } }
-        const p=Math.min(1,tl/LT), burst=Math.max(0,(tl-LT)/.4), cr=(tl<LT?3+9*p*p:12+46*eo(burst))*sc, ca=tl<LT?.45+.55*p:Math.max(0,1-(tl-LT)/.8);
+        /* lead-in: the tower sends a signal up, a beam climbs to a point in the sky, the sky answers */
+        if(tl<m.lt){ const pp=Math.min(1,tl/(m.lt*.8)), fo=1-Math.max(0,(tl-m.lt*.85)/(m.lt*.15)), e1=eo(pp), bx1=TX+(X-TX)*e1, by1=TY+(Y-TY)*e1, ang=Math.atan2(Y-TY,X-TX);
+          const lg=ctx.createLinearGradient(TX,TY,bx1,by1); lg.addColorStop(0,`rgba(120,235,215,${.85*fo})`); lg.addColorStop(1,`rgba(190,240,255,${.4*fo})`);
+          ctx.strokeStyle=lg; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(TX,TY); ctx.lineTo(bx1,by1); ctx.stroke();
+          for(let n=0;n<3;n++){ const f=((tl*1.5+n/3)%1)*e1, qx=TX+(X-TX)*f, qy=TY+(Y-TY)*f, pg=ctx.createRadialGradient(qx,qy,0,qx,qy,7*sc); pg.addColorStop(0,`rgba(235,255,255,${.9*fo})`); pg.addColorStop(1,"rgba(120,220,255,0)"); ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(qx,qy,7*sc,0,6.2832); ctx.fill(); }
+          for(let n=0;n<3;n++){ const q2=(tl*1.25+n*.34)%1, rad=(12+q2*(PH?46:78))*sc; ctx.strokeStyle=`rgba(130,240,220,${(1-q2)*.5*Math.min(1,pp*3)*fo})`; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(TX,TY,rad,ang-.95,ang+.95); ctx.stroke(); }
+          if(pp>.75){ const a2=(pp-.75)/.25; ctx.strokeStyle=`rgba(200,245,255,${.7*a2*fo})`; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(X,Y,(3+16*a2)*sc,0,6.2832); ctx.stroke(); } }
+        const p=Math.min(1,tl/m.lt), burst=Math.max(0,(tl-m.lt)/.4), cr=(tl<m.lt?3+9*p*p:12+46*eo(burst))*sc, ca=tl<m.lt?.45+.55*p:Math.max(0,1-(tl-m.lt)/.8);
         if(ca>.01){ const cg=ctx.createRadialGradient(X,Y,0,X,Y,cr*2.6); cg.addColorStop(0,`rgba(255,255,255,${ca})`); cg.addColorStop(.3,`rgba(190,245,255,${ca*.8})`); cg.addColorStop(.65,`rgba(100,150,255,${ca*.3})`); cg.addColorStop(1,"rgba(80,60,255,0)"); ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(X,Y,cr*2.6,0,6.2832); ctx.fill(); }
-        for(let n=0;n<2;n++){ const q=(tl-LT+.04-n*.05)/(n?1.4:.95); if(q>0&&q<1){ Ls.push({x:X,y:Y,ring:(n?400:260)*sc*eo(q),w:70*sc,c:n?"170,140,255":"185,240,255",a:(n?.3:.65)*Math.pow(1-q,1.5)}); ctx.strokeStyle=`rgba(${n?"170,140,255":"185,240,255"},${(n?.35:.55)*Math.pow(1-q,1.5)*Math.min(1,q*9)})`; ctx.lineWidth=(n?1.5:1+3.5*(1-q)); ctx.beginPath(); ctx.arc(X,Y,(n?400:260)*sc*eo(q),0,6.2832); ctx.stroke(); } }
-        const rq=(tl-LT+.04)/.9; if(rq>0&&rq<1){ for(let n=0;n<10;n++){ const an=n*.6283+rq*.35, l0=22*sc, l1=(70+210*eo(rq)*(n%2?1:.7))*sc, gl=ctx.createLinearGradient(X+Math.cos(an)*l0,Y+Math.sin(an)*l0,X+Math.cos(an)*l1,Y+Math.sin(an)*l1);
+        /* the sky tears open where the signal landed, the meteor punches through, the crack closes behind it */
+        { const rq=(tl-m.lt)/.8; if(rq>0&&rq<1){ const op=rq<.3?eo(rq/.3):1-Math.pow((rq-.3)/.7,1.6), hl=(60+150*(m.rs>.8?1:.7))*sc*op, rx=-m.sy, ry=m.sx, B2=[], rr=rng((m.st|0)%9973+17);
+            bolt(X-rx*hl,Y-ry*hl,X+rx*hl,Y+ry*hl,rr,hl*.22,B2); const fo2=Math.pow(1-rq,.6);
+            const rg=ctx.createRadialGradient(X,Y,0,X,Y,hl*1.1); rg.addColorStop(0,`rgba(190,235,255,${.35*op*fo2})`); rg.addColorStop(1,"rgba(110,80,255,0)"); ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(X,Y,hl*1.1,0,6.2832); ctx.fill();
+            ctx.lineJoin="round"; for(const [w,c] of [[9*sc*op+1,`rgba(110,80,255,${.4*fo2})`],[4*sc*op+.8,`rgba(130,230,255,${.8*fo2})`],[1.8,`rgba(255,255,255,${.95*fo2})`]]){ ctx.lineWidth=w; ctx.strokeStyle=c; ctx.beginPath(); for(const pts of B2){ ctx.moveTo(pts[0][0],pts[0][1]); for(let k2=1;k2<pts.length;k2++) ctx.lineTo(pts[k2][0],pts[k2][1]); } ctx.stroke(); } ctx.lineJoin="miter"; } }
+        for(let n=0;n<2;n++){ const q=(tl-m.lt+.04-n*.05)/(n?1.4:.95); if(q>0&&q<1){ Ls.push({x:X,y:Y,ring:(n?400:260)*sc*eo(q),w:70*sc,c:n?"170,140,255":"185,240,255",a:(n?.3:.65)*Math.pow(1-q,1.5)}); ctx.strokeStyle=`rgba(${n?"170,140,255":"185,240,255"},${(n?.35:.55)*Math.pow(1-q,1.5)*Math.min(1,q*9)})`; ctx.lineWidth=(n?1.5:1+3.5*(1-q)); ctx.beginPath(); ctx.arc(X,Y,(n?400:260)*sc*eo(q),0,6.2832); ctx.stroke(); } }
+        const rq=(tl-m.lt+.04)/.9; if(rq>0&&rq<1){ for(let n=0;n<10;n++){ const an=n*.6283+rq*.35, l0=22*sc, l1=(70+210*eo(rq)*(n%2?1:.7))*sc, gl=ctx.createLinearGradient(X+Math.cos(an)*l0,Y+Math.sin(an)*l0,X+Math.cos(an)*l1,Y+Math.sin(an)*l1);
             gl.addColorStop(0,`rgba(255,255,255,${.75*Math.pow(1-rq,2)})`); gl.addColorStop(1,"rgba(150,200,255,0)"); ctx.strokeStyle=gl; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+Math.cos(an)*l0,Y+Math.sin(an)*l0); ctx.lineTo(X+Math.cos(an)*l1,Y+Math.sin(an)*l1); ctx.stroke(); } }
       }
       /* ---- the comet, launched out of the flash ---- */
-      const tc=tl-LT-m.dl;
+      const tc=tl-m.lt-m.dl;
       if(tc>0&&!m.gone){ const u=1-tc/m.TC; let s=m.hit?m.hit.s:(u<=.001?1e9:90*(1/u-1)+80*eo(tc/.5));                    /* launch kick, then the depth curve: slow far away, fast when close */
         let x=X+m.sx*s, y=Y+m.sy*s;
         if(!m.hit&&y>=GY&&x>-40&&x<W+40) m.hit={t:now,s:s,x:x};                           /* it has come down behind the ridge: impact */
