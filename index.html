@@ -5376,17 +5376,23 @@ window.__pre=(function(){ const cache=new Map();
     k=Math.min(1.5,devicePixelRatio||1); const w=Math.round(cr.width*k), h=Math.round(cr.height*k); if(w!==cv.width||h!==cv.height){ cv.width=w; cv.height=h; } if(sgc&&(sgc.width!==w||sgc.height!==h)){ sgc.width=w; sgc.height=h; } W=cr.width; H=cr.height; };
   size(); addEventListener("resize",size);
   const R=Math.random, M=[], eo=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3); let next=0;
-  const spawn=now=>{ const side=R()<.5?-1:1, px=PH?W*(.12+R()*.76):W*(side<0?.07+R()*.24:.69+R()*.24), py=H*(PH?.06+R()*.06:.08+R()*.17),
-          a=side*(PH?14+R()*12:18+R()*16)*Math.PI/180;                                  /* falls down and outward, like everything in the scene leans out of the tunnel */
-    const st=[],du=[],sp=[]; for(let i=0;i<NS;i++) st.push({o:R()*2-1,sp:R()*2-1,len:.45+R()*.55,w:.5+R()*1.3,a:.35+R()*.65});
-    for(let i=0;i<ND;i++) du.push({q:.04+Math.pow(R(),.8)*.96,o:R()*2-1,s:.5+R()*1.3,ph:R()*6.28});
-    for(let i=0;i<16;i++) sp.push({a:R()*6.2832,r:(PH?50:80)+R()*(PH?60:110),d:R()*.25});
-    M.push({px:px,py:py,sx:Math.sin(a),sy:Math.cos(a),st:now,st_:st,du:du,sp:sp}); };
+  /* kinds: a fast thin streak, a big slow fireball, an ordinary one, a pair, a small cluster; each is launched from the same flash */
+  const KIND={streak:{TC:2.7,rs:.55,ls:1.55,arcs:0,imp:.7},fire:{TC:5.2,rs:1.45,ls:.8,arcs:1,imp:1.6},norm:{TC:4.17,rs:1,ls:1,arcs:1,imp:1}};
+  const spawn=now=>{ const side=R()<.5?-1:1, py=H*(PH?.06+R()*.06:.08+R()*.17), a=side*(PH?14+R()*12:18+R()*16)*Math.PI/180,
+          tx=W*(PH?.16+R()*.68:.12+R()*.76), px=Math.min(W*.95,Math.max(W*.05,tx-Math.tan(a)*(H*.8-py)));   /* aimed so it comes down onto the ridge somewhere on screen */                                  /* falls down and outward, like everything in the scene leans out of the tunnel */
+    const r=R(), kind=PH?(r<.4?"streak":r<.7?"fire":"norm"):(r<.26?"streak":r<.46?"fire":r<.68?"norm":r<.86?"twin":"cluster");
+    const mk=(aa,dl,rs,nf,arcs,kd)=>{ const st=[],du=[],sp=[]; for(let i=0;i<NS;i++) st.push({o:R()*2-1,sp:R()*2-1,len:.45+R()*.55,w:.5+R()*1.3,a:.35+R()*.65});
+      for(let i=0;i<ND;i++) du.push({q:.04+Math.pow(R(),.8)*.96,o:R()*2-1,s:.5+R()*1.3,ph:R()*6.28});
+      for(let i=0;i<16;i++) sp.push({a:R()*6.2832,r:(PH?50:80)+R()*(PH?60:110),d:R()*.25});
+      const K=KIND[kd]; M.push({px:px,py:py,sx:Math.sin(aa),sy:Math.cos(aa),st:now,st_:st,du:du,sp:sp,TC:K.TC*(nf?.95:1),rs:K.rs*rs,ls:K.ls,arcs:arcs&&K.arcs,imp:K.imp*rs,dl:dl,nf:nf,tr:[],hit:null,gone:false,db:null}); };
+    if(kind==="twin"){ mk(a,0,1,false,true,"norm"); mk(a+side*.1,.38,.6,true,true,"norm"); }
+    else if(kind==="cluster"){ mk(a,0,.72,false,true,"norm"); mk(a-side*.09,.16,.4,true,false,"norm"); mk(a+side*.15,.3,.34,true,false,"norm"); }
+    else mk(a,0,1,false,true,kind); };
 
   /* the comet lives in the sky, behind every object in the scene, so it lights them from behind: a thin bright rim on the edges that face it, only a faint wash on their front faces (the glass panels and tunnel lines, which let light through, keep a fuller wash) */
   /* ---- the comet is a light: it tints every object it passes, rims the edges that face it, lights the tunnel contours and the ground ---- */
   const lc=document.querySelector(".hd-lit"), lx=lc&&lc.getContext("2d"), KL=PH?.7:.85, mk=()=>document.createElement("canvas"), lm=mk(), oc=mk(), mx=lm.getContext("2d"), ox=oc.getContext("2d");
-  const q=s=>document.querySelector(s), ELS=[[".hd-tun",1,0],[".hd-pa",.75,0],[".hd-pb",.75,0],[".hd-pc",.75,0],[".hd-tow",.1,.75],[".hd-dish",.1,.8],[".hd-hill",.3,.7],[".h-near-l img",.1,.9],[".h-near-r img",.1,.9]].map(a=>({el:q(a[0]),g:a[1],rim:a[2]})).filter(e=>e.el);
+  const q=s=>document.querySelector(s), ELS=[[".hd-tun",1,0],[".hd-pa",.75,0],[".hd-pb",.75,0],[".hd-pc",.75,0],[".hd-tow",.1,.75],[".hd-dish",.1,.8],[".hd-hill",.3,.7],[".h-near-l img",.1,.9],[".h-near-r img",.1,.9]].map(a=>({el:q(a[0]),g:a[1],rim:a[2],pan:/hd-p[abc]/.test(a[0])})).filter(e=>e.el);
   const HILL=ELS.find(e=>e.el.classList.contains("hd-hill")); let litOn=false, fcount=0;
   const effO=el=>{ let o=1; for(let n=0,e=el;e&&n<4&&e!==hero;n++,e=e.parentElement) o*=+getComputedStyle(e).opacity; return o; };
   const light=Ls=>{ if(!lx) return; if(!Ls.length){ if(litOn){ lx.clearRect(0,0,lc.width,lc.height); litOn=false; } return; }
@@ -5415,7 +5421,9 @@ window.__pre=(function(){ const cache=new Map();
       const fade=()=>{ if(!mask) return; ox.globalCompositeOperation="destination-in"; const g=ox.createLinearGradient(0,ry,0,ry+rh); g.addColorStop(0,"#000"); g.addColorStop(.7,"#000"); g.addColorStop(.96,"rgba(0,0,0,0)"); ox.fillStyle=g; ox.fillRect(sx,sy,sw,sh); };
       /* colour wash, only where the object has pixels */
       ox.globalCompositeOperation="source-over"; ox.clearRect(sx,sy,sw,sh); ox.drawImage(e.el,rx,ry,rw,rh); ox.globalCompositeOperation="source-in"; ox.drawImage(lm,sx,sy,sw,sh,sx,sy,sw,sh); fade(); cut(i);
-      lx.globalAlpha=Math.min(1,.48*e.g*e.o); lx.drawImage(oc,sx,sy,sw,sh,sx,sy,sw,sh);
+      let fl=0; if(e.pan){ const pcx=r.left-lr.left+r.width/2, pcy=r.top-lr.top+r.height/2; for(const L of Ls){ if(L.ring||L.sq) continue; fl=Math.max(fl,L.a*Math.max(0,1-Math.hypot(L.x-pcx,L.y-pcy)/(L.r*1.3))); } e.fl=(e.fl||0)*.6+fl*.4; fl=e.fl; }   /* glass catches the light more the closer it passes */
+      lx.globalAlpha=Math.min(1,.48*e.g*e.o*(1+fl*1.5)); lx.drawImage(oc,sx,sy,sw,sh,sx,sy,sw,sh);
+      if(fl>.08){ ox.globalCompositeOperation="source-in"; ox.fillStyle=`rgba(190,235,255,${Math.min(.5,fl*.5)})`; ox.fillRect(sx,sy,sw,sh); lx.globalAlpha=Math.min(1,e.o); lx.drawImage(oc,sx,sy,sw,sh,sx,sy,sw,sh); ox.globalCompositeOperation="source-over"; }
       /* rim light on the edges that face the comet */
       if(e.rim&&top){ const cx=Math.min(Math.max(top.x,r.left-lr.left),r.right-lr.left), cy=Math.min(Math.max(top.y,r.top-lr.top),r.bottom-lr.top); let vx=top.x-cx, vy=top.y-cy; const n=Math.hypot(vx,vy)||1; vx/=n; vy/=n;
         const s2=(PH?2.2:3.4)*KL/.85; ox.globalCompositeOperation="source-over"; ox.clearRect(sx,sy,sw,sh); ox.drawImage(e.el,rx,ry,rw,rh); ox.globalCompositeOperation="destination-out"; ox.drawImage(e.el,rx-vx*s2,ry-vy*s2,rw,rh);
@@ -5441,15 +5449,16 @@ window.__pre=(function(){ const cache=new Map();
     ctx.lineJoin="round";
     for(const ps of pass){ ctx.lineWidth=ps[0]; ctx.strokeStyle=ps[1]; ctx.globalAlpha=al*(.8+.2*Math.sin(now*.06)); ctx.beginPath(); for(const pts of B){ ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); } ctx.stroke(); }
     ctx.globalAlpha=1; ctx.lineJoin="miter"; };
+  const NET=document.getElementById("hNet"); let netI=0, netF="";
   let raf=0,vis=true,on=false,last=0;
   const frame=now=>{ raf=0; if(!vis||document.hidden){ return; } if(now-last<33){ raf=requestAnimationFrame(frame); return; } last=now; size();
-    if(on&&now>next&&M.length<MAX){ spawn(now); next=now+(PH?7000:5200)+R()*(PH?3500:3500); }
+    if(on&&now>next&&M.filter(m=>!m.nf).length<MAX){ spawn(now); next=now+(PH?7000:5200)+R()*(PH?3500:3500); }
     ctx.setTransform(k,0,0,k,0,0); ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation="lighter"; ctx.lineCap="round";
     if(sgx){ sgx.setTransform(k,0,0,k,0,0); sgx.clearRect(0,0,W,H); sgx.globalCompositeOperation="lighter"; }
-    const sc=PH?.62:1, Ls=[];
+    const sc=PH?.62:1, Ls=[], hrr=HILL&&HILL.el.getBoundingClientRect(), crr=cv.getBoundingClientRect(), GY=hrr?hrr.top-crr.top+hrr.height*.2:H*.88;   /* the ridge line: comets come down behind it */
     for(let i=M.length-1;i>=0;i--){ const m=M[i], tl=(now-m.st)/1000, X=m.px, Y=m.py;
       /* ---- flash: charge, burst, shockwave, rays, glow over the sky ---- */
-      if(tl<2.6){
+      if(tl<2.6&&!m.nf){
         const ga=tl<LT?.1*Math.pow(tl/LT,2):.3*Math.exp(-(tl-LT)*2.2);                   /* soft glow over the sky, never a strobe */
         if(ga>.01) Ls.push({x:X,y:Y,r:Math.max(W,H)*(PH?.8:.6),c:"150,215,255",a:Math.min(1,ga*2.6)});
         if(ga>.004){ const sg=(sgx||ctx).createRadialGradient(X,Y,0,X,Y,Math.max(W,H)*(PH?.8:.55)); sg.addColorStop(0,`rgba(150,215,255,${ga})`); sg.addColorStop(.35,`rgba(130,100,255,${ga*.45})`); sg.addColorStop(1,"rgba(80,60,255,0)"); (sgx||ctx).fillStyle=sg; (sgx||ctx).fillRect(0,0,W,H); }
@@ -5463,12 +5472,16 @@ window.__pre=(function(){ const cache=new Map();
             gl.addColorStop(0,`rgba(255,255,255,${.75*Math.pow(1-rq,2)})`); gl.addColorStop(1,"rgba(150,200,255,0)"); ctx.strokeStyle=gl; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X+Math.cos(an)*l0,Y+Math.sin(an)*l0); ctx.lineTo(X+Math.cos(an)*l1,Y+Math.sin(an)*l1); ctx.stroke(); } }
       }
       /* ---- the comet, launched out of the flash ---- */
-      const tc=tl-LT;
-      if(tc>0){ const u=1-tc/TC, s=u<=.001?1e9:90*(1/u-1)+80*eo(tc/.5);                    /* launch kick, then the depth curve: slow far away, fast when close */
-        const x=X+m.sx*s, y=Y+m.sy*s;
-        if(s>Math.hypot(W,H)+300||y>H+200||x<-300||x>W+300){ if(tl>2.6) { M.splice(i,1); continue; } else continue; }
+      const tc=tl-LT-m.dl;
+      if(tc>0&&!m.gone){ const u=1-tc/m.TC; let s=m.hit?m.hit.s:(u<=.001?1e9:90*(1/u-1)+80*eo(tc/.5));                    /* launch kick, then the depth curve: slow far away, fast when close */
+        let x=X+m.sx*s, y=Y+m.sy*s;
+        if(!m.hit&&y>=GY&&x>-40&&x<W+40) m.hit={t:now,s:s,x:x};                           /* it has come down behind the ridge: impact */
+        if(!m.hit&&(s>Math.hypot(W,H)+300||y>H+200||x<-300||x>W+300)) m.gone=true;
+        const hf=m.hit?Math.max(0,1-(now-m.hit.t)/380):1;
+        if(!m.gone&&hf>0){
+        if(!m.hit&&(m.tr.length===0||now-m.tr[m.tr.length-1].t>(PH?66:33))) m.tr.push({x:x,y:y,t:now,w:R()*6.28});
         const v=(90+s)*(90+s)/(90*TC), g=Math.min(1,s/(H*.8)),
-              r=(3+g*17)*(PH?.8:1), L=Math.min(s*.9+40,Math.max(110,v*.4),PH?300:460), al=Math.min(1,tc/.3)*Math.min(1,.8+g),
+              r=(3+g*17)*(PH?.8:1)*m.rs*(.5+.5*hf), L=Math.min(s*.9+40,Math.max(110,v*.4),PH?300:460)*m.ls, al=Math.min(1,tc/.3)*Math.min(1,.8+g)*hf,
               nx=-m.sy, ny=m.sx, bx=-m.sx, by=-m.sy, hw=r*1.1, t=tc, pf=PH?.7:1;
         Ls.push({x:x,y:y,r:(240+g*380)*pf,c:"170,235,255",a:Math.min(1,al*(.75+.4*g)),head:1}); Ls.push({x:x+bx*L*.4,y:y+by*L*.4,r:(170+g*260)*pf,c:"176,130,255",a:al*.55*(.6+g)});
         /* plasma tail: a tapering ion streak that cools toward a point and waves gently, with droplets breaking off its end */
@@ -5492,8 +5505,36 @@ window.__pre=(function(){ const cache=new Map();
           ctx.fillStyle=`rgba(${q.q<.4?"220,245,255":"190,170,255"},${(1-q.q*.7)*1.1*al*(.4+.6*tw)})`; const z=q.s*(1.1+g*1.3); ctx.beginPath(); ctx.arc(px,py,z*.5,0,6.2832); ctx.fill(); }
         const hg=ctx.createRadialGradient(x,y,0,x,y,r*6.5); hg.addColorStop(0,`rgba(255,255,255,${al})`); hg.addColorStop(.1,`rgba(240,253,255,${.95*al})`); hg.addColorStop(.22,`rgba(130,235,255,${.75*al})`); hg.addColorStop(.45,`rgba(70,140,255,${.3*al})`); hg.addColorStop(1,"rgba(60,60,255,0)");
         ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(x,y,r*6.5,0,6.2832); ctx.fill();
-        zap(x,y,r,g,al,L,bx,by,nx,ny,m,now); } }
-    ctx.globalCompositeOperation="source-over"; light(Ls); raf=requestAnimationFrame(frame); };
+        /* entering the air: a hot edge on the leading side and shock ripples ahead of the head */
+        { const an=Math.atan2(m.sy,m.sx), fw=.3+.7*g, hx=x+m.sx*r*1.6, hy=y+m.sy*r*1.6;
+          ctx.save(); ctx.translate(hx,hy); ctx.rotate(an); ctx.scale(1.7,1); const bg=ctx.createRadialGradient(0,0,0,0,0,r*2.6);
+          bg.addColorStop(0,`rgba(255,235,205,${.55*fw*al})`); bg.addColorStop(.45,`rgba(255,160,120,${.24*fw*al})`); bg.addColorStop(1,"rgba(255,110,90,0)"); ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(0,0,r*2.6,0,6.2832); ctx.fill(); ctx.restore();
+          for(let q=0;q<3;q++){ const rad=r*(2.5+q*1.7)+Math.sin(t*9+q*2)*r*.18; ctx.strokeStyle=`rgba(${q?"170,200,255":"255,215,180"},${(.3-q*.08)*fw*al})`; ctx.lineWidth=(2.2-q*.5)*(PH?.8:1); ctx.beginPath(); ctx.arc(x,y,rad,an-.85+q*.08,an+.85-q*.08); ctx.stroke(); } }
+        if(m.arcs) zap(x,y,r,g,al,L,bx,by,nx,ny,m,now); } }
+      /* ---- the trail it leaves: a faint ion wake that widens, drifts and cools for a few seconds ---- */
+      if(m.tr.length>1){ const life=3500, T=m.tr; ctx.lineCap="round";
+        for(let j=1;j<T.length;j++){ const a0=T[j-1], a1=T[j], age=(now-a1.t)/life; if(age>=1) continue; if(PH&&(j&1)) continue;
+          const fa=Math.pow(1-age,1.5), dr=age*18, ox2=Math.sin(a1.w+age*3)*dr, oy2=Math.cos(a1.w*1.3+age*2.4)*dr*.5, px2=Math.sin(a0.w+age*3)*dr, py2=Math.cos(a0.w*1.3+age*2.4)*dr*.5;
+          ctx.strokeStyle=`rgba(${age<.35?"150,225,255":"140,120,255"},${.13*fa*(m.rs>.8?1:.75)})`; ctx.lineWidth=(2.5+age*9)*(PH?.7:1)*(.6+.4*m.rs); ctx.beginPath(); ctx.moveTo(a0.x+px2,a0.y+py2); ctx.lineTo(a1.x+ox2,a1.y+oy2); ctx.stroke(); } }
+      /* ---- impact behind the ridge: flash, a shock that races along the horizon, a pillar of light, debris thrown up over the hills ---- */
+      if(m.hit&&now-m.hit.t<2800){ const ta=(now-m.hit.t)/1000, hx=m.hit.x, im=m.imp*(PH?.75:1);
+        const ca=Math.exp(-ta*5.5), fa2=Math.exp(-ta*1.7);
+        Ls.push({x:hx,y:GY,r:W*.55*Math.min(1.3,im),c:"170,235,255",a:Math.min(1,1.1*Math.exp(-ta*3.2)*Math.min(1,im)),sq:.3});
+        Ls.push({x:hx,y:GY-50,r:(PH?280:420)*Math.min(1.3,im),c:"190,240,255",a:Math.min(1,.95*Math.exp(-ta*4.2)*Math.min(1.2,im))});
+        const rr=(560*eo(ta/1.5))*im; if(ta<1.5) Ls.push({x:hx,y:GY,ring:rr+20,w:90,c:"170,225,255",a:.45*Math.pow(1-ta/1.5,1.5)});
+        if(ca>.01){ const fr=(130+ta*300)*im, fg=ctx.createRadialGradient(hx,GY,0,hx,GY,fr); fg.addColorStop(0,`rgba(255,255,255,${ca})`); fg.addColorStop(.3,`rgba(190,245,255,${ca*.7})`); fg.addColorStop(1,"rgba(80,90,255,0)"); ctx.fillStyle=fg; ctx.beginPath(); ctx.arc(hx,GY,fr,0,6.2832); ctx.fill();
+          const ph2=ctx.createLinearGradient(0,GY,0,GY-340*im); ph2.addColorStop(0,`rgba(220,250,255,${.8*ca})`); ph2.addColorStop(1,"rgba(120,180,255,0)"); ctx.fillStyle=ph2; ctx.beginPath(); ctx.moveTo(hx-22*im,GY); ctx.lineTo(hx-3,GY-340*im); ctx.lineTo(hx+3,GY-340*im); ctx.lineTo(hx+22*im,GY); ctx.fill(); }
+        if(fa2>.02){ const hg2=ctx.createRadialGradient(hx,GY,0,hx,GY,W*.34*im); hg2.addColorStop(0,`rgba(150,140,255,${.3*fa2})`); hg2.addColorStop(1,"rgba(100,80,255,0)"); ctx.save(); ctx.translate(0,GY); ctx.scale(1,.22); ctx.translate(0,-GY); ctx.fillStyle=hg2; ctx.beginPath(); ctx.arc(hx,GY,W*.34*im,0,6.2832); ctx.fill(); ctx.restore(); }
+        for(let n=0;n<2;n++){ const q=(ta-n*.18)/1.3; if(q>0&&q<1){ const rx2=(70+520*eo(q))*im; ctx.strokeStyle=`rgba(${n?"170,140,255":"200,240,255"},${(n?.3:.55)*Math.pow(1-q,1.4)})`; ctx.lineWidth=n?1.5:2.6*(1-q)+.8; ctx.beginPath(); ctx.ellipse(hx,GY,rx2,rx2*.16,0,Math.PI,6.2832); ctx.stroke(); } }
+        const nd=PH?10:20; for(let n=0;n<nd;n++){ const g0=rng(n*131+((m.st|0)%977))(), g1=rng(n*17+5+((m.st|0)%911))(), g2=rng(n*53+9+((m.st|0)%853))(), life=.7+g2*.6; if(ta>=life) continue;
+          const an=-Math.PI*(.08+g0*.84), sp=(150+g1*330)*im, vx=Math.cos(an)*sp, vy=Math.sin(an)*sp, gr=520, dx2=hx+vx*ta, dy2=GY+vy*ta+.5*gr*ta*ta, vyn=vy+gr*ta, al2=1-ta/life;
+          ctx.strokeStyle=`rgba(${ta<life*.45?"235,252,255":"150,170,255"},${al2})`; ctx.lineWidth=2*(PH?.8:1); ctx.beginPath(); ctx.moveTo(dx2,dy2); ctx.lineTo(dx2-vx*.03,dy2-vyn*.03); ctx.stroke(); } }
+      { const trailDead=!m.tr.length||(now-m.tr[m.tr.length-1].t)>3500, impDead=!m.hit||(now-m.hit.t)>2800;
+        if((m.gone||m.hit)&&trailDead&&impDead){ M.splice(i,1); continue; } } }
+    ctx.globalCompositeOperation="source-over"; light(Ls);
+    /* the web answers the meteor: it brightens and takes on the comet's colour while it passes (desktop only; the web is one WebGL canvas, so it pulses as a whole) */
+    if(NET&&!PH){ let I=0; for(const L of Ls) if(!L.sq) I=Math.max(I,L.ring?L.a*.6:L.a*(L.head?.8:.5)); I=Math.min(1,I); netI+=(I-netI)*.35; const v=netI<.02?"":`brightness(${(1+netI*1.1).toFixed(2)}) saturate(${(1+netI*.9).toFixed(2)})`; if(v!==netF){ NET.style.filter=v; netF=v; } }
+    raf=requestAnimationFrame(frame); };
   const kick=()=>{ if(!raf&&vis&&on) raf=requestAnimationFrame(frame); };
   const go=()=>{ if(on) return; on=true; next=performance.now()+1400; kick(); };
   if(hero.classList.contains("hd-on")) go(); else new MutationObserver((m,o)=>{ if(hero.classList.contains("hd-on")){ o.disconnect(); go(); } }).observe(hero,{attributes:true,attributeFilter:["class"]});
