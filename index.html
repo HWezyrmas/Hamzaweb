@@ -5386,7 +5386,7 @@ window.__pre=(function(){ const cache=new Map();
   /* the comet lives in the sky, behind every object in the scene, so it lights them from behind: a thin bright rim on the edges that face it, only a faint wash on their front faces (the glass panels and tunnel lines, which let light through, keep a fuller wash) */
   /* ---- the comet is a light: it tints every object it passes, rims the edges that face it, lights the tunnel contours and the ground ---- */
   const lc=document.querySelector(".hd-lit"), lx=lc&&lc.getContext("2d"), KL=PH?.7:.85, mk=()=>document.createElement("canvas"), lm=mk(), oc=mk(), mx=lm.getContext("2d"), ox=oc.getContext("2d");
-  const q=s=>document.querySelector(s), ELS=[[".hd-pa",.75,0],[".hd-pb",.75,0],[".hd-pc",.75,0],[".hd-tun",1,0],[".hd-tow",.1,1],[".hd-dish",.1,1],[".hd-hill",.3,.7],[".h-near-l img",.1,.9],[".h-near-r img",.1,.9]].map(a=>({el:q(a[0]),g:a[1],rim:a[2]})).filter(e=>e.el);
+  const q=s=>document.querySelector(s), ELS=[[".hd-tun",1,0],[".hd-pa",.75,0],[".hd-pb",.75,0],[".hd-pc",.75,0],[".hd-tow",.1,.75],[".hd-dish",.1,.8],[".hd-hill",.3,.7],[".h-near-l img",.1,.9],[".h-near-r img",.1,.9]].map(a=>({el:q(a[0]),g:a[1],rim:a[2]})).filter(e=>e.el);
   const HILL=ELS.find(e=>e.el.classList.contains("hd-hill")); let litOn=false, fcount=0;
   const effO=el=>{ let o=1; for(let n=0,e=el;e&&n<4&&e!==hero;n++,e=e.parentElement) o*=+getComputedStyle(e).opacity; return o; };
   const light=Ls=>{ if(!lx) return; if(!Ls.length){ if(litOn){ lx.clearRect(0,0,lc.width,lc.height); litOn=false; } return; }
@@ -5404,19 +5404,22 @@ window.__pre=(function(){ const cache=new Map();
     lx.setTransform(1,0,0,1,0,0); lx.clearRect(0,0,w,h); lx.globalCompositeOperation="lighter"; litOn=true;
     let top=null; for(const L of Ls) if(!L.ring&&!L.sq&&(!top||L.a>top.a)) top=L;
     if(fcount++%4===0) for(const e of ELS) e.o=effO(e.el);
-    for(const e of ELS){ const r=e.el.getBoundingClientRect(); if(!e.o||e.o<.03||r.width<2) continue;
+    const RC=ELS.map(e=>{ const r=e.el.getBoundingClientRect(); return {rx:(r.left-lr.left)*KL,ry:(r.top-lr.top)*KL,rw:r.width*KL,rh:r.height*KL}; });
+    /* nearer objects hide the light on the ones behind them, so a far object's rim never draws across a near one */
+    const cut=i=>{ ox.globalCompositeOperation="destination-out"; for(let j=i+1;j<ELS.length;j++){ const f=ELS[j]; if(!f.o||f.o<.03||RC[j].rw<2) continue; ox.globalAlpha=Math.min(1,f.o); ox.drawImage(f.el,RC[j].rx,RC[j].ry,RC[j].rw,RC[j].rh); } ox.globalAlpha=1; ox.globalCompositeOperation="source-over"; };
+    for(let i=0;i<ELS.length;i++){ const e=ELS[i]; const r=e.el.getBoundingClientRect(); if(!e.o||e.o<.03||r.width<2) continue;
       const rx=(r.left-lr.left)*KL, ry=(r.top-lr.top)*KL, rw=r.width*KL, rh=r.height*KL; if(rx>w||ry>h||rx+rw<0||ry+rh<0) continue;
       let near=0; for(const L of Ls){ if(L.ring||L.sq) { near=1; break; } const cx=Math.min(Math.max(L.x,r.left-lr.left),r.right-lr.left), cy=Math.min(Math.max(L.y,r.top-lr.top),r.bottom-lr.top); if(Math.hypot(L.x-cx,L.y-cy)<L.r){ near=1; break; } } if(!near) continue;
       const sx=Math.max(0,Math.floor(rx)), sy=Math.max(0,Math.floor(ry)), sw=Math.min(w,Math.ceil(rx+rw))-sx, sh=Math.min(h,Math.ceil(ry+rh))-sy; if(sw<2||sh<2) continue;
       const mask=e.fade===undefined?(e.fade=(()=>{ const c=getComputedStyle(e.el); return !!((c.maskImage&&c.maskImage!=="none")||(c.webkitMaskImage&&c.webkitMaskImage!=="none")); })()):e.fade;
       const fade=()=>{ if(!mask) return; ox.globalCompositeOperation="destination-in"; const g=ox.createLinearGradient(0,ry,0,ry+rh); g.addColorStop(0,"#000"); g.addColorStop(.7,"#000"); g.addColorStop(.96,"rgba(0,0,0,0)"); ox.fillStyle=g; ox.fillRect(sx,sy,sw,sh); };
       /* colour wash, only where the object has pixels */
-      ox.globalCompositeOperation="source-over"; ox.clearRect(sx,sy,sw,sh); ox.drawImage(e.el,rx,ry,rw,rh); ox.globalCompositeOperation="source-in"; ox.drawImage(lm,sx,sy,sw,sh,sx,sy,sw,sh); fade();
+      ox.globalCompositeOperation="source-over"; ox.clearRect(sx,sy,sw,sh); ox.drawImage(e.el,rx,ry,rw,rh); ox.globalCompositeOperation="source-in"; ox.drawImage(lm,sx,sy,sw,sh,sx,sy,sw,sh); fade(); cut(i);
       lx.globalAlpha=Math.min(1,.48*e.g*e.o); lx.drawImage(oc,sx,sy,sw,sh,sx,sy,sw,sh);
       /* rim light on the edges that face the comet */
       if(e.rim&&top){ const cx=Math.min(Math.max(top.x,r.left-lr.left),r.right-lr.left), cy=Math.min(Math.max(top.y,r.top-lr.top),r.bottom-lr.top); let vx=top.x-cx, vy=top.y-cy; const n=Math.hypot(vx,vy)||1; vx/=n; vy/=n;
         const s2=(PH?2.2:3.4)*KL/.85; ox.globalCompositeOperation="source-over"; ox.clearRect(sx,sy,sw,sh); ox.drawImage(e.el,rx,ry,rw,rh); ox.globalCompositeOperation="destination-out"; ox.drawImage(e.el,rx-vx*s2,ry-vy*s2,rw,rh);
-        ox.globalCompositeOperation="source-in"; ox.drawImage(lm,sx,sy,sw,sh,sx,sy,sw,sh); ox.drawImage(lm,sx,sy,sw,sh,sx,sy,sw,sh); fade(); lx.globalAlpha=Math.min(1,e.rim*e.o); lx.drawImage(oc,sx,sy,sw,sh,sx,sy,sw,sh); } }
+        ox.globalCompositeOperation="source-in"; ox.drawImage(lm,sx,sy,sw,sh,sx,sy,sw,sh); ox.drawImage(lm,sx,sy,sw,sh,sx,sy,sw,sh); fade(); cut(i); lx.globalAlpha=Math.min(1,e.rim*e.o); lx.drawImage(oc,sx,sy,sw,sh,sx,sy,sw,sh); } }
     lx.globalAlpha=1; };
   let raf=0,vis=true,on=false,last=0;
   const frame=now=>{ raf=0; if(!vis||document.hidden){ return; } if(now-last<33){ raf=requestAnimationFrame(frame); return; } last=now; size();
