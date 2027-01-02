@@ -5321,8 +5321,9 @@ window.__pre=(function(){ const cache=new Map();
   function paintChip(){ chip.classList.toggle("off",state!=="yes"); chip.querySelector("span").textContent=state==="yes"?"DATA ON":"DATA OFF";
     cs.querySelectorAll(".cns-b button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===state))); }
   /* the tag rides the dock: visible only while the dock is up */
-  const nav=document.getElementById("secnav");
-  function syncChip(){ const up=state&&!cs.classList.contains("on")&&nav&&nav.classList.contains("is-shown")&&!nav.classList.contains("is-resolving"); chip.classList.toggle("vis",!!up); }
+  const nav=document.getElementById("secnav"), heroEl=document.getElementById("hero"); let pastHero=!heroEl;   /* and only once the visitor has scrolled past the hero */
+  function syncChip(){ const up=state&&pastHero&&!cs.classList.contains("on")&&nav&&nav.classList.contains("is-shown")&&!nav.classList.contains("is-resolving"); chip.classList.toggle("vis",!!up); }
+  if(heroEl&&"IntersectionObserver" in window) new IntersectionObserver(es=>{ const e=es[es.length-1]; pastHero=!e.isIntersecting&&e.boundingClientRect.bottom<=0; syncChip(); }).observe(heroEl);
   if(nav) new MutationObserver(syncChip).observe(nav,{attributes:true,attributeFilter:["class"]});
   function open(det){ cs.hidden=false; cs.classList.remove("out"); cs.classList.toggle("det",!!det); setMore(); paintChip();
     void cs.offsetWidth; cs.classList.add("on"); syncChip(); }
