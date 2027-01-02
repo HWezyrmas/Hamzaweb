@@ -5343,8 +5343,13 @@ window.__pre=(function(){ const cache=new Map();
   if(state){ chip.hidden=false; paintChip(); syncChip(); return; }
   /* first visit: ask once the intro has landed */
   let asked=false; const ask=()=>{ if(asked) return; asked=true; open(false); };
-  if(window.__introDone||!document.getElementById("intro")) setTimeout(ask,1200);
-  else { addEventListener("hsintrodone",()=>setTimeout(ask,1200),{once:true}); setTimeout(ask,21000); }
+  /* ...and only when the last bit of the hero animation is over: the lockup has landed and the headline has finished decoding */
+  const go=document.documentElement.classList.contains("hl-go"), settled=()=>!go||(window.__hlDone&&window.__hlDecoded);
+  const afterHero=()=>{ if(settled()) return void setTimeout(ask,700);
+    const t=()=>{ if(settled()){ removeEventListener("hlDone",t); removeEventListener("hldecoded",t); setTimeout(ask,700); } };
+    addEventListener("hlDone",t); addEventListener("hldecoded",t); setTimeout(ask,12000); };
+  if(window.__introDone||!document.getElementById("intro")) afterHero();
+  else { addEventListener("hsintrodone",afterHero,{once:true}); setTimeout(ask,21000); }
 })();
 </script>
 
@@ -5830,14 +5835,14 @@ H.addEventListener("click",()=>{if(wasOn)return;document.dispatchEvent(new Keybo
 </script>
 <script id="hl-decode">/* headline arrives encoded; each letter decodes the moment the tower ping (the rings already drawn from the tower tip) reaches it. Final DOM is put back exactly as authored. */
 (()=>{const h=document.documentElement,H=document.getElementById("hTitle");
-if(!H||!H.classList.contains("hl")||!h.classList.contains("hl-go")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(!H||!H.classList.contains("hl")||!h.classList.contains("hl-go")||matchMedia("(prefers-reduced-motion: reduce)").matches){window.__hlDecoded=true;return}
 const lines=[...H.querySelectorAll(".hl-l")],orig=lines.map(l=>l.innerHTML),cs=[];
 let dead=false,mo=null,fail=0,ready=false;
 const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();
   for(const ch of c.nodeValue){if(ch===" "){f.appendChild(document.createTextNode(ch));continue}const e=document.createElement("span");e.className="hl-c";e.textContent=ch;f.appendChild(e);cs.push({e,ch,pool:null,st:0,t1:0,t2:0,d:0})}
   c.replaceWith(f)}else if(c.nodeType===1)walk(c)}};
 lines.forEach(walk);
-const restore=()=>{if(dead)return;dead=true;clearTimeout(fail);lines.forEach((l,i)=>l.innerHTML=orig[i]);if(mo)mo.disconnect()};
+const restore=()=>{if(dead)return;dead=true;clearTimeout(fail);lines.forEach((l,i)=>l.innerHTML=orig[i]);if(mo)mo.disconnect();window.__hlDecoded=true;dispatchEvent(new Event("hldecoded"))};
 /* encoded glyphs are picked by matching advance width, so the lines do not reflow while they are scrambled */
 const CAND=[..."ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#%&+/?.:,"],rnd=a=>a[Math.floor(Math.random()*a.length)];
 document.fonts.ready.then(()=>{if(dead)return;const x=document.createElement("canvas").getContext("2d");x.font="400 100px "+getComputedStyle(H).fontFamily;
