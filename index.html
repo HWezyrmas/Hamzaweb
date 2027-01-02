@@ -3263,6 +3263,8 @@ html body .hero h1.hl{--hl-fs:clamp(54px,min(8.2vw,15.5vh),134px);margin:0;displ
 .hl .hl-2 i{font-style:normal;display:inline-block;-webkit-mask:linear-gradient(#000 0 54%,transparent 54%),repeating-linear-gradient(#000 0 .055em,transparent .055em .095em);mask:linear-gradient(#000 0 54%,transparent 54%),repeating-linear-gradient(#000 0 .055em,transparent .055em .095em)}
 .hl .hl-by{display:block;font-size:clamp(11px,.135em,22px);letter-spacing:var(--hl-ls,.3em);margin-right:calc(-1 * var(--hl-ls,.3em));margin-top:1.4em;color:#f3efff;opacity:.88;min-height:1.1em}
 .hl .hl-fx{position:absolute;inset:0;pointer-events:none}
+.hl .hl-c.hl-en{opacity:.5}
+.hl .hl-c.hl-lk{color:#fff;text-shadow:0 0 .2em #3cffd0,0 0 .5em rgba(60,255,208,.55)}
 .hl .hl-ring{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:solid #f3efff;opacity:0}
 .hl .hl-fx b{position:absolute;display:none;background:#f3efff}
 html body .hero .h-lead .h-k{margin-bottom:18px}
@@ -5826,6 +5828,39 @@ H.setAttribute("title","psst. press ~ or tap here");let wasOn=false;
 addEventListener("pointerdown",()=>{const t=T();wasOn=!!(t&&t.classList.contains("on"))},true);
 H.addEventListener("click",()=>{if(wasOn)return;document.dispatchEvent(new KeyboardEvent("keydown",{key:"~",bubbles:true}))})})();
 </script>
+<script id="hl-decode">/* headline arrives encoded; each letter decodes the moment the tower ping (the rings already drawn from the tower tip) reaches it. Final DOM is put back exactly as authored. */
+(()=>{const h=document.documentElement,H=document.getElementById("hTitle");
+if(!H||!H.classList.contains("hl")||!h.classList.contains("hl-go")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const lines=[...H.querySelectorAll(".hl-l")],orig=lines.map(l=>l.innerHTML),cs=[];
+let dead=false,mo=null,fail=0,ready=false;
+const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();
+  for(const ch of c.nodeValue){if(ch===" "){f.appendChild(document.createTextNode(ch));continue}const e=document.createElement("span");e.className="hl-c";e.textContent=ch;f.appendChild(e);cs.push({e,ch,pool:null,st:0,t1:0,t2:0,d:0})}
+  c.replaceWith(f)}else if(c.nodeType===1)walk(c)}};
+lines.forEach(walk);
+const restore=()=>{if(dead)return;dead=true;clearTimeout(fail);lines.forEach((l,i)=>l.innerHTML=orig[i]);if(mo)mo.disconnect()};
+/* encoded glyphs are picked by matching advance width, so the lines do not reflow while they are scrambled */
+const CAND=[..."ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#%&+/?.:,"],rnd=a=>a[Math.floor(Math.random()*a.length)];
+document.fonts.ready.then(()=>{if(dead)return;const x=document.createElement("canvas").getContext("2d");x.font="400 100px "+getComputedStyle(H).fontFamily;
+  const W=c=>x.measureText(c).width,cw=CAND.map(c=>[c,W(c)]);
+  for(const c of cs){const u=c.ch.toUpperCase(),w=W(u);c.pool=cw.filter(q=>q[0]!==u).sort((a,b)=>Math.abs(a[1]-w)-Math.abs(b[1]-w)).slice(0,6).map(q=>q[0]);c.e.textContent=rnd(c.pool);c.e.classList.add("hl-en")}ready=true});
+fail=setTimeout(restore,15000);
+const go=()=>{if(mo)mo.disconnect();clearTimeout(fail);fail=setTimeout(restore,6000);
+  const ring=document.querySelector(".hd-ping i"),t0=performance.now();let k=1,last=-1;
+  const geo=()=>{const r=ring.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2]};
+  const start=()=>{if(ring){const [ox,oy]=geo(),big=22*Math.max(innerWidth,innerHeight)/100*2.4;let mx=0;for(const c of cs){const b=c.e.getBoundingClientRect();c.d=Math.hypot(b.left+b.width/2-ox,b.top+b.height/2-oy);mx=Math.max(mx,c.d)}k=Math.max(1,(mx+8)/big)}};
+  let began=false;const FR=1000/24;
+  (function f(now){if(dead)return;if(!ready){requestAnimationFrame(f);return}if(!began){began=true;start()}
+    const t=now-t0,step=Math.floor(t/FR),R=ring?geo()[2]*k:1e9;let open=0;
+    for(const c of cs){
+      if(c.st===0){if(c.d<=R||!ring){c.st=1;c.t1=t;c.e.classList.add("hl-lk")}else{open++;if(step!==last&&Math.random()<.22)c.e.textContent=rnd(c.pool);continue}}
+      if(c.st===1){if(t-c.t1<90){if(step!==last)c.e.textContent=rnd(c.pool);open++;continue}c.e.textContent=c.ch;c.e.classList.remove("hl-en");c.st=2;c.t2=t}
+      if(c.st===2){if(t-c.t2>160){c.e.classList.remove("hl-lk");c.st=3}else open++}
+    }
+    last=step;
+    if(open===0||t>5500){restore();return}requestAnimationFrame(f)})(t0)};
+if(h.classList.contains("hl-a"))go();else{mo=new MutationObserver(()=>{if(h.classList.contains("hl-a"))go()});mo.observe(h,{attributes:true,attributeFilter:["class"]})}
+})();</script>
+
 <script>
 /* What I do: when the section first scrolls into view, the next key dips twice (once), unless the visitor has already touched the keys */
 (function(){const g=document.getElementById("gkeys");if(!g||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
